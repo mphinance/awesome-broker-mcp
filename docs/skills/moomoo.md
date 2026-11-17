@@ -4,7 +4,7 @@
 |---|---|
 | Skills repo | https://github.com/MoomooOpen/moomoo-agent-hub |
 | Skills commit | `9e4554621f03f266cb495abec16261b34f565ae1` (committed 2026-11-10) |
-| Skills license | **No LICENSE file in the repo.** README.md says "License: [MIT](LICENSE)" and shows an MIT badge, but the linked `LICENSE` file does not exist in the tree. Treated here as unlicensed for redistribution. |
+| Skills license | **No LICENSE file in the repo.** README.md says `License: [MIT](LICENSE)` and shows an MIT badge, but the linked `LICENSE` file does not exist in the tree. Treated here as unlicensed for redistribution. |
 | CLI repo | https://github.com/MoomooOpen/moomoo-cli |
 | CLI commit | `338460699797948b5de692e6abe41eb24c62f060` (committed 2026-11-10) |
 | CLI license | MIT (`LICENSE`: "MIT License, Copyright (c) 2026 moomoo") |

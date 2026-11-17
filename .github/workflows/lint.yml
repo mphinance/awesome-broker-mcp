@@ -89,6 +89,10 @@ jobs:
             --exclude 'webapi\.tradezero\.com'
             --exclude 'snaptrade\.com/brokerages/fidelity'
             --exclude 'github\.com/tylerflar/claude-fidelity-mcp'
+            --exclude 'github\.com/raju-deriv/mcp-deriv-api-server'
+            --exclude 'github\.com/abaddon83/trading212MCP'
+            --exclude 'api\.gatemcp\.ai'
+            --exclude 'connecttrade\.com/docs/cookbook#'
             './**/*.md'
           # --accept includes 202/401/403/405/429: many entries here are live broker
           # MCP/API endpoints that are reachable but reject lychee's unauthenticated
@@ -100,6 +104,9 @@ jobs:
           # a confirmed-nonexistent repo (wealthsimple), the deleted upstream the XTB
           # entry documents, a live API root that serves no HTML (tradezero/kite), and
           # one stale reference (snaptrade/fidelity). None should gate CI.
+          # Also excluded: two repos that 404 now (deriv, trading212), a gate.io MCP root that
+          # answers 503 to a plain GET, and connecttrade's cookbook anchors (the page builds its
+          # headings client-side, so lychee never sees the fragments).
           fail: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
