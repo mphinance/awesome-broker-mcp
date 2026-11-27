@@ -2,12 +2,12 @@
 
 <p align="center">
   <b>Which brokers can an AI actually trade through?</b><br>
-  <sub>94 brokers checked at the source. Including the ones with nothing.</sub>
+  <sub>95 brokers checked at the source. Including the ones with nothing.</sub>
 </p>
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat2.svg" alt="Awesome"></a>
-  <img src="https://img.shields.io/badge/entries-94-1f6feb" alt="94 entries">
+  <img src="https://img.shields.io/badge/entries-95-1f6feb" alt="95 entries">
   <img src="https://img.shields.io/badge/official%20servers-64-3fb950" alt="64 official">
   <img src="https://img.shields.io/badge/confirmed%20no%20route-12-f85149" alt="12 confirmed none">
   <img src="https://img.shields.io/badge/last%20verified-2026--11--11-3fb950" alt="Last verified 2026-11-11">
@@ -293,6 +293,7 @@ everywhere," not a substitute for a broker's own trading server.
 | [MetaTrader 5 (MetaQuotes)](aggregators/metaquotes-metatrader-5.md) | ✅ Yes | MetaQuotes help page describes MCP for MT5. Build that introduced it unclear (6030 vs 6060). A community mql5 server also exists | MT5 brokers |
 | [B2Trader (B2Broker)](aggregators/b2trader.md) | ✅ Yes, B2B | Broker-tech vendor docs list 23 read-only tools and 39 full-access tools. No confirmation step. For brokers on B2Broker's platform | Brokers using B2Trader |
 | [Your Bourse](aggregators/yourbourse.md) | ✅ Yes | `trade-server-mcp` (Apache-2.0, v2.2.0): plan first, then commit. Medium confidence | Self-hosted |
+| [LuxAlgo Broker SDK](aggregators/luxalgo-broker-sdk.md) | 👁️ No — MCP `broker_*` tools are read-only; the SDK's separate experimental orders module (Alpaca, Tradier, Binance testnet) is not exposed through them | 22 brokers + CSV import (Alpaca, Schwab, TradeStation, E*TRADE, Coinbase, Kraken, IBKR Flex, tastytrade and others). Community, MIT, keys stay local. Type: Remote + local (broker tools local-only) |
 
 Read-only is the norm for a reason. An aggregator already holds delegated credentials
 to every account you've linked; giving an LLM write access *through* that layer stacks
@@ -346,10 +347,10 @@ official/community** — Alpaca and Kraken are both official *and* local.
 - **Remote / hosted** — paste a URL or add the connector, done. IBKR, Robinhood,
   Tradier, Webull Cloud (in-app-confirmed orders), eToro MCP, Longbridge, Upstox, IG,
   ThinkMarkets, Crypto.com (market data), TradeZero, Alpaca (hosted OAuth), moomoo (hosted OAuth), Gemini (hosted, read-only), NinjaTrader/Tradovate (shared hosted server), Kalshi (read-only), Public.com (`mcp.public.com/mcp`), Coinbase for Agents, SnapTrade,
-  Trade It, ConnectTrade, Parlay, Truthifi, Plaid.
+  Trade It, ConnectTrade, Parlay, Truthifi, Plaid, LuxAlgo (hosted endpoint; broker tools are local-only).
 - **Local** — a process runs on your machine. Alpaca (`uvx`), Kraken, OKX, Bybit,
   Gemini (trading server), TradeStation, Crypto.com (`cdcx-cli`, trades), Public.com (also hosted), Coinbase (`cdp mcp`, also hosted), Tiger, community eToro (`npx`),
-  moomoo (official route via the `moomoo` CLI; the community server needs OpenD, two processes), tastytrade, E*TRADE, Schwab, Saxo, NinjaTrader
+  moomoo (official route via the `moomoo` CLI; the community server needs OpenD, two processes), LuxAlgo Broker SDK (`npx -y @luxalgo/mcp`, read-only broker tools), tastytrade, E*TRADE, Schwab, Saxo, NinjaTrader
   (bridges to an NT8 desktop install), Tradovate, Kalshi, Polymarket, and Webull's
   `webull-openapi-mcp` (direct execution).
 
