@@ -5,7 +5,7 @@ status: official
 trading: true
 server_type: remote
 source_url: https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/
-last_verified: 2026-11-11
+last_verified: 2026-12-07
 ---
 
 # Robinhood
@@ -51,8 +51,11 @@ it for you.
 Per Robinhood's *Trading with your agent* article: **long equities, options and crypto
 orders**. Order types: market (share-based), market (dollar-based), limit, stop limit,
 stop market. The article states agents **cannot place multi-leg options orders** (do
-those manually in the app). The tool list, now expanded on the page (read 2026-11-11),
-has about 94 tool names in these groups: account/portfolio, watchlist, market data,
+those manually in the app). The article's tool tables (re-read 2026-12-07) list
+**103 tools, 101 of them available to external agents** (`get_equity_news` and
+`get_earnings_transcript` are marked built-in-agent only), including four read-only banking
+tools (`get_credit_card_account`, `get_credit_transactions`, `get_bank_accounts`,
+`get_banking_transactions`) and 13 Legend charting tools. The tools fall in these groups: account/portfolio, watchlist, market data,
 equities (`review_equity_order`, `place_equity_order`, `cancel_equity_order`), options
 (`review_option_order`, `place_option_order`, `exercise_option`), crypto
 (`preview_crypto_order`, `place_crypto_order`), scanner, alerts, advanced orders
@@ -106,6 +109,19 @@ order history.
   was checked this round. Watch the support articles instead:
   [onboarding](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/),
   [trading with your agent](https://robinhood.com/us/en/support/articles/trading-with-your-agent/).
+
+## Related, separate server: Robinhood Banking MCP
+
+The Agentic Credit Card is served by a separate endpoint, `https://banking-agent.robinhood.com/mcp/banking`
+(a POST `initialize` returned 401 on 2026-12-07, i.e. live behind OAuth; same for the trading endpoint).
+Robinhood's [Agentic Credit Card support article](https://robinhood.com/us/en/support/articles/agentic-credit-card)
+(read 2026-12-07) says the agent can fetch the virtual card's details, view its spending history and
+settings, with read access to that card's transaction history, policies and card number only; it "can't
+access or view anything else across your Robinhood account" and does not browse or find things to buy.
+Connect command: `claude mcp add robinhood-banking --transport http https://banking-agent.robinhood.com/mcp/banking`.
+The product page ([agentic-credit-card](https://robinhood.com/us/en/agentic-credit-card)) requires the Robinhood
+Gold Card and advertises 3% cash back. This is a payments card, not a brokerage route, so it does not change
+`trading`. Its tool list was not read and nothing was authenticated.
 
 ## Other repos (not endorsed by Robinhood)
 

@@ -150,7 +150,7 @@ say something careless:
 | **Draft-first, tool-flow enforced** | [Trade It](aggregators/trade-agent.md) · [ConnectTrade](aggregators/connecttrade.md) | Must draft, show you, then a second tool call executes (ConnectTrade adds a 2-minute expiry and read/trade token scopes). A server-side step, but the confirm is still a tool call the assistant makes, so it is only as strong as your client's human-in-the-loop. |
 | **Paper / sandbox by default** | [Alpaca](brokers/alpaca.md) (local server only; hosted paper is a separate URL) · [Kraken](brokers/kraken.md) · [Webull](brokers/webull.md) | Live trading is opt-in via an env var or scope. Server-side. |
 | **Live on a tool call** | [Robinhood](brokers/robinhood.md) · [Tradier](brokers/tradier.md) · [tastytrade](brokers/tastytrade.md) (defaults to **production**) · most community servers | No approval step the broker enforces by default (Robinhood has an opt-in toggle, off for MCP accounts). Your client config is the only guardrail. |
-| **Live, and no paper mode exists** | [Public.com](brokers/public.md) | Preflight tools plus your client's approval prompt, OAuth scopes on the hosted server, and dedicated accounts as the real safeguard. Every confirmation is real money. Nothing to practise on. |
+| **Live, and no paper mode exists** | [Public.com](brokers/public.md) | Preflight tools plus your client's approval prompt, OAuth scopes on the hosted server, and dedicated accounts as the real safeguard. The local server (v0.11.0) adds a server-side preflight, elicitation confirm and optional `PUBLIC_COM_MAX_ORDER_*` caps. Every confirmation is real money. Nothing to practise on. |
 
 **Two axes people conflate:** official/community is about *who wrote it*. local/remote
 is about *where it runs*. They're independent — Alpaca and Kraken are official **and**
@@ -183,9 +183,9 @@ First-party. Built or hosted by the broker themselves.
 | [tastytrade](brokers/tastytrade.md) | ✅ Yes | Quotes, option chains, order entry. ⚠️ **Defaults to production**; sandbox is opt-in. Dry-run-gated orders, `READ_ONLY` switch. A community server (`tasty-agent`) also exists | Local |
 | [Webull](brokers/webull.md) | 🔀 Both | Cloud MCP queues order instructions you confirm in the Webull app; `webull-openapi-mcp` (local) places orders directly. 🛡️ **Sandbox by default** | Remote + local |
 | [TradeStation](brokers/tradestation.md) | ✅ Yes | Equities + more. Needs a paid AI tier and a $10k balance | Remote |
-| [Public.com](brokers/public.md) | ✅ Yes | Stocks, ETFs, options, crypto, bonds; brokerage + IRA + business. Hosted OAuth server at `mcp.public.com/mcp`. The local server (v0.10.0) can also buy event contracts; whether the hosted one exposes that is unconfirmed. ⚠️ **No paper mode, all orders live** | Remote + local |
+| [Public.com](brokers/public.md) | ✅ Yes | Stocks, ETFs, options, crypto, bonds; brokerage + IRA + business. Hosted OAuth server at `mcp.public.com/mcp`. The local server (v0.11.0) preflights and confirms every order and can also buy event contracts; whether the hosted one exposes that is unconfirmed. ⚠️ **No paper mode, all orders live** | Remote + local |
 | [eToro](brokers/etoro.md) | ✅ Yes | Official MCP opens and closes positions via two-step `prepare-*` / `place-*` tokens (about 2 min expiry), demo or real account chosen explicitly. Generic `execute-write` has no server-side confirm. Agent Portfolios is still **REST, not MCP** | Remote |
-| [Longbridge](brokers/longbridge.md) | ✅ Yes | US + HK equities, options, warrants. ~164 tools, OAuth 2.1. Most order writes are dry-run until you pass back a confirmation code (a mistake guard, not human approval); multi-leg appears ungated | Remote |
+| [Longbridge](brokers/longbridge.md) | ✅ Yes | US + HK equities, options, warrants. ~203 tools, OAuth 2.1. Since v0.18.0 every money-moving write (orders, multi-leg, DCA, alerts) needs confirmation: an elicitation form on capable clients, otherwise a dry-run code (a mistake guard, not human approval) | Remote |
 | [Tiger Brokers](brokers/tiger-brokers.md) | ✅ Yes | Stocks, options, futures across US/HK/CN/SG. Only guardrail is the `TIGERMCP_READONLY` env var | Local (`uvx`) |
 | [moomoo / Futu](brokers/moomoo.md) | ✅ Yes | Official hosted MCP at `mcp.moomoo.com/mcp` (OAuth; real and simulated orders, 4 skills in `moomoo-agent-plugin`), plus official **Agent Skills** driven by the `moomoo` CLI (no OpenD). Guardrails are skill text; no caps documented | Remote + Local |
 | [TradeZero](brokers/tradezero.md) | ✅ Yes | Official hosted MCP (launched 2026-08-08): 21 tools (14 read, 7 write), OAuth, no market data. Guardrails are client-side only | Remote |
@@ -269,7 +269,7 @@ effectively dead.
 | [Questrade](brokers/questrade.md) | 👁️ No | Read-only, every server found | Local |
 | [Trade Republic](brokers/trade-republic.md) | 👁️ No | ⚠️ Reverse-engineers a private API; **may violate ToS** | Local |
 | [Fineco](brokers/fineco.md) | 👁️ No | Read-only | Local |
-| [Wealthsimple](brokers/wealthsimple.md) | 👁️ No | Public marketing content only — zero account access | Remote |
+| [Wealthsimple](brokers/wealthsimple.md) | ✅ Yes, unofficial | ⚠️ Only via `noahchalifour/ws` (0 stars, created 2026-11-14): private GraphQL API, **ToS forbids API trading**, account-termination risk. Wealthsimple has no official MCP; the other servers are public help/marketing content only | Local |
 | [Deriv](brokers/deriv.md) | 👁️ No | Community repo: 2 read-only tools, upstream now 404. Official hosted `mcp-api.deriv.com/mcp` is docs and schema only and cannot trade | Local |
 | [DEGIRO](brokers/degiro.md) | ✅ Yes, behind a flag | ⚠️ **No official API.** `jaenster/degiro-mcp` uses DEGIRO's private web API (may breach terms, days old); order tools exist only with `DEGIRO_TRADING=true`. `ivanrad07/degiro-mcp` is read-only | Local |
 

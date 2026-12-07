@@ -5,7 +5,7 @@ status: official
 trading: true
 server_type: remote
 source_url: https://public.com/api/docs/templates/hosted-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -15,7 +15,7 @@ confidence: high
 
 Official **hosted** MCP server at `https://mcp.public.com/mcp`, plus an Apache-2.0
 **local** server ([`publicdotcom-mcp-server`](https://github.com/PublicDotCom/publicdotcom-mcp-server),
-v0.10.0, 2026-10-29) for people who would rather run it themselves. The hosted server
+v0.11.0, 2026-11-17) for people who would rather run it themselves. The hosted server
 launched 2026-06-25 and is now the headline path: Public lists Claude, Claude Code,
 ChatGPT, Codex, Perplexity, Grok and Meta Muse as supported clients.
 
@@ -72,7 +72,7 @@ Newer order features (changelog, Aug to Oct 2026): bracket/OCO/OTO via `orderCla
 trailing stop-loss legs on bracket and OTO orders (2026-10-27), market-on-close and
 limit-on-close order types (2026-10-26), notional and fractional limit orders.
 
-The local server (v0.10.0 README) exposes 46 tools by my count of its tables: 35
+The local server (v0.10.0 README; tools not re-counted at v0.11.0) exposed 46 tools by my count of its tables: 35
 read-only (quotes, chains, Greeks, history, tax lots, bond search, event-contract
 browsing, preflights) and 11 write tools (`place_order`, `place_multileg_order`, four
 vertical-spread helpers, `place_short_order`, `buy_event_contract`,
@@ -91,7 +91,9 @@ earlier "read-only over MCP" claim here is stale.
 
 ## Safety / guardrails
 
-**Confirm-first, with a human gate that lives in your client, not in Public's server.**
+**Hosted server: confirm-first, with a human gate that lives in your client, not in Public's server. Local server v0.11.0 (2026-11-17) now enforces a gate itself.**
+
+Local server, per the v0.11.0 release, PR #19 and README (read 2026-12-07): every order tool except `cancel_order` runs an order gate before anything reaches the trading API. It preflights the exact order it would submit (a failed preflight sends nothing), enforces optional env-var caps `PUBLIC_COM_MAX_ORDER_QUANTITY` and `PUBLIC_COM_MAX_ORDER_VALUE` (unset by default; a malformed value blocks every order), and asks the user to confirm through MCP elicitation when the client supports it (`PUBLIC_COM_ORDER_CONFIRMATION`: `auto` default, `required`, `off`; under `auto` a client without elicitation falls back to its own tool-approval prompt, so the gate is not guaranteed human approval). `PUBLIC_COM_READ_ONLY=true` removes every non-read-only tool. The PR says nothing had run against a real API when written and that the same changes were being ported to the hosted server's `develop` branch; whether the hosted server has them was not verified, and neither was the local gate against a live account. Everything below about preflight and client approval still describes the hosted server.
 
 Public's docs describe a preflight step (estimated fill cost, buying-power impact, order
 type) before submission. The preflight tools are separate from the placement tools, and
