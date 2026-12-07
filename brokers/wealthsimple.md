@@ -2,10 +2,10 @@
 name: Wealthsimple
 region: Canada
 status: community
-trading: false
+trading: true
 server_type: remote
 source_url: https://github.com/lwsinclair/wealthsimple-mcp-server
-last_verified: 2026-11-11
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -19,7 +19,8 @@ Wealthsimple's PUBLIC content only: search_wealthsimple_promotions,
 search_wealthsimple_help_centre, get_wealthsimple_help_centre_article,
 get_wealthsimple_status and get_wealthsimple_news. It reads no account data, no
 positions, and places no trades. Wealthsimple publishes no official MCP server and no
-public developer API.
+public developer API. The only trade-capable route is an unofficial, brand-new local
+server (noahchalifour/ws, see Trading scope and Caveats), which is why `trading` is `true`.
 
 ## How to connect
 
@@ -29,7 +30,9 @@ Deploy to Cloudflare Workers (yarn deploy), then connect via npx mcp-remote to <
 
 ## Trading scope
 
-none — public marketing/help content only, zero account access
+lwsinclair/wealthsimple-mcp-server: none, public marketing/help content only, zero account access.
+
+noahchalifour/ws (`ws-mcp`, unofficial, local, Rust, Apache-2.0): registers `preview_order`, `place_order`, `cancel_order` and `limits_status` over Wealthsimple's private web-app GraphQL API when `mode = "trade"`. Modes are `read`, `paper` (simulated against live quotes) and `trade`. Orders go through a single-use ticket from `preview_order`. Shipped default limits in `config.toml`: max order value 500.00, max daily spend 1000.00, 5 orders per day, limit orders only, market hours only, approval above 250.00. Read 2026-12-07 from the README, `config.toml`, `server.rs`, `tool.rs`.
 
 ## Caveats
 
@@ -41,7 +44,7 @@ none — public marketing/help content only, zero account access
   help-centre/promotions/status wrapper. Do not file it as a broker connector.
 - A second community repo, tatianathevisionary/wealthsimple-mcp, is explicitly Help
   Center only (7 tools over the public Zendesk JSON API, no auth, no account data).
-- A trading-capable unofficial server exists: addu390/ws (`ws-mcp`, Rust, Apache 2.0, 1 star, last push 2026-10-03, not archived). README read 2026-11-11: it talks to the same GraphQL API as the Wealthsimple web app, `ws-mcp setup` picks a mode (`read`, `paper` or `trade`) and the accounts the agent may trade in, and it keeps an audit log. Its own README warns the API can change without notice and that automated access may conflict with Wealthsimple's terms. Not verified beyond the README; same account-termination risk as below.
+- TRADING-CAPABLE BUT UNOFFICIAL AND BRAND NEW: noahchalifour/ws (created 2026-11-14, last push 2026-11-14, 0 stars, Apache-2.0, not archived; description "Unofficial Wealthsimple MCP Server and CLI"). Same GraphQL API as the Wealthsimple web app; its README says Wealthsimple has no public API, the API can change without notice and automated access may conflict with Wealthsimple's terms. Treat as high ToS and account-termination risk (see below) and unaudited code. Not run against a live account by this list. The previously listed addu390/ws now returns 404 on the GitHub API, while the new repo's README still says `git clone https://github.com/addu390/ws.git`; whether this is a rename or a copy was not established.
 - Wealthsimple offers no official developer API. Its Terms of Service PROHIBIT
   API-based trading, and the platform detects orders submitted outside official apps;
   flagged accounts receive warnings and face termination. Any 'trading MCP' built on
@@ -53,9 +56,9 @@ none — public marketing/help content only, zero account access
 
 ## Sources
 
-Checked directly on 2026-11-11 (repo still lists the same five public-content tools; 0 stars, last push 2025-05-14):
+Checked directly on 2026-11-11, noahchalifour/ws on 2026-12-07 (repo still lists the same five public-content tools; 0 stars, last push 2025-05-14):
 
 - <https://github.com/lwsinclair/wealthsimple-mcp-server>
-- <https://github.com/addu390/ws> (README, 2026-11-11)
+- <https://github.com/noahchalifour/ws> (README, config.toml, ws-mcp source, 2026-12-07; addu390/ws returned 404 the same day)
 - <https://github.com/orgs/wealthsimple/repositories?q=mcp>
 - <https://github.com/wealthsimple/wealthsimple-mcp-server>

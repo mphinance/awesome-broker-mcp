@@ -5,7 +5,7 @@ status: official
 trading: true
 server_type: remote (hosted)
 source_url: https://open.longbridge.com/docs/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -17,7 +17,7 @@ Longbridge runs an official hosted MCP server at https://mcp.longbridge.com
 (mcp.longbridge.cn for mainland China), with the source published at
 github.com/longbridge/longbridge-mcp — a Rust implementation self-described as the
 'Official MCP server for the Longbridge brokerage'. It is the most complete broker MCP
-in this cluster: 164 tools across 20 categories per the repo README (figure read 2026-10-12 at v0.13.2; latest release is now v0.16.4, 2026-11-11), including a Trade category with 15 tools covering order submission,
+in this cluster: 203 tools per the repo README and the v0.19.0 release notes (read 2026-12-07; the 164 figure was a 20-category sum at v0.13.2 on 2026-10-12; latest release is v0.19.0, 2026-12-05), including a Trade category with 15 tools covering order submission,
 cancellation, replacement and multi-leg option orders. Auth is OAuth 2.1 via browser, no
 manual key handling. It is also listed as an official connector in the Claude and ChatGPT
 directories.
@@ -64,17 +64,8 @@ subscriptions, price alerts, screeners and portfolio analytics.
 
 ## Safety / guardrails
 
-- **Dry run by default on most order writes.** Per the repo source and LAUNCHGUIDE,
-  `submit_order`, `cancel_order`, `replace_order`, the `grid_*` writes and the fund
-  submit/cancel tools preview first and act only when you pass back the three-digit
-  `confirmation_code` the preview returned (an `execute` argument). The source says
-  plainly that this is **not a secret**: the code is derived from the request, so a
-  caller could compute it, and it only catches acting on an order nobody previewed or on
-  a different order than the one previewed. A human approval step has to live in your
-  client.
-- **`submit_multileg_order` has no `execute` argument** in the current `main` source we
-  read, so it appears not to be covered by that gate. Treat it as direct placement and
-  gate it in your client. We did not call it to confirm.
+- **Confirmation on every money-moving write (v0.18.0, 2026-11-27, release notes read 2026-12-07).** Covered: orders, multi-leg orders, grid strategies, fund orders, DCA plans and price alerts. Clients on MCP `2026-07-28` that support form elicitation show the user a confirmation form, and `execute` is ignored. All other clients get a dry run with a three-digit `confirmation_code`, which expires 10 to 20 minutes after the preview. DCA, price-alert and multi-leg writes used to execute on the first call. `tasks/cancel` is refused; withdraw an order with `cancel_order`, which asks the user to confirm.
+- **The code fallback is still a mistake guard, not human approval.** Per the repo source and LAUNCHGUIDE read 2026-10-12 (before v0.18.0; not re-read), the code is derived from the request, so a caller could compute it, and it only catches acting on an order nobody previewed or on a different order than the one previewed. Whether an elicitation-capable client in practice gives a human gate was not tested. A human approval step should still live in your client.
 - **Paper trading.** Sending the header `x-papertrading: true` runs a request against the
   paper environment, and `LONGBRIDGE_PAPERTRADING=true` does it deployment-wide
   (self-hosted). Upstream rejects a paper request made with a real-money token, so the
@@ -87,10 +78,9 @@ subscriptions, price alerts, screeners and portfolio analytics.
 
 - Genuinely capable of live order placement — this is a real execution route, not a
   data-only connector. Gate accordingly.
-- Tool counts vary across sources (the docs page now says '190+ tools across six
-  capability areas', up from '160+'; the repo README says '164 tools' across 20 categories, a figure we
-  summed from its table). The count has grown fast (148 in July). Treat the exact number
-  as approximate. The 28 fund tools are not in the README's category table.
+- Tool counts vary across sources (the docs page said '190+ tools across six
+  capability areas' on 2026-10-12; the repo README now says 203, matching the v0.19.0 release notes, up from 164 at v0.13.2 and 148 in July). Treat the exact number
+  as approximate.
 - Docs do not explicitly enumerate market coverage; availability depends on 'your
   region, account level, and granted OAuth scopes'. The repo scopes it to US and HK
   markets.
@@ -110,13 +100,14 @@ subscriptions, price alerts, screeners and portfolio analytics.
   positions, orders and executions, plus an `fx_rate` tool. v0.16.0 added `get_me`. v0.16.1
   to v0.16.4 are fixes (news source fields, path-id validation, auth, locales, a `signals`
   filter rename). We did not re-count tools in the README after v0.13.2.
+- Releases since v0.16.4 (GitHub, read 2026-12-07): v0.17.0 added a `risk_assessment` tool; v0.18.0 (see Safety) also moved to rmcp 3.11, added order tracking as MCP tasks, new account tools and bundled Agent Skills; v0.19.0 (2026-12-05) added a login-free `/public` endpoint (87 read-only tools), hides `signals`/`signal_detail` from Hong Kong accounts, removed `industry_valuation_dist` and put the count at 203. The earlier note that multi-leg, DCA and alerts execute on the first call is superseded by v0.18.0.
 - v0.13.0 moved quote data from WebSocket to HTTP REST (breaking, mostly relevant to
   self-hosters). v0.13.2 only fixes `limit`/`size` handling in news and topic search and
   rank lists.
 
 ## Sources
 
-Checked directly on 2026-10-12:
+Checked directly on 2026-10-12 (releases v0.17.0 to v0.19.0 and the README tool count re-read 2026-12-07):
 
 - <https://open.longbridge.com/docs/mcp> (and the `.md` source)
 - <https://github.com/longbridge/longbridge-mcp> (2026-11-11: releases v0.14.0 to v0.16.4, PR #171, `src/tools/trade.rs`)
