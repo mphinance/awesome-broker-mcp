@@ -3,9 +3,9 @@ name: TraderEvolution
 region: Global (Dublin — B2B platform vendor licensed to brokers, banks, prop firms)
 status: official
 trading: true
-server_type: unknown
+server_type: n/a  # UNKNOWN, not "no server": vendor does not state the transport
 source_url: https://traderevolution.com/platform/mcp-server/
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: medium
 ---
 
@@ -33,11 +33,18 @@ placement, order modification and cancellation, positions, balances, P&L, trade
 history, quotes, market depth, historical bars and option chains — scoped to whatever
 the licensing broker offers.
 
+## Safety / guardrails
+
+Vendor says orders placed through MCP pass the same server-side pre-trade risk checks (margin validation,
+position limits, instrument restrictions) as any other front-end, and agents cannot bypass them. No
+confirmation step, scopes or paper/live split are described. Vendor claim, not tested.
+
 ## Caveats
 
 - Not a retail broker — B2B only, targeting "brokers, banks, and prop trading firms".
   You cannot connect to this directly as an individual unless your broker licenses
   TraderEvolution and turns the MCP server on.
+- Re-read 2026-12-07: the product page and a companion explainer (traderevolution.com/learn/mcp-server-ai-trading/) are unchanged in substance (31 tools, B2B only, "Request a demo"). Tool names shown: get_quote, get_depth, get_history, get_option_chain, place_order, modify_order, cancel_order, get_orders, get_positions, get_balance, get_trades, get_accounts. Transport (local vs remote) is not stated, so server_type stays unknown. A GitHub search for "traderevolution mcp" returns nothing.
 - No endpoint URL, config snippet, or setup steps are published on the vendor page. It
   only says to "connect any MCP-compatible client" and links a contact form.
 - The 31-tool count and order-placement capability are the vendor's own marketing
@@ -49,6 +56,7 @@ the licensing broker offers.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-12-07:
 
 - <https://traderevolution.com/platform/mcp-server/>
+- <https://traderevolution.com/learn/mcp-server-ai-trading/>

@@ -5,7 +5,7 @@ status: official + community
 trading: true
 server_type: local
 source_url: https://github.com/tastytrade/tastytrade-mcp
-last_verified: 2026-10-09
+last_verified: 2026-12-07
 ---
 
 # tastytrade
@@ -13,11 +13,12 @@ last_verified: 2026-10-09
 ## Overview
 
 tastytrade now has a **first-party** server: [`tastytrade/tastytrade-mcp`](https://github.com/tastytrade/tastytrade-mcp)
-(GitHub org `tastytrade`, repo created 2026-08-14, last push 2026-09-29, 27 stars at check
-time). It wraps the tastytrade open API: quotes, option chains, balances, positions,
+(GitHub org `tastytrade`, repo created 2026-08-14, last push 2026-12-07, 43 stars at check
+time, `package.json` version 1.0.0, no GitHub releases, `server.json` for the MCP
+registry). It wraps the tastytrade open API: quotes, option chains, balances, positions,
 transactions, watchlists and order entry. A longer-running community server,
-[`ferdousbhai/tasty-agent`](https://github.com/ferdousbhai/tasty-agent) (v6.0.1 as of
-2026-06-01), predates it and is covered at the bottom.
+[`ferdousbhai/tasty-agent`](https://github.com/ferdousbhai/tasty-agent) (v7.0.0, a
+TypeScript rewrite, 2026-10-03), predates it and is covered at the bottom.
 
 ## How to connect
 
@@ -36,9 +37,14 @@ purpose.
 
 ## Trading scope
 
-Quotes, instruments, option chains, accounts, balances, positions, transactions,
-watchlists and order entry. Five order-submitting tools, each gated on its own dry-run;
-cancels are separate tools.
+Quotes, instruments, option chains, futures, accounts, balances, positions, transactions,
+watchlists and order entry. **84 tools** (70 read-only, 2 write, 12 destructive),
+confirmed by counting `tastytrade_*` names in `src/mcp-server/tool-metadata.ts` and by the
+README and `server.json`. Five order-submitting tools (`place_order`, `edit_order`,
+`replace_order`, `place_complex_order`, `edit_complex_order`), each gated on its own
+`dry_run_*` tool; cancels are separate tools. The tool list is large (README: about 445 KB
+of `tools/list`, about 349 KB with `TASTYTRADE_READ_ONLY=1`) and there is no tool-filtering
+variable; read-only mode is the only lever.
 
 ## Safety / guardrails
 
@@ -69,11 +75,20 @@ cancels are separate tools.
 - No caller authentication; that is why there is no HTTP/SSE transport.
 - Sandbox resets every 24 hours and cannot quote. Production and sandbox credentials are
   separate OAuth applications and are not interchangeable.
-- Brand new (about two months old at check time). Not tested against a live account.
+- Under daily change: on 2026-12-07 alone the main branch took commits for refusing an
+  order when account checks cannot be read, SIGTERM handling, a 4 MiB result cap and
+  dependency advisories. Still only about four months old. Not tested against a live
+  account. Install is still clone-and-build only (README, re-read 2026-12-07).
 
 ### Community server: `ferdousbhai/tasty-agent`
 
-Local (`uvx tasty-agent`) or Modal-hosted, OAuth 2.0. Multi-leg orders. Orders price off a
-quote-derived mid with **no custom limit prices**, bid/ask guardrail validation and tick
-alignment, dry-run mode, 2 requests/second. Not endorsed by tastytrade. Last verified
-2026-07-16; not re-checked on 2026-10-09 (60+ days old, so treat as aging).
+**v7.0.0 (2026-10-03) is a rewrite**: TypeScript, no tastytrade SDK, npm package
+(`npx -y tasty-agent@7`) instead of the old Python `uvx tasty-agent`, and it deploys to
+Cloudflare Workers (bearer-token protected) instead of Modal. Local stdio, OAuth refresh
+token. Tool names are unchanged from 6.x. Orders price off a quote-derived mid with **no
+custom limit prices**, bid/ask guardrails and tick alignment; every placement is sent to
+the broker as a dry run first and any dry-run warning refuses the order; an unanswered
+order reports an unknown outcome and is never retried; 2 requests/second. The sandbox is
+reachable by setting `TASTYTRADE_API_BASE`. Last push 2026-11-11, not archived, 90 stars.
+Not endorsed by tastytrade. Tools were read from the README, not source. The README also
+promotes a hosted guard-railed product (`spicy.trade`) by the same author; not reviewed.

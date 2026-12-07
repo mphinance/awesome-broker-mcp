@@ -5,7 +5,7 @@ status: community
 trading: false
 server_type: local
 source_url: https://github.com/zachmelin/QuestradeMCP
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -40,11 +40,20 @@ none — every verified server is read-only
   trading-capable.
 - At least five community repos exist (zachmelin/QuestradeMCP, Mathuran/questrade-mcp,
   DrWheelicus/questrade-mcp-server, e88z4/questrade-mcp, harinivenkat02/QuestradeMCP),
-  varying widely in maturity. Only the first two were inspected.
+  varying widely in maturity. Re-checked 2026-12-07: zachmelin (npm `questrade-mcp-server`
+  0.0.13, last push 2026-06-10, 6 stars, README still lists `get_orders` and no placement
+  tool, still carries the unofficial disclaimer); `agustinsacco/questrade-mcp` (new, pushed
+  2026-11-08) and `DrWheelicus/questrade-mcp-server` (pushed 2026-11-13) both state
+  read-only in their READMEs. `BertPlank` and `IIReDeeMeRII` repos are near-empty JSON
+  stubs. Mathuran last pushed 2026-03-24. We read READMEs for the newer ones, not source.
+- One new community README (agustinsacco) says Questrade's "personal apps" cannot trade
+  through the API. We did not verify that against Questrade; it would contradict the
+  "order placement endpoint exists" claim above for personal-use keys, so treat order
+  placement as partner-only until confirmed.
 - Questrade refresh tokens are single-use; token persistence to
   ~/.questrade-mcp/tokens.json is a known operational friction point, and a token
   consumed by another process forces manual regeneration.
-- questrade.com/api returned HTTP 403 to automated fetch, so the absence of an
+- questrade.com/api (and `llms.txt`) still return HTTP 403 to automated fetch (re-tried 2026-12-07), so the absence of an
   official Questrade MCP offering is inferred from search results plus the community
   repos' own 'unofficial' disclaimers, not from a directly fetched first-party page.
 - Strong DIY-wrapper candidate: the official OAuth REST API covers order placement, so
@@ -52,7 +61,7 @@ none — every verified server is read-only
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-07-16; zachmelin and other community READMEs, npm and push dates re-opened 2026-12-07:
 
 - <https://github.com/zachmelin/QuestradeMCP>
 - <https://github.com/mathuran/questrade-mcp>

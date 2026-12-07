@@ -3,9 +3,9 @@ name: Angel One (SmartAPI)
 region: India
 status: community
 trading: true
-server_type: local (stdio, self-run Python)
+server_type: local  # stdio, self-run Python
 source_url: https://github.com/bhavesh0009/angel-one-mcp-server
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: medium
 ---
 
@@ -53,10 +53,15 @@ wrappers only, no official server
   deepjyotk) but were NOT individually verified — do not treat those as confirmed to
   exist.
 - No PyPI package published yet; source install only.
+- Maintenance (2026-12-07): the repo has not been pushed since 2025-07-26 (16 months), still 7
+  stars and 6 commits, not archived. Its README still advertises market orders, plus
+  `DRY_RUN_MODE` and `MAX_ORDER_QUANTITY` env settings. We searched GitHub again and found
+  no official Angel One MCP repo; `angelone.in/llms.txt` has no MCP mention. Absence of an
+  official server is still inferred from those, not from an Angel One statement.
 
 ## Sources
 
-Checked directly on 2026-10-12 (repo stars/commits/PyPI 'Coming Soon' status and the SmartAPI notice re-read; the notice's byte-level change did not touch the static-IP rules):
+Checked directly on 2026-10-12 and re-opened 2026-12-07 (repo stars/commits/push date/PyPI 'Coming Soon' status and the SmartAPI notice re-read; static IP, 10 OPS and market/IOC prohibition wording all still present):
 
 - <https://github.com/bhavesh0009/angel-one-mcp-server>
 - <https://www.angelone.in/news/market-updates/what-s-changing-in-angel-one-s-smartapi-access-from-april-1-2026>

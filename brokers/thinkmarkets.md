@@ -3,7 +3,7 @@ name: ThinkMarkets
 region: Australia / UK (global client base)
 status: official
 trading: true
-server_type: remote (hosted, per-user generated URL)
+server_type: remote  # hosted, per-user generated URL
 source_url: https://www.thinkmarkets.com/en/ai-trading/chelsea-ai/
 last_verified: 2026-10-09
 confidence: high
@@ -48,7 +48,7 @@ Tool names visible on the product page include `partial_close_position` and
 
 - **Cloudflare wall.** Every thinkmarkets.com page serves a bot challenge to curl and headless
   Chromium; these pages were read in a normal desktop browser on 2026-10-09. The upstream
-  check cannot watch them.
+  check cannot watch them. Re-tried 2026-12-07: still HTTP 403 "Just a moment..." to curl and WebFetch, so nothing here was re-read and `last_verified` was not bumped.
 - **Contradiction on ChatGPT.** The product page's FAQ says ChelseaAI works with Claude,
   ChatGPT, Gemini and Copilot, while the same page offers a waitlist for "when ChelseaAI
   launches" on ChatGPT, Perplexity, Gemini and Cursor. Treat Claude as the only confirmed

@@ -4,8 +4,8 @@ region: US / International
 status: official
 trading: draft-only
 server_type: remote
-source_url: https://claude.com/connectors/interactive-brokers
-last_verified: 2026-10-12
+source_url: https://claude.com/marketplace/connectors/interactive-brokers
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -38,7 +38,8 @@ AI/agentic brokerage account required — it connects to your existing IBKR acco
 
 ## Trading scope
 
-The connector page (checked 2026-10-12) lists exactly **10 tools**:
+The connector page (re-checked 2026-12-07; `claude.com/connectors/...` now redirects to
+`claude.com/marketplace/connectors/...`) lists exactly **10 tools**:
 `get_account_balances`, `get_account_positions`, `get_account_summary`,
 `get_order_instructions`, `get_orders`, `get_portfolio_allocation`, `get_price_history`,
 `get_price_snapshot`, `get_trades`, `search_contracts`. There is no order-submit,
@@ -65,7 +66,7 @@ and the press release page now returns 403, so this was not re-verified on 2026-
 guardrail of any trading-capable integration in this directory, and it's architectural
 rather than configurational — there is no env var that turns it off.
 
-claude.com states verbatim (re-checked 2026-10-12): *"Claude never submits orders directly to
+claude.com states verbatim (re-checked 2026-12-07): *"Claude never submits orders directly to
 the market."* The page says drafted trade instructions "are sent to your IBKR account for
 your review and approval." The 10-tool list above is consistent with that, but the tool
 list is Anthropic's directory listing, and Anthropic notes it cannot verify that
@@ -106,13 +107,19 @@ Local-process alternatives that predate the official connector, listed for refer
   <br>*(An earlier version of this page said "21 tools incl. place/modify/cancel." That
   was wrong — the README's tool table lists 11, and only `place_order` writes.)*
 - [`code-rabi/interactive-brokers-mcp`](https://github.com/code-rabi/interactive-brokers-mcp)
-  — OAuth or headless credential auth, full order management. Not independently verified.
+  — OAuth or headless credential auth, full order management. Not independently verified
+  beyond repo metadata (230 stars, not archived, last push 2026-07-21 at the 2026-12-07 check).
 - [`rcontesti/IB_MCP`](https://github.com/rcontesti/IB_MCP) — FastMCP wrapper over IBKR's
   Web API, containerized. Not independently verified.
 - A TWS-API-based server (e.g. `haymant/tws-mcp`) — requires TWS/IB Gateway running
   locally. Not independently verified.
 
 ## Sources
+
+Checked directly on 2026-12-07: the claude.com marketplace listing (same 10 tools, same
+"Claude never submits orders directly to the market" wording, connector URL unchanged),
+an unauthenticated POST to the connector URL (401), and `gh api` for the two community
+repos named above. IBKR-hosted pages and the press release were not re-fetched.
 
 Checked directly on 2026-10-12:
 

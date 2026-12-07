@@ -5,7 +5,7 @@ status: community
 trading: false
 server_type: local
 source_url: https://github.com/morettimarco/fineco-mcp
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: medium
 ---
 
@@ -16,9 +16,9 @@ confidence: medium
 No official FinecoBank MCP server; Fineco does not appear in the openbankingtracker
 agentic-banking directory. Two tiny community MCP servers exist and were verified,
 both read-only personal-finance tooling rather than broker integrations:
-morettimarco/fineco-mcp (1 star, 2 commits — ingests Fineco account/portfolio/order
-CSV exports into a local SQLite DB for Claude Desktop) and rock3r/fineco-helper (1
-star — a single self-contained Rust binary serving owner-only remote MCP over cached
+morettimarco/fineco-mcp (4 stars as of 2026-12-07, last push 2026-03-24 — ingests Fineco account/portfolio/order
+CSV exports into a local SQLite DB for Claude Desktop) and rock3r/fineco-helper (2
+stars, pushed 2026-12-01 — a single self-contained Rust binary serving owner-only remote MCP over cached
 read-only Fineco data: portfolio snapshots, order history, tax data, gated by
 Cloudflare Access).
 
@@ -44,14 +44,22 @@ mutation, ever.'
   FinecoBank'; its README references a credential worker doing read-only Fineco login
   with session cookies, but does not document whether that is an official API or
   scraping — assume scraping and assume ToS risk.
-- Both repos are 1-star, early-stage, single-author projects (fineco-mcp has 2
-  commits). Not production infrastructure.
+- Both repos are small, single-author projects (4 and 2 stars as of 2026-12-07). Not production
+  infrastructure.
+- Re-read 2026-12-07: rock3r/fineco-helper (pushed 2026-12-01) README still says "Read-only. No trading or
+  mutation, ever." Its tools are portfolio, orders-monitor, tax, movements and market reads, plus
+  rate-limited, budget-gated `private_*_refresh_live_sensitive` tools that perform a real Fineco login to
+  refresh cached data; some market tools are disabled in its checked-in deployment policy. It is built for
+  one owner behind Cloudflare Access, so it is a self-hosted service, not a plug-in. morettimarco/fineco-mcp
+  README unchanged in substance (CSV export ingestion, 5 tools). A GitHub search for "fineco mcp" still
+  returns only morettimarco/fineco-mcp. The upstream hash change on the fineco-mcp page was a README
+  edit, not a behaviour change I could find.
 - gabrielerandelli/minus-tracker also surfaces in Fineco/DEGIRO MCP searches but is an
   Italian capital-gains (LIFO/FIFO) tax calculator, not a broker server.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-12-07 (repos, READMEs and metadata; the openbankingtracker page was not re-opened):
 
 - <https://github.com/morettimarco/fineco-mcp>
 - <https://github.com/rock3r/fineco-helper>

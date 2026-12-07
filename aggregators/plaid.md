@@ -5,7 +5,7 @@ status: official
 trading: false
 server_type: remote
 source_url: https://plaid.com/docs/resources/mcp/
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -44,8 +44,9 @@ None.
 - A community server (mcp-server-plaid on PyPI, arjabbar/plaidmcp) also appeared in
   results and is distinct from the official ones. I did not verify it; do not conflate
   it with Plaid's first-party offering.
-- The toolkit repo (github.com/plaid/ai-coding-toolkit, MIT, 31 stars, last push
-  2026-09-11) was fetched on 2026-10-12: its `/sandbox` directory holds the local MCP
+- The toolkit repo (github.com/plaid/ai-coding-toolkit, MIT, 35 stars, not archived, last push
+  2026-11-20 as read on 2026-12-07; the commits seen after 2026-10-12 were README/rules-guide
+  accuracy fixes and a transfer event list tweak, not new tools) was fetched on 2026-10-12: its `/sandbox` directory holds the local MCP
   server (mock data, Sandbox access tokens, webhook simulation). Its README also links
   a Plaid CLI for reading your own financial data from a terminal; that CLI was not
   checked here and is not an MCP server.
@@ -54,7 +55,19 @@ None.
   vendors' products. None is a Plaid-published MCP server, and the Investments data
   involved is read-only.
 
+- Dashboard MCP details re-read 2026-12-07: Production data only (team needs Production
+  approval), "under active development, breaking changes may occur", MCP access tokens expire
+  after 15 minutes (refresh via `/oauth/token`). An unauthenticated POST to the endpoint
+  returns 401, so it is live. Tool list still the same five.
+
 ## Sources
+
+Re-checked directly on 2026-12-07 (docs page: still exactly two servers, same five Dashboard tools; llms.txt MCP entries unchanged in kind; repo `gh api` and commit log):
+
+- <https://plaid.com/docs/resources/mcp/>
+- <https://plaid.com/llms.txt>
+- <https://github.com/plaid/ai-coding-toolkit>
+- <https://api.dashboard.plaid.com/mcp/> (401 unauthenticated)
 
 Checked directly on 2026-10-12 (docs page re-read: still exactly two servers, Dashboard tools unchanged at the five listed, scope `mcp:dashboard`; plaid.com/llms.txt scanned for MCP/agent entries, nothing new that is an MCP server):
 

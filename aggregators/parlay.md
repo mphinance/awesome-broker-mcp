@@ -5,7 +5,7 @@ status: official
 trading: false
 server_type: remote
 source_url: https://github.com/parlay-run/parlay-mcp
-last_verified: 2026-10-09
+last_verified: 2026-12-07
 confidence: medium
 ---
 
@@ -21,12 +21,15 @@ deliberately not exposed. Run by the parlay.run project; the legal operator is u
 ## How to connect
 
 Endpoint: `https://mcp.parlay.run/mcp` (Streamable HTTP). A POST `initialize` answered 200 on
-2026-10-09 (server v0.2.0, protocol 2025-11-25).
+2026-10-09 and again on 2026-12-07 (server v0.2.0, protocol 2025-11-25, no auth needed for the handshake).
 
 **Claude.ai**: Settings → Connectors → Add custom connector → paste the URL → OAuth.
 
 **Cursor / Claude Code / Cline**: add the URL with header `Authorization: Bearer <token>`;
-tokens come from parlay.run/settings/tokens.
+tokens come from parlay.run/settings/tokens. Claude Code JSON config needs `"type": "http"`
+(repo release v0.1.3, 2026-12-02, fixed Claude Code skipping the entry without it; the same
+release made the Gemini CLI extension prompt for OAuth sign-in, `/mcp auth parlay` if not
+prompted). No server-side change was in that release.
 
 You never give it venue API keys.
 
@@ -47,15 +50,19 @@ non-recommendation disclaimer. Manifold is excluded from the real-money comparis
 - **Not a broker aggregator.** It informs prediction-market research and does not execute.
   To trade these venues use each venue's own tooling (see [Kalshi](../brokers/kalshi.md),
   [Polymarket](../brokers/polymarket.md)).
-- The GitHub repo is a connection bundle only (MIT, 6 stars, created 2026-05-08, last push
-  2026-05-26, about 4.5 months quiet). The server itself is closed source.
-- Metered per its README: Free 15 calls/month, Pro $29/month for 150 calls. May change.
+- The GitHub repo is a connection bundle only (MIT, 6 stars, created 2026-05-08, not archived,
+  last push 2026-12-02 for the v0.1.3 config fix). The server itself is closed source.
+- Metered per its README (re-read 2026-12-07): Free 15 calls/month (search_markets,
+  market_brief), Pro $29/month for 150 calls, Team "coming soon". May change.
 - Young project from one org with one public repo; operator identity unconfirmed.
 
 ## Sources
 
+Re-checked directly on 2026-12-07:
+
+- <https://github.com/parlay-run/parlay-mcp> (README, v0.1.3 release notes)
+- <https://mcp.parlay.run/mcp> (initialize, 200)
+
 Checked directly on 2026-10-09:
 
-- <https://github.com/parlay-run/parlay-mcp>
-- <https://mcp.parlay.run/mcp>
 - <https://parlay.run>

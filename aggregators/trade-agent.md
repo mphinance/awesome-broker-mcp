@@ -5,7 +5,7 @@ status: official
 trading: true
 server_type: remote
 source_url: https://docs.tradeit.app/mcp
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -30,21 +30,35 @@ and the repo `trade-agent-mcp` → `trade-it-mcp`.
 
 ## How to connect
 
-Hosted endpoints:
+Hosted endpoint: `https://mcp.tradeit.app/mcp` (Streamable HTTP). The README now says the
+old HTTP+SSE transport "is no longer supported" and `/sse` is only a legacy URL alias for the
+same handler, not an SSE endpoint (this entry used to list SSE as a transport).
 
-- Streamable HTTP: `https://mcp.tradeit.app/mcp`
-- SSE: `https://mcp.tradeit.app/sse`
-
-Create an account at tradeit.app, start the Pro plan free trial, connect your brokerage,
-then point your MCP client at one of the URLs above. Auth via browser-based OAuth.
+Create an account at tradeit.app, connect your brokerage, then point your MCP client at the URL
+above. Auth is browser-based OAuth when the client hits a 401, or a user-created API key as a
+bearer header if your client supports headers. The repo is also packaged as a plugin
+(Claude Code: `/plugin marketplace add trade-it-inc/skills`, then
+`/plugin install trade-it@trade-it`; also Codex, Cursor, VS Code) that bundles the hosted MCP
+connection with a workflow skill.
 
 ## Trading scope
 
-**Brokers:** Robinhood, Charles Schwab, E\*TRADE, Webull, Public, tastytrade.
-**Crypto:** Coinbase, Kraken.
+**Brokers (per the Supported Brokerages guide, 2026-12-07):** Charles Schwab, E\*TRADE,
+Moomoo, Public, Robinhood, tastytrade, TradeStation (plus TradeStation Paper for simulated
+fills) and Webull, with Coinbase and Kraken for crypto.
 
-Stock/crypto buy/sell, limit/stop orders, options spreads, straddles, multi-leg
-strategies.
+**Assets:** stocks and options at most of them, crypto at Coinbase, Kraken and Public, and
+**futures** (new since the 2026-07-16 check) at Robinhood, tastytrade, TradeStation and
+TradeStation Paper, with futures options at tastytrade. Stock/crypto/futures buy/sell,
+limit/stop orders, options spreads and multi-leg strategies; brackets and OCO exist only at
+some brokers (see the guide's table).
+
+**Tools (11 listed in the repo README, Dec 2026):** `hello`, `get_accounts`, `get_holdings`,
+`get_trades`, `search_assets`, `get_future_contracts`, `create_trade`, `create_options_trade`,
+`execute_trade`, `cancel_trade`, `create_trade_link`. The README says the authenticated
+server's tool list is authoritative and "some clients offer account data and Trade Links
+without trading tools". The docs' own MCP tools index (llms.txt) lists 9 and omits `hello`
+and `get_future_contracts`, so counts differ by source.
 
 ## Safety / guardrails
 
@@ -67,16 +81,33 @@ Worth being precise about the limit: this is a **prompt-level** guardrail, not a
 architectural one. It instructs the model not to auto-execute; it doesn't make execution
 impossible the way IBKR's design does. Good practice, not a hard gate.
 
+**New in the Dec 2026 docs: account auto-execution settings can bypass the draft.** The API
+docs say "an account configured for automatic execution may return an already submitted trade
+from a create call. Check the `status`", and the README warns that "account auto-execution
+settings can cause creation itself to submit an order". Futures have a separate "Always
+Confirm Futures" setting; the docs advise keeping it on for a draft-first flow, and creation
+can submit immediately when futures auto-execution is enabled. So draft-first holds only if
+those account settings are on confirm.
+
 ## Caveats
 
-- Requires a Pro plan (free trial available) — not free-tier accessible.
-- Repo is active (27 commits, not archived).
+- The 2026-07-16 claim "requires a Pro plan (free trial)" was not re-verified. The docs now
+  only tie a Pro plan to real-time data refresh on the read tools (1-minute per-account
+  cooldown); whether MCP trading itself needs Pro was not confirmed.
+- Repo `trade-it-inc/trade-it-mcp`: not archived, 62 stars, last push 2026-11-25 (README and
+  icon edits for Glama badge, futures note and the supported-brokerages list; no releases).
+- Not authenticated or exercised; tool list is from the README and docs.
 - Listings under the old "Trade Agent" name still circulate; they point at the same
   product.
 
 ## Sources
 
+Re-checked directly on 2026-12-07:
+
+- <https://docs.tradeit.app/mcp>, <https://docs.tradeit.app/llms.txt>, <https://docs.tradeit.app/llms-full.txt>
+- <https://docs.tradeit.app/brokerages>
+- <https://github.com/trade-it-inc/trade-it-mcp> (README, commit log, `gh api` repo state)
+
 Checked directly on 2026-07-16:
 
 - <https://docs.tradeit.app/mcp>
-- <https://github.com/trade-it-inc/trade-it-mcp>

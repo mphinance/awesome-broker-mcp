@@ -5,7 +5,7 @@ status: none
 trading: false
 server_type: n/a
 source_url: none found
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -45,7 +45,7 @@ None.
 
 ## Sources
 
-Checked directly on 2026-10-12 (BankSync M1 page re-read: still generic, read-only data scopes incl. trade history, explicit non-affiliation disclaimer; GitHub repo searches for M1 Finance MCP still return 0; Truthifi hub still lists M1):
+Checked directly on 2026-12-07 (BankSync M1 page re-read: still generic, read-only data scopes incl. holdings and trade history, explicit non-affiliation disclaimer; BankSync `llms.txt` grew but is generic; GitHub repository search for M1 Finance MCP still returns 0; `m1.com/llms.txt` has no MCP or API mention; Truthifi hub still lists M1 and still says Claude cannot place trades):
 
 - <https://github.com/search?q=%22m1+finance%22+mcp&type=repositories>
 - <https://banksync.io/agent/m1-finance-with-cline>

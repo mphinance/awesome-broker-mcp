@@ -3,9 +3,9 @@ name: Tiger Brokers
 region: Asia (Singapore/HK/China) — multi-market
 status: official
 trading: true
-server_type: local (stdio, uvx)
+server_type: local  # stdio, uvx
 source_url: https://docs.itigerup.com/docs/mcp
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -30,15 +30,21 @@ uvx tigermcp — with env vars TIGEROPEN_TIGER_ID, TIGEROPEN_PRIVATE_KEY, TIGERO
 
 Stocks, options and futures across US, HK, CN and SG markets via Tiger Open API.
 
-Tool surface (read from `server.py` on the SDK repo's main branch, 2026-10-12): about 23
-registered tools. Market data (quotes, depth, ticks, K-lines, intraday, capital flow,
+Tool surface (read from `server.py` on the SDK repo's main branch, re-read 2026-12-07): about
+23 registered tools, unchanged in shape since October. Market data (quotes, depth, ticks, K-lines, intraday, capital flow,
 option expirations/chains, market status), account (positions, assets, asset analysis),
 contract lookup, and order tools: `preview_order`, `place_order`, `cancel_order`,
-get orders, get order detail, get transactions. Order types handled in code: MKT, LMT,
-STP, STP_LMT, TRAIL, TWAP, VWAP, with optional time-in-force and outside-RTH flags.
+get orders, get order detail, get transactions. Order types: the helper code handles MKT, LMT, STP,
+STP_LMT, TRAIL, TWAP and VWAP, but the `preview_order` and `place_order` tool schemas
+constrain `order_type` to `MKT|LMT|STP|STP_LMT` by regex, so TRAIL/TWAP/VWAP look
+unreachable through the MCP tools (read from the schema, not exercised). Optional
+time-in-force, outside-RTH flag and `trading_session_type`; the quote tools list
+PreMarket/Regular/AfterHours/OverNight sessions.
 There is **no modify/replace-order tool**. The repo is ahead of the PyPI release in
-time (main last pushed 2026-09-17, PyPI still 0.1.7), so the published package may differ
-slightly from the source read here.
+time (main last pushed 2026-12-06, SDK release v3.9.5 on 2026-12-06; PyPI `tigermcp` is
+still 0.1.7 from 2026-03-03, re-checked), so the published package may differ from the
+source read here. The SDK version bump (v3.7.0 to v3.9.5) that tripped the upstream check
+is the whole SDK, not specifically the MCP server.
 
 ## Caveats
 
@@ -46,7 +52,7 @@ slightly from the source read here.
   Tiger private key.
 - Auth is a Tiger ID + RSA private key + account number in env vars, not OAuth. Key
   material sits on the host machine.
-- PyPI package is at v0.1.7 (released 2026-03-03) — early version numbering despite
+- PyPI package is at v0.1.7 (released 2026-03-03, still the latest on 2026-12-07) — early version numbering despite
   official authorship; expect API churn.
 - Officiality is stated on Tiger's own docs site and the package is authored by
   TigerBrokers (openapi@itiger.com). The server code lives inside the SDK package; there
@@ -69,7 +75,9 @@ slightly from the source read here.
 
 ## Sources
 
-Checked directly on 2026-10-12:
+Checked directly on 2026-10-12, re-opened 2026-12-07 (docs page `.md` still `updatedAt`
+2026-08-11 and Chinese-language, so its config is unchanged; `server.py`, PyPI JSON and
+release list re-read):
 
 - <https://docs.itigerup.com/docs/mcp> and its `.md` export (config JSON, TIGERMCP_READONLY wording, env vars)
 - `tigeropen/examples/ai/mcp_server/tigermcp/server.py` in <https://github.com/tigerfintech/openapi-python-sdk> (tool list, read-only gating, order types)

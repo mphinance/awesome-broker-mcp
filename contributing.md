@@ -31,7 +31,7 @@ worth protecting.
 | `region` | string | Where you can actually open an account. |
 | `status` | `official` \| `community` \| `aggregator-only` \| `none` | See below. |
 | `trading` | `true` \| `false` \| `draft-only` | Can it place a real order? See below. |
-| `server_type` | `remote` \| `local` \| `n/a` | Hosted URL vs. a process on your machine. |
+| `server_type` | `remote` \| `local` \| `remote + local` \| `n/a` | Hosted URL vs. a process on your machine. Put detail in a trailing `# comment`, not in the value. |
 | `source_url` | URL | The single best first-party source. |
 | `last_verified` | `YYYY-MM-DD` | **The date you personally checked.** |
 

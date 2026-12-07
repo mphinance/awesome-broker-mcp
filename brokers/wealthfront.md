@@ -5,7 +5,7 @@ status: none
 trading: false
 server_type: n/a
 source_url: none found
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -51,3 +51,8 @@ Checked directly on 2026-07-16:
 - <https://github.com/search?q=wealthfront+mcp&type=repositories>
 - <https://viasocket.com/mcp/wealthfront>
 - <https://truthifi.com/connect-hubs/claude-finance>
+- Re-checked 2026-12-07: GitHub search for "wealthfront mcp" turns up no MCP server,
+  `wealthfront.com/llms.txt` (3 KB) does not mention MCP, the viaSocket page is still a
+  placeholder ("Request a new Action for Wealthfront"), and Truthifi still has a
+  Wealthfront connect guide (aggregator, read-only per its own claims; the Truthifi hub page
+  itself changed since October but its Wealthfront claim was not re-read here).

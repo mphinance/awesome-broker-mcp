@@ -5,7 +5,7 @@ status: none
 trading: false
 server_type: n/a
 source_url: none found
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -29,12 +29,13 @@ None.
 
 ## Caveats
 
-- GitHub search for 'rithmic mcp' returned an explicit 0 results.
+- GitHub search for 'rithmic mcp', 'rithmic model context protocol' and 'amp futures mcp' returned 0 results (2026-12-07). The ampfutures.com and rithmic.com home pages contain no 'MCP' string (curl, 2026-12-07). A web search surfaced only AlgoChains' PyPI MCP server, which lists a `check_rithmic_status` tool; not opened, not evidently AMP-specific.
+- NinjaTrader's new official MCP server (see the NinjaTrader entry) is for Tradovate and NinjaTrader users and does not route through Rithmic; it does not make AMP/Rithmic accounts reachable.
 - Searches for 'AMP Futures MCP' are polluted by Amplitude (the analytics vendor),
   whose MCP server is unrelated. Do not conflate.
 - INDIRECT ROUTE, heavily conditioned: an AMP account connected to NinjaTrader 8 could
   in principle be driven by the NinjaTrader community MCP servers, since those talk to
-  the NT8 platform rather than to the broker's API. BUT as of April 10 2026
+  the NT8 platform rather than to the broker's API. BUT as of April 10 2026 (claim from the 2026-07-16 pass, not re-verified)
   NinjaTrader restricted AMP's ability to enable NinjaTrader for new traders/new
   setups — only grandfathered existing users retain access. This route is closed to
   new AMP customers.
@@ -46,6 +47,8 @@ None.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-12-07 (GitHub search via CLI, home pages via curl); the April 2026 NinjaTrader restriction was not re-checked:
 
 - <https://github.com/search?q=rithmic+mcp&type=repositories>
+- <https://www.ampfutures.com/>
+- <https://www.rithmic.com/>

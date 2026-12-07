@@ -5,7 +5,7 @@ status: none
 trading: false
 server_type: n/a
 source_url: none found
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -46,6 +46,6 @@ None.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-07-16; re-opened 2026-12-07 (alash3al/stash still the agent-memory product, pushed 2026-11-28, so the upstream-check hit is that name-collision repo, not the broker; GitHub search for Stash invest MCP still returns nothing; `stash.com/llms.txt` has no MCP mention and `stash.com/api` is 404):
 
 - <https://github.com/alash3al/stash>

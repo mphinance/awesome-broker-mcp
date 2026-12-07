@@ -1,11 +1,11 @@
 ---
 name: Tradovate
 region: US
-status: community
+status: official
 trading: true
-server_type: local (stdio; Go binary or Node)
-source_url: https://github.com/0xjmp/mcp-tradovate
-last_verified: 2026-07-16
+server_type: remote  # official hosted (shared with NinjaTrader), Demo/Live URLs; community local servers also exist
+source_url: https://docs.ninjatrader.com/mcp
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -13,41 +13,65 @@ confidence: high
 
 ## Overview
 
-No official Tradovate MCP server, despite Tradovate being owned by NinjaTrader Group.
-Multiple community servers exist and are confirmed in GitHub's index. The most
-established is 0xjmp/mcp-tradovate (16 stars, Go, MIT, by Jake Peterson), offering
-auth, order placement/cancellation/fill tracking, market data, position viewing and
-risk controls (daily loss limits, drawdown caps, position sizing).
-ozmnf4/tradovate-mcp (2 stars, JS) also places orders via a tv_place_order tool.
+**Changed since the 2026-07-16 check: Tradovate users now have an official MCP server.** Tradovate is
+owned by NinjaTrader Group, and NinjaTrader's developer docs describe one MCP server that is "available
+only to Tradovate and NinjaTrader users". It is hosted on the `tradovateapi.com` domain, authorizes with
+OAuth 2.1 against Tradovate's own authorization servers (`demo.tradovateapi.com`, `live.tradovateapi.com`),
+and exposes 29 tools. See the [NinjaTrader entry](ninjatrader.md) for the full tool list, scopes and
+guardrails; this page records the Tradovate-specific parts. NinjaTrader's skills repo labels the service a
+beta.
+
+Community servers (below) predate it and are now mostly superseded for anyone who just wants an agent on a
+Tradovate account.
 
 ## How to connect
 
 ```bash
-npx -y @smithery/cli install @0xjmp/mcp-tradovate --client claude — or clone https://github.com/0xjmp/mcp-tradovate, build with Go, and put Tradovate credentials in .env.
+# Demo (simulated money), start here
+claude mcp add ninjatrader-demo --transport http https://mcp-demo.tradovateapi.com/mcp
+# Live (real money)
+claude mcp add ninjatrader-live --transport http https://mcp-live.tradovateapi.com/mcp
 ```
+
+Then `/mcp` and authenticate with your Tradovate login in a desktop browser. The server names
+`ninjatrader-demo` / `ninjatrader-live` match NinjaTrader's skills plugin (`NT-NinjaTrader/mcp-skills`).
+Both endpoints answer an unauthenticated POST with HTTP 401 and OAuth discovery headers (checked
+2026-12-07, no authentication attempted).
 
 ## Trading scope
 
-Futures via the Tradovate API — market and limit orders with configurable
-time-in-force, plus order modify/cancel and position viewing.
+Futures and event contracts: place, modify and cancel orders (with OCO/OSO brackets), flatten positions,
+dry-run an order with `estimate_order`, read portfolio, quotes, depth of market, history and performance,
+set risk limits and price alerts. Details in the NinjaTrader entry.
+
+## Safety / guardrails
+
+- Per-permission OAuth consent (Orders: Full Access is the trading scope); read-only grants are possible.
+- Six of seven write tools carry the MCP destructive-action hint, so most clients ask before running them.
+- Orders pass the platform's pre-trade risk engine; optional per-connection exposure/volume caps and a
+  product allowlist. Demo and Live are separate servers.
 
 ## Caveats
 
-- No official first-party MCP server.
-- 0xjmp/mcp-tradovate's latest release is v0.0.10 dated March 7 2025 — roughly 16
-  months stale as of July 2026. Verify it still works against the current Tradovate
-  API before trusting it with orders.
-- Other in-index options are small/unproven: alexanimal/tradovate-mcp-server (1 star),
-  lwsinclair/TradovateMCPServer (0 stars), ocrosby/market-bridge (5 stars, Python,
-  bridges Tradovate/Bookmap/Thinkorswim for /ES data).
-- I did not fetch a first-party Tradovate page confirming their MCP stance, so the 'no
-  official server' finding rests on absence of evidence in search plus GitHub — hence
-  no source_url.
+- Beta label comes from NinjaTrader's skills repo; docs pages do not mention it. Expect changes.
+- Not enumerated over MCP (needs OAuth, not attempted); tool count is from the docs reference page.
+- Community servers, state as of 2026-12-07 via GitHub API:
+  - 0xjmp/mcp-tradovate: 22 stars, Go, last push and latest release (v0.0.10) both 2025-03-07, about 21
+    months stale. Verify against the current Tradovate API before trusting it with orders.
+  - ozmnf4/tradovate-mcp: 2 stars, pushed 2026-04-05 (has a `tv_place_order` tool per the earlier check).
+  - alexanimal/tradovate-mcp-server (1 star, 2025-03), lwsinclair/TradovateMCPServer (0 stars, 2025-07),
+    ocrosby/market-bridge (7 stars, Python, pushed 2026-04-19, bridges Tradovate/Bookmap/Thinkorswim data).
+    Not re-read.
+- CrossTrade (independent vendor) also runs a hosted MCP with `Tv_` tools for linked Tradovate accounts,
+  on its Elite plan, per its llms.txt; see the NinjaTrader entry.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-12-07:
 
-- <https://github.com/0xjmp/mcp-tradovate>
-- <https://github.com/ozmnf4/tradovate-mcp>
-- <https://github.com/search?q=tradovate+mcp&type=repositories>
+- <https://docs.ninjatrader.com/mcp>, `/mcp/connect`, `/mcp/authentication`, `/mcp/tools`
+- <https://github.com/NT-NinjaTrader/mcp-skills>
+- <https://mcp-demo.tradovateapi.com/mcp> and <https://mcp-live.tradovateapi.com/mcp> (401 only)
+- <https://github.com/0xjmp/mcp-tradovate> (repo metadata and releases via API)
+- <https://github.com/ozmnf4/tradovate-mcp>, a GitHub repository search for "tradovate mcp"
+- <https://crosstrade.io/llms.txt>

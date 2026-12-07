@@ -1,11 +1,11 @@
 ---
 name: Deriv
 region: Global (ex-US) — Malta / Cyprus
-status: community
+status: none
 trading: false
-server_type: local (stdio; uv or Docker)
+server_type: n/a
 source_url: https://tradersview.deriv.com/
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: medium
 ---
 
@@ -13,44 +13,47 @@ confidence: medium
 
 ## Overview
 
-Deriv has no official MCP server. Trade press lumps Deriv into the broker-MCP wave
-because of its TradersView product, but I fetched tradersview.deriv.com and it is a
-login-free web market-analysis dashboard with zero references to Model Context
-Protocol and no trading — it is not an MCP route at all. The only actual MCP option is
-a stale two-tool read-only personal project.
+Deriv has no official MCP server, and as of 2026-12-07 no working community one either. Trade
+press lumps Deriv into the broker-MCP wave because of its TradersView product, but
+tradersview.deriv.com is a login-free web market-analysis dashboard (its `llms.txt` and home page
+re-read 2026-12-07: no mention of MCP or Model Context Protocol, no trading). It is not an MCP
+route. The only MCP option found in October, a two-tool read-only personal project
+(`raju-deriv/mcp-deriv-api-server`), now returns 404 on GitHub (the GitHub API no longer lists it
+under that user; a 0-star mirror survives at `mcp-research/raju-deriv__mcp-deriv-api-server`).
+Status therefore moves from community to none.
 
 ## How to connect
 
-```bash
-uv run server.py  (or: docker build -t deriv-api-mcp .) — requires DERIV_API_TOKEN in a .env file; then add to your Claude config.
-```
+Nothing to connect to. Deriv's own API docs (`developers.deriv.com/llms.txt`, a new Deriv API with
+OAuth2 or PAT bearer auth and WebSocket options trading) contain no MCP mention.
 
 ## Trading scope
 
-none — read-only, and barely that: 2 tools (`get_active_symbols`,
-`get_account_balance`).
+none. No MCP server to trade through.
 
 ## Caveats
 
-- Correcting a common error: LeapRate and similar coverage frame Deriv's TradersView
-  as its MCP play. It is not. I fetched the site — no MCP endpoint, no Model Context
-  Protocol mention, no order placement. It is a marketing/acquisition dashboard.
-- No official Deriv MCP server found anywhere (web, GitHub, npm).
-- The community repo is minimal and abandoned: 0 stars, 4 commits, last push
-  2025-01-07 (~21 months stale). Verified via GitHub API.
-- The `raju-deriv` GitHub handle suggests a Deriv employee, but the repo sits under a
-  personal account, not a Deriv org — treat as community/personal, NOT official,
-  despite aggregator sites (mcpmarket, skywork) mislabeling it "the official
-  implementation".
-- Only 2 read-only tools. It cannot place trades. This is a demo, not a usable trading
-  route.
-- DIY-wrapper candidate: Deriv's WebSocket API is public and well documented.
+- Correcting a common error: LeapRate and similar coverage frame Deriv's TradersView as its MCP
+  play. It is not. No MCP endpoint, no Model Context Protocol mention, no order placement.
+- No official Deriv MCP server found in web docs, `developers.deriv.com/llms.txt`,
+  `api.deriv.com/llms.txt`, `tradersview.deriv.com/llms.txt`, the `deriv-com` GitHub org (a repo
+  search for "mcp" there returns 0), or an npm search for "deriv mcp" (no Deriv-published MCP
+  package). `mcp.deriv.com` does not resolve; `api.deriv.com/mcp` returns a 301 redirect that was
+  not followed.
+- The old community repo was minimal and already stale (0 stars, 4 commits, last push
+  2025-01-07, 2 read-only tools: `get_active_symbols`, `get_account_balance`) before it vanished.
+  The `raju-deriv` handle suggested a Deriv employee, but it was a personal account, never an
+  org; aggregator sites that labelled it "the official implementation" were wrong. Whether it was
+  deleted or made private could not be determined.
+- DIY-wrapper candidate: Deriv's WebSocket API is public and documented.
 
 ## Sources
 
-Checked directly on 2026-10-12 (TradersView page re-fetched: still no MCP/Model Context Protocol text; repo stats re-pulled; developers.deriv.com and api.deriv.com llms.txt contain no MCP mention; npm search for deriv mcp finds no Deriv-published MCP package):
+Checked directly on 2026-12-07:
 
-- <https://tradersview.deriv.com/>
-- <https://github.com/raju-deriv/mcp-deriv-api-server>
-- <https://www.leaprate.com/technology/broker-mcp-ai-agent-trading-infrastructure-race-2026/>
-- <https://fxnewsgroup.com/forex-news/retail-forex/deriv-launches-tradersview-ai-based-market-intelligence-platform/>
+- <https://tradersview.deriv.com/> and its `llms.txt`
+- <https://developers.deriv.com/llms.txt>, <https://api.deriv.com/llms.txt>
+- GitHub API: `raju-deriv/mcp-deriv-api-server` (404), user repo list, `deriv-com` org search
+- npm registry search "deriv mcp"
+
+Earlier (2026-10-12): the LeapRate and FXNewsGroup articles (third-party; not re-read).

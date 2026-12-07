@@ -5,7 +5,7 @@ status: none
 trading: false
 server_type: n/a
 source_url: none found
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -46,3 +46,7 @@ Checked directly on 2026-07-16:
 
 - <https://api.github.com/search/repositories?q=%22hargreaves+lansdown%22&sort=stars&order=desc>
 - <https://www.openbankingtracker.com/agentic-banking-and-mcp>
+- Re-checked 2026-12-07: `gh search repos` for "hargreaves lansdown mcp" returned nothing,
+  a web search found no HL announcement or connector, and `hl.co.uk/llms.txt` (14 KB)
+  does not mention MCP. Still a confirmed negative. (We did not re-check the openbankingtracker
+  page or the older unofficial scrapers' star counts.)

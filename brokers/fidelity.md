@@ -5,7 +5,7 @@ status: community
 trading: true
 server_type: local
 source_url: https://github.com/tylerflar/claude-fidelity-mcp
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: medium
 ---
 
@@ -14,8 +14,10 @@ confidence: medium
 ## Overview
 
 There is **no official** Fidelity MCP server, and no public retail API to build one on.
-Truthifi confirms as of June 12, 2026 that "Fidelity hasn't published an official MCP,
-and it has no public retail API."
+Truthifi's page now says "No official Fidelity Investments MCP server as of November
+2026; community-built servers exist" (earlier: June 12, 2026). Our own web search on
+2026-12-07 also found no Fidelity-published server or Claude marketplace connector; that
+is absence of evidence from search, not a read of Fidelity's site.
 
 But a direct **community** server does exist, and it places orders —
 [`tylerflar/claude-fidelity-mcp`](https://github.com/tylerflar/claude-fidelity-mcp). It
@@ -56,7 +58,7 @@ you can set once that prevents it.
 
 ## Caveats
 
-- **Original repo gone as of 2026-10-09.** `github.com/tylerflar/claude-fidelity-mcp` returns
+- **Original repo gone as of 2026-10-09, still 404 on 2026-12-07.** `github.com/tylerflar/claude-fidelity-mcp` returns
   404 and the Wayback Machine has no snapshot. A **copy of the full history** survives at
   `github.com/naelmohammad/claude-fidelity-mcp` (not a GitHub fork; 12 commits, all authored
   by TylerFlar, 2026-03-31 to 2026-04-13, head `d45a68e`; MIT licence). A local clone was
@@ -80,10 +82,20 @@ you can set once that prevents it.
   whenever they change their front-end. Treat it as fragile by construction.
 - Small and young: MIT, TypeScript, created 2026-04-01, last push 2026-04-13, 4 stars,
   12 commits at the time of the copy (pre-deletion figures). Not battle-tested.
-- **Other community servers appeared (found 2026-10-12, not audited):**
-  `jaketuring999/fidelity-mcp` (created 2026-10-07, 0 stars) is explicitly read-only: six
-  tools for accounts, balances, positions, tax lots and performance via your existing Chrome
-  session; its README says orders and transfers are out of scope. `koreyboone/fidelity-mcp`
+- **Other community servers (found 2026-10-12, re-checked 2026-12-07, not audited):**
+  `jaketuring999/fidelity-mcp` (created 2026-10-07, 1 star, last push 2026-12-04, no
+  licence file) is explicitly read-only: **seven** tools now (accounts, balances, positions,
+  tax lots, performance, balance history, and a monthly-funding tool added 2026-12-01),
+  via your existing Chrome session over Chrome remote debugging; it runs a local
+  Streamable HTTP server at `127.0.0.1:3444/mcp` with OAuth. Its README says it cannot
+  place orders or make transfers, but also warns that Chrome debugging "grants
+  browser-wide control to the local app". Read from README only; the source was not read.
+  `jiaweitang22/claude-fidelity-mcp` (created 2026-10-23, 1 star, MIT, 3 commits) is a new
+  Playwright server with the same 13 tools as the original plus `fidelity_stage_order`
+  (fills the order and leaves the final Place click to you) and `fidelity_rebalance_plan`
+  (no placement); its README and source say `fidelity_transfer` now also defaults to
+  `dry_run: true`, unlike the original copy. It looks like a derivative of the deleted
+  original (that is inference). Tools counted in source (13). `koreyboone/fidelity-mcp`
   (0 stars, created 2026-04-21) drives the Fidelity Trader+ desktop app over WebView2 CDP
   and has chart order tools (`fidelity_chart_place_order`, `fidelity_trade_from_chart`); its
   README says `fidelity_trade_from_chart` only opens the native order panel for manual
@@ -93,9 +105,11 @@ you can set once that prevents it.
 
 ## Sources
 
-Checked directly on 2026-07-16 (repo cloned, `src/index.ts` read); re-checked 2026-10-12 (original repo still 404, naelmohammad copy unchanged since 2026-04-13, GitHub search for other Fidelity MCPs, SnapTrade llms.txt re-fetched):
+Checked directly on 2026-07-16 (repo cloned, `src/index.ts` read); re-checked 2026-10-12 and 2026-12-07 (original repo still 404, naelmohammad copy unchanged since 2026-04-13, GitHub search for other Fidelity MCPs, jaketuring999 and jiaweitang22 READMEs, jiaweitang22 source cloned, Truthifi page re-read; the 2026-12-07 pass did not re-clone the naelmohammad copy):
 
 - <https://github.com/tylerflar/claude-fidelity-mcp>
 - <https://snaptrade.com/brokerages/fidelity>
 - <https://github.com/jaketuring999/fidelity-mcp>
 - <https://github.com/koreyboone/fidelity-mcp>
+- <https://github.com/jiaweitang22/claude-fidelity-mcp>
+- <https://truthifi.com/providermcps/fidelity-mcp>

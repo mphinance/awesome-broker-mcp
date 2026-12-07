@@ -5,7 +5,7 @@ status: official
 trading: true
 server_type: remote
 source_url: https://www.tradestation.com/platforms-and-tools/mcp/
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -46,8 +46,14 @@ Tunnel)"** and enter the endpoint above. No local process, no Node.js.
 
 **Two hard gates, not just account setup:**
 
-- Active **Claude Pro** subscription (or an equivalent supported ChatGPT tier)
-- Minimum **$10,000** TradeStation account balance for MCP access
+- Paid **Claude Pro** or **ChatGPT Plus** subscription (the product page's FAQ and schema
+  name those two; the 2026-07-16 article listed more ChatGPT tiers)
+- Minimum eligible **$10,000** TradeStation account balance for MCP access
+
+Re-confirmed on the product page 2026-12-07, which also says to request access in HUB on the
+Platforms page. The page now also advertises a separate **institutional MCP** ("MCP for
+professional teams", a permissioned layer over execution, market data and account
+management APIs); not examined further here.
 
 ## Trading scope
 
@@ -75,15 +81,21 @@ Confirmation-in-the-client is weaker — it's the same surface the agent is oper
 
 ## Caveats
 
-- `tradestation.com` returned HTTP 403 to earlier automated fetches; the 2026-07-16
-  ChatGPT setup article is the fetchable first-party source for the endpoint.
+- `tradestation.com` returned HTTP 403 to earlier automated fetches; as of 2026-12-07 the
+  product page, `llms.txt` and the new `llms-full.txt` fetch fine. The endpoint is alive
+  (an unauthenticated initialize returns `401`, and
+  `/.well-known/oauth-protected-resource` lists scopes `openid`, `profile`). No tool list is
+  published, so the exact tools and any per-tool confirmation mechanics remain unverified;
+  the page only says "explicit confirmations before orders are placed".
+- The 2026-12-07 `llms-full.txt` mentions MCP only as a one-line link to the product page;
+  no new technical detail there.
 - Community alternative if the official gate (paid AI tier + $10k) doesn't fit:
   [`maven81g/tradestation_mcp`](https://github.com/maven81g/tradestation_mcp) — Node.js
   18+, local, OAuth env vars. Third-party, not independently verified.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-07-16, product page re-opened 2026-12-07:
 
 - <https://www.tradestation.com/platforms-and-tools/mcp/>
 - <https://github.com/maven81g/tradestation_mcp>

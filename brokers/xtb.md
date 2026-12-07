@@ -5,7 +5,7 @@ status: community
 trading: true
 server_type: local
 source_url: https://github.com/mcp-research/sharplygroup__xtb-mcp-server
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: low
 ---
 
@@ -56,12 +56,18 @@ longer published.
   republish by 'mseep' (not the original author) pinned at 0.1.2 from April 2025, and
   its repo link is dead. Recommending it would be recommending unaudited, unmaintained
   code that can place live trades.
+- Re-check 2026-12-07: upstream sharplygroup/xtb-mcp-server still 404s (GitHub API); the mcp-research mirror
+  still shows 1 star, last push 2025-03-01, not archived; `@mseep/xtb-mcp-server` still `latest` 0.1.2
+  (registry modified 2025-04-17) with its repository field pointing at the dead repo. GitHub repository
+  searches for "xtb xstation mcp" and "xtb broker mcp trading" return nothing. The xtb.com xStation page
+  contains no real MCP mention (the only string hits were inside base64 image data) and xtb.com/llms.txt
+  is a 404 page. A web search found no XTB-published MCP.
 - The original README itself warned it is 'provided as an example and should be used
   at your own risk' with live accounts.
 
 ## Sources
 
-Checked directly on 2026-07-16:
+Checked directly on 2026-12-07:
 
 - <https://github.com/sharplygroup/xtb-mcp-server>
 - <https://github.com/sharplygroup>

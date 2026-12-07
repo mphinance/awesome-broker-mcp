@@ -5,7 +5,7 @@ status: official
 trading: false
 server_type: remote
 source_url: https://truthifi.com/mcp-tools
-last_verified: 2026-07-16
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -43,9 +43,11 @@ accounts in any way."*
 stating.**
 
 Truthifi's marketing page says "strictly read-only." Their more technical tools page is
-narrower and more accurate: *"Read-only by default. Nearly every tool only reads your
-data; the two write tools, `run_scan` and `create_asset_liability`, are clearly
-marked."* There is also a `delete_asset_liability`.
+narrower and more accurate. As of 2026-12-07 it says the server has **30 tools** and: *"Three
+of the 30 tools change data inside Truthifi, and each is marked: `create_asset_liability`,
+`delete_asset_liability` and `run_scan`."* (July 2026 wording listed two write tools and
+mentioned delete separately.) `run_scan` triggers a live data refresh from your institution
+and costs 3 credits.
 
 So the server has write tools. **None of them trade, move money, or touch brokerage
 state** — they run scans and CRUD manually-entered assets/liabilities inside Truthifi's
@@ -61,11 +63,25 @@ MCP-specific).
 
 ## Caveats
 
+- **Credits and plans** (tools page, 2026-12-07): every tool call spends credits (most 1,
+  `get_dated_holdings` 2, `run_scan` 3, nine tools free). Free tiers get 25 credits a month
+  (5 a day) and the page says some tools need a paid plan: `get_fees` needs Connect Max or
+  Monitoring and up, and `create_asset_liability`, `get_groups`, `get_advisors`,
+  `get_performance_history`, `get_findings` and several others need a paid tier. The
+  `get_transactions` page size also scales by plan (20, 100 or 150).
+- The 18,000+ institution figure in the Overview is from the July check and was not on the
+  tools page re-read in December; treat it as unverified until re-confirmed on
+  truthifi.com/institutions.
 - The write tools are real but scoped to Truthifi's own records, not your brokerage.
 - Broad institution coverage means broad read access — this server can see a lot about
   your finances. That's the tradeoff, and it's the reason read-only matters here.
 
 ## Sources
+
+Re-checked directly on 2026-12-07:
+
+- <https://truthifi.com/mcp-tools> (30 tools, credits, plans)
+- <https://api.truthifi.com/mcp> (POST initialize returns 401 Access token required, so live)
 
 Checked directly on 2026-07-16:
 

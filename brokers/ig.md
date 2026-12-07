@@ -3,9 +3,9 @@ name: IG
 region: UK / global broker — but the MCP server is live in Australia only
 status: official
 trading: false
-server_type: remote (hosted; ChatGPT app only, no client-configurable URL)
+server_type: remote  # hosted; ChatGPT app only, no client-configurable URL
 source_url: https://www.ig.com/au/trading-platforms/ai-assistant
-last_verified: 2026-10-09
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -47,7 +47,7 @@ transaction history, watchlists, portfolio metrics.
   the `IG-Group` GitHub org has no MCP repo).
 - Community alternative that CAN trade: kea0811/ig-trading-mcp (npm `ig-trading-mcp`
   v1.0.0, 21 tools, `npx ig-trading-mcp serve`). I verified the repo and npm package
-  exist. But: only 5 stars, last pushed 2025-08-14, unaudited, and it wants your IG
+  exist. But: only 9 stars (re-checked 2026-12-07), last pushed 2025-08-14, unaudited, and it wants your IG
   username/password in plaintext env vars. Treat as risky — do not point live money at
   it without reading the source.
 - github.com/IG-incubator/IG-Skills exists and maps natural language to IG REST
@@ -57,6 +57,13 @@ transaction history, watchlists, portfolio metrics.
   2026-03-10). Do not treat it as official IG.
 
 ## Sources
+
+Checked directly on 2026-12-07 (page re-read: still ChatGPT only, "Claude coming soon", strictly
+read-only; `ig.com/llms.txt` has no MCP or assistant mention; `IG-Group` org search for "mcp"
+returns 0; `api.ig.com/mcp` still 301s to ig.com; `/uk/` and `/en/` variants of the page 404;
+kea0811/ig-trading-mcp and npm `ig-trading-mcp` 1.0.0 unchanged):
+
+- <https://www.ig.com/au/trading-platforms/ai-assistant>
 
 Checked directly on 2026-10-09:
 
