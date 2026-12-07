@@ -4,6 +4,11 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: available       # paper vs live decided by which login you authorize
+confirm_step: client-only   # no server-side preview token found
+auth: oauth
+asset_classes: [stocks, options]   # equity, option and multi-leg orders
 source_url: https://developer.tradezero.com/docs/documentation/mcp
 last_verified: 2026-11-11
 confidence: medium

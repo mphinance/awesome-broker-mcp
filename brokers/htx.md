@@ -3,7 +3,12 @@ name: HTX
 region: Global
 status: official
 trading: true
-server_type: n/a
+server_type: n/a  # no MCP server; official htx-cli plus skills pack
+trading_via: official     # htx-cli driven by official skills
+paper_mode: none          # no paper or testnet mode found
+confirm_step: tool-flow   # README claims mandatory manual confirmation on writes, unverified
+auth: api-key             # HTX_API_KEY and HTX_SECRET_KEY
+asset_classes: [crypto, futures]  # spot and USDT-M futures
 source_url: https://github.com/htx-exchange/htx-skills-hub
 last_verified: 2026-11-11
 confidence: medium

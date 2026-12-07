@@ -4,6 +4,11 @@ region: US / Canada / Europe
 status: official
 trading: false
 server_type: remote
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth                # Dashboard server
+asset_classes: []          # diagnostics and analytics only
 source_url: https://plaid.com/docs/resources/mcp/
 last_verified: 2026-11-11
 confidence: high

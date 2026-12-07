@@ -3,7 +3,12 @@ name: TraderEvolution
 region: Global (Dublin — B2B platform vendor licensed to brokers, banks, prop firms)
 status: official
 trading: true
-server_type: unknown
+server_type: unknown  # no endpoint or setup published by the vendor
+trading_via: official       # licensee-gated
+paper_mode: unknown
+confirm_step: unknown       # server-side risk checks only; no human confirm described
+auth: unknown               # not described on vendor pages
+asset_classes: []           # scoped to whatever the licensing broker offers
 source_url: https://traderevolution.com/platform/mcp-server/
 last_verified: 2026-11-11
 confidence: medium

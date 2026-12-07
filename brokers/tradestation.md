@@ -4,6 +4,11 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: unknown
+confirm_step: unknown       # vendor says confirmation required; where enforced not stated
+auth: oauth
+asset_classes: []           # asset classes not named for the official server
 source_url: https://www.tradestation.com/platforms-and-tools/mcp/
 last_verified: 2026-11-11
 confidence: high

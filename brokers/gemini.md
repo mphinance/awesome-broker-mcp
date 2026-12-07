@@ -3,7 +3,12 @@ name: Gemini
 region: US (regulated US exchange)
 status: official
 trading: true
-server_type: local (first-party repo server, can trade) and remote (hosted endpoint, read-only per its own instructions)
+server_type: remote + local  # local first-party repo server can trade; hosted endpoint read-only per its own instructions
+trading_via: official     # local packages/mcp-server
+paper_mode: available     # sandbox via GEMINI_API_BASE_URL
+confirm_step: unknown
+auth: api-key             # GEMINI_API_KEY and GEMINI_API_SECRET
+asset_classes: [crypto, prediction-markets]  # prediction-market order calls in the repo
 source_url: https://developer.gemini.com/agentic/agentic
 last_verified: 2026-11-11
 confidence: high

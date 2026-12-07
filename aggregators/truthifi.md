@@ -4,6 +4,11 @@ region: US
 status: official
 trading: false
 server_type: remote
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth
+asset_classes: []          # account aggregation, classes not enumerated
 source_url: https://truthifi.com/mcp-tools
 last_verified: 2026-11-11
 confidence: high

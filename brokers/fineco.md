@@ -4,6 +4,11 @@ region: EU (Italy)
 status: community
 trading: false
 server_type: local
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: none                # morettimarco/fineco-mcp parses manual CSV exports, no live login
+asset_classes: []         # portfolio and order data, classes not named
 source_url: https://github.com/morettimarco/fineco-mcp
 last_verified: 2026-11-11
 confidence: medium

@@ -3,7 +3,12 @@ name: Zerodha (Kite Connect)
 region: India
 status: official
 trading: true
-server_type: remote (hosted) + local (self-host Go binary)
+server_type: remote + local  # hosted read-only; self-host Go binary for trading
+trading_via: official       # self-hosted kite-mcp-server only
+paper_mode: unknown
+confirm_step: unknown
+auth: oauth                 # Kite OAuth2 + TOTP; self-host also needs Kite Connect key + secret
+asset_classes: [stocks, options, futures, forex]   # equities, F&O, currency, commodities
 source_url: https://github.com/zerodha/kite-mcp-server
 last_verified: 2026-11-11
 confidence: high

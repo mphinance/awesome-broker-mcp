@@ -4,6 +4,11 @@ region: US (broker coverage) + crypto
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: available      # TradeStation Paper listed
+confirm_step: tool-flow    # draft then execute_trade; prompt-level gate
+auth: oauth                # API keys also offered
+asset_classes: [stocks, options, crypto]
 source_url: https://docs.tradeit.app/mcp
 last_verified: 2026-11-11
 confidence: high

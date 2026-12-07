@@ -4,6 +4,11 @@ region: Antigua and Barbuda entity (global client base)
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: unknown         # demo keys not stated
+confirm_step: client-only   # no confirmation step documented
+auth: api-key
+asset_classes: [forex, crypto, stocks]   # also metals, indices, energies on MT5
 source_url: https://github.com/xbtfx/xbtfx-mcp-server
 last_verified: 2026-11-11
 confidence: high

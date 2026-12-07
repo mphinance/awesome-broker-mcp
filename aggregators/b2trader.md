@@ -4,6 +4,11 @@ region: Global (white-label platform; availability set by each broker)
 status: official
 trading: true
 server_type: remote
+trading_via: official      # mcp-full-access surface
+paper_mode: unknown
+confirm_step: client-only  # consent screen at connect, no per-action confirmation
+auth: oauth                # OAuth 2.1 + PKCE, pre-registered clients
+asset_classes: []          # instruments depend on the broker
 source_url: https://docs.b2broker.com/b2trader/terminal/connect-your-ai-agent/overview
 last_verified: 2026-11-11
 confidence: high

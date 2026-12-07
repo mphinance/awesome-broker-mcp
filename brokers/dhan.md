@@ -4,6 +4,11 @@ region: India
 status: official
 trading: true
 server_type: remote
+trading_via: official    # per secondary review, unverified
+paper_mode: unknown      # DhanHQ Sandbox exists, MCP use unknown
+confirm_step: unknown
+auth: oauth              # 401 Bearer challenge with OAuth resource metadata
+asset_classes: []        # not confirmed
 source_url: https://mcp.dhan.co/mcp
 last_verified: 2026-11-11
 confidence: low

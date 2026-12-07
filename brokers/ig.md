@@ -3,7 +3,12 @@ name: IG
 region: UK / global broker — but the MCP server is live in Australia only
 status: official
 trading: false
-server_type: remote (hosted; ChatGPT app only, no client-configurable URL)
+server_type: remote  # hosted; ChatGPT app only, no client-configurable URL
+trading_via: none
+paper_mode: unknown       # page does not mention a demo account
+confirm_step: n/a
+auth: oauth
+asset_classes: [cfds]     # read-only view of an IG CFD account
 source_url: https://www.ig.com/au/trading-platforms/ai-assistant
 last_verified: 2026-11-11
 confidence: high

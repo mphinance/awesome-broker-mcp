@@ -4,6 +4,11 @@ region: Canada
 status: community
 trading: false
 server_type: local
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: api-key              # Questrade OAuth2 refresh token held by the server
+asset_classes: []          # quotes, positions, balances exposed; asset classes not stated
 source_url: https://github.com/zachmelin/QuestradeMCP
 last_verified: 2026-11-11
 confidence: high

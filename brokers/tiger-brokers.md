@@ -3,7 +3,12 @@ name: Tiger Brokers
 region: Asia (Singapore/HK/China) — multi-market
 status: official
 trading: true
-server_type: local (stdio, uvx)
+server_type: local  # stdio, uvx
+trading_via: official       # tigermcp
+paper_mode: unknown         # OpenAPI has paper accounts; MCP support unconfirmed
+confirm_step: client-only   # preview_order exists but nothing forces it
+auth: api-key               # Tiger ID + RSA private key + account in env vars
+asset_classes: [stocks, options, futures]
 source_url: https://docs.itigerup.com/docs/mcp
 last_verified: 2026-11-11
 confidence: high

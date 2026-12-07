@@ -3,7 +3,12 @@ name: ThinkMarkets
 region: Australia / UK (global client base)
 status: official
 trading: true
-server_type: remote (hosted, per-user generated URL)
+server_type: remote  # hosted, per-user generated URL
+trading_via: official       # ChelseaAI
+paper_mode: available       # demo accounts supported; scope set per account
+confirm_step: client-only   # acts on your instruction; no server-side confirm described
+auth: oauth
+asset_classes: [cfds, forex]   # CFDs on forex, indices, commodities
 source_url: https://www.thinkmarkets.com/en/ai-trading/chelsea-ai/
 last_verified: 2026-11-11
 confidence: high

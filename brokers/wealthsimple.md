@@ -4,6 +4,11 @@ region: Canada
 status: community
 trading: true
 server_type: remote
+trading_via: community      # noahchalifour/ws (ws-mcp), local
+paper_mode: available       # read, paper and trade modes
+confirm_step: tool-flow     # single-use ticket from preview_order; approval above 250.00
+auth: password              # private web-app GraphQL API
+asset_classes: []           # asset classes not stated
 source_url: https://github.com/lwsinclair/wealthsimple-mcp-server
 last_verified: 2026-12-07
 confidence: high

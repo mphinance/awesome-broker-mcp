@@ -4,6 +4,11 @@ region: UK / EU
 status: community
 trading: true
 server_type: local
+trading_via: community      # RohanAnandPandit and KyuRish servers
+paper_mode: default         # code falls back to demo; KyuRish quickstart hardcodes live
+confirm_step: client-only   # no server-side confirm on order tools
+auth: api-key               # Trading 212 API key, Basic Auth
+asset_classes: [stocks, etfs]
 source_url: https://github.com/RohanAnandPandit/trading212-mcp-server
 last_verified: 2026-11-11
 confidence: high

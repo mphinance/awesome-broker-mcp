@@ -4,6 +4,11 @@ region: Global; MT5 is vendor software, access via your broker's MT5 account
 status: official
 trading: true
 server_type: local
+trading_via: official      # MT5 terminal / MetaEditor MCP
+paper_mode: unknown
+confirm_step: unknown      # review advised, enforcement not stated
+auth: unknown              # assistant needs MQL5.community sign-in; MCP auth not documented
+asset_classes: []          # instruments not stated
 source_url: https://www.metatrader5.com/en/terminal/help/mcp_and_ai
 last_verified: 2026-11-11
 confidence: medium

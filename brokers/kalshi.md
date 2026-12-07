@@ -3,7 +3,12 @@ name: Kalshi
 region: US
 status: official + community
 trading: true
-server_type: remote (official, read-only) or local community
+server_type: remote + local  # official remote is read-only for trading; community servers local
+trading_via: community    # 9crusher/mcp-server-kalshi
+paper_mode: default       # demo sandbox by default, KALSHI_ENV=prod for real money
+confirm_step: tool-flow   # order tools return a preview unless confirm=true
+auth: api-key             # Kalshi API key plus RSA private key
+asset_classes: [prediction-markets]
 source_url: https://docs.kalshi.com/getting_started/mcp
 last_verified: 2026-11-11
 confidence: high

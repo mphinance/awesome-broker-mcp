@@ -3,7 +3,12 @@ name: Deriv
 region: Global (ex-US) — Malta / Cyprus
 status: official
 trading: false
-server_type: remote (docs/schema server); the community repo is local (stdio)
+server_type: remote + local  # official remote docs/schema server; community repo is local stdio
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: none               # official docs/schema MCP needs no credentials
+asset_classes: []        # docs and schema only
 source_url: https://tradersview.deriv.com/
 last_verified: 2026-11-11
 confidence: medium

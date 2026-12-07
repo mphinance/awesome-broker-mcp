@@ -4,6 +4,11 @@ region: India
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: unknown
+confirm_step: unknown     # page describes no order-confirmation step
+auth: oauth
+asset_classes: [stocks, futures, options]  # stocks and F&O at announcement
 source_url: https://groww.in/updates/groww-mcp
 last_verified: 2026-11-11
 confidence: medium

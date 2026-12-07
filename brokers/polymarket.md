@@ -4,6 +4,11 @@ region: Global
 status: community
 trading: true
 server_type: local
+trading_via: community     # BrainDAO/mcp-polymarket
+paper_mode: unknown
+confirm_step: unknown
+auth: api-key              # wallet private key in POLYMARKET_PRIVATE_KEY
+asset_classes: [prediction-markets]
 source_url: https://github.com/BrainDAO/mcp-polymarket
 last_verified: 2026-11-11
 confidence: medium

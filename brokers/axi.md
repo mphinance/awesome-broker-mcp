@@ -4,6 +4,11 @@ region: Global (not intended for Australian and New Zealand residents per the pa
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: available    # demo and live MT5 accounts both supported
+confirm_step: unknown    # page says user approval required, server vs client enforcement not stated
+auth: oauth              # Axi browser sign-in; API key for Claude Desktop via onboarding team
+asset_classes: [forex, cfds]   # MT5 accounts, forex and CFD broker
 source_url: https://www.axi.com/int/trading-platforms/mcp
 last_verified: 2026-11-11
 confidence: high

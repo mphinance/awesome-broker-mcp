@@ -4,6 +4,11 @@ region: US
 status: community
 trading: true
 server_type: local
+trading_via: community     # jkoelker/schwab-mcp
+paper_mode: unknown        # read-only by default; no paper mode mentioned
+confirm_step: tool-flow    # preview then place by ID, plus human approval via Discord or Signal bot
+auth: oauth                # Schwab Developer Portal browser OAuth
+asset_classes: [stocks, options]
 source_url: https://github.com/jkoelker/schwab-mcp
 last_verified: 2026-11-11
 ---

@@ -4,6 +4,11 @@ region: Global (crypto)
 status: official
 trading: true
 server_type: remote + local
+trading_via: official    # Coinbase for Agents
+paper_mode: unknown
+confirm_step: client-only   # orders_preview exists but is not forced
+auth: oauth              # remote OAuth; local CLI uses a CDP API key
+asset_classes: [crypto, stocks, futures]   # spot crypto, eligible US equities, CFM dated futures
 source_url: https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp
 last_verified: 2026-11-11
 ---

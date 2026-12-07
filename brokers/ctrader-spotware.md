@@ -3,7 +3,12 @@ name: cTrader (Spotware)
 region: Global (Spotware, Cyprus — platform vendor used by many FX/CFD brokers)
 status: official
 trading: true
-server_type: remote (hosted, for cTrader Web) + local (stdio, for cTrader Windows/Mac)
+server_type: remote + local  # remote hosted for cTrader Web; local stdio for cTrader Windows/Mac
+trading_via: official
+paper_mode: unknown
+confirm_step: unknown    # confirmation optional in local server settings or AI client
+auth: api-key            # remote uses per-account bearer token; local uses active cTrader session
+asset_classes: [forex, cfds]   # FX, indices, commodities, crypto CFDs, broker-dependent
 source_url: https://help.ctrader.com/ctrader-ai-agent-connect/
 last_verified: 2026-11-11
 confidence: high

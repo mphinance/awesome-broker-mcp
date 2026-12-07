@@ -4,6 +4,11 @@ region: EU (Germany)
 status: community
 trading: false
 server_type: local
+trading_via: none           # order tools 'coming soon' only
+paper_mode: unknown
+confirm_step: n/a
+auth: password              # phone + PIN + 2FA on reverse-engineered WebSocket API
+asset_classes: [bonds]      # j0nl1 bond analytics; other classes not named
 source_url: https://github.com/visusnet/trade-republic-mcp-server
 last_verified: 2026-11-11
 confidence: medium

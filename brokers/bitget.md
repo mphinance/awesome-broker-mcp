@@ -4,6 +4,11 @@ region: Global
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: available    # --paper-trading flag; live is the default
+confirm_step: tool-flow  # high-risk ops require confirm: true; dryRun preview optional
+auth: api-key            # API key, secret and passphrase
+asset_classes: [crypto, futures]   # spot and futures; tokenized US stocks per Agent Hub README
 source_url: https://github.com/Bitget-AI/agent-mcp
 last_verified: 2026-11-11
 confidence: high

@@ -19,7 +19,7 @@ worth protecting.
 
 1. Copy `_template.md` into `brokers/` (or `aggregators/`) as `<slug>.md`.
 2. Fill in the frontmatter completely. `last_verified` is the date **you** checked,
-   in `YYYY-MM-DD`.
+   in `YYYY-MM-DD`. Run `npm run validate` to check the enums.
 3. Add a row to the right table in `readme.md`.
 4. Open a PR. Include a link to what you checked.
 
@@ -29,11 +29,56 @@ worth protecting.
 |---|---|---|
 | `name` | string | Display name of the broker/exchange. |
 | `region` | string | Where you can actually open an account. |
-| `status` | `official` \| `community` \| `aggregator-only` \| `none` | See below. |
+| `status` | `official` \| `community` \| `aggregator-only` \| `none` \| `official + community` | See below. |
 | `trading` | `true` \| `false` \| `draft-only` | Can it place a real order? See below. |
-| `server_type` | `remote` \| `local` \| `n/a` | Hosted URL vs. a process on your machine. |
+| `server_type` | `remote` \| `local` \| `remote + local` \| `n/a` | Hosted URL vs. a process on your machine. |
+| `trading_via` | `official` \| `community` \| `aggregator` \| `none` | Which kind of route can place an order. `none` if and only if `trading: false`. |
+| `paper_mode` | `default` \| `available` \| `none` \| `unknown` | Paper/sandbox/demo on the trading route. |
+| `confirm_step` | `human-in-app` \| `tool-flow` \| `client-only` \| `n/a` \| `unknown` | What stands between a tool call and a live order. `n/a` if and only if `trading: false`. |
+| `auth` | `oauth` \| `api-key` \| `password` \| `none` \| `unknown` | How the trading (or primary) route authenticates. |
+| `asset_classes` | `[a, b]` list | What the route can trade (or expose, if read-only). `[]` if none or unknown. |
 | `source_url` | URL | The single best first-party source. |
 | `last_verified` | `YYYY-MM-DD` | **The date you personally checked.** |
+| `confidence` | `high` \| `medium` \| `low` | Optional. How sure the checker was. |
+
+Values are **strict enums**: one bare token, nothing else on the value. Nuance goes in a
+trailing `# comment` on the same line (`confirm_step: tool-flow  # preview token required`),
+and the full story goes in the prose. `node scripts/validate-entries.mjs` (or
+`npm run validate`) enforces this in CI, because the frontmatter is published as
+[`index.json`](readme.md#-query-this-list-from-your-agent) and read by agents.
+
+When an entry covers several routes, the five route fields describe **the route that
+trades** (the one `trading_via` names). If nothing trades, describe the official server,
+else the best-known one. Fill them only from what you verified; `unknown` is an honest
+answer and better than a guess.
+
+### What the route fields mean
+
+- **`trading_via`**: `official` if a first-party server can place (or, for `draft-only`,
+  draft) an order. `community` if only third-party servers trade. `aggregator` if only via
+  SnapTrade, ConnectTrade and similar. `none` if `trading: false`. For entries in
+  `aggregators/`, use `official` when the aggregator's own server trades.
+- **`paper_mode`**: `default` means the trading route starts in paper/sandbox/demo unless
+  you opt into live. `available` means paper exists but you must choose it (or live is the
+  default). `none` means no paper mode exists. `unknown` means the entry does not say. For
+  read-only entries use `unknown` unless the page states it.
+- **`confirm_step`**: what the *server or broker* enforces between the model's tool call
+  and a live order.
+  - `human-in-app`: a person approves in the broker's own UI or app (IBKR drafts, the
+    Webull Cloud queue).
+  - `tool-flow`: the server enforces a preview/confirm step, such as a prepare-then-place
+    token, a dry-run until a confirmation code, a required `confirm: true`, MCP
+    elicitation, or a preview token. A gate the model can satisfy on its own still
+    counts; the prose explains how strong it is.
+  - `client-only`: nothing server-side; only your MCP client's approval prompt.
+  - `n/a`: `trading: false`.
+  - `unknown`: the entry does not say.
+- **`auth`**: `oauth`; `api-key` (keys or tokens you paste, including bearer tokens);
+  `password` (your broker login or 2FA replayed through a private API); `none` (public
+  data); `unknown`.
+- **`asset_classes`**: a subset of `stocks, etfs, options, futures, crypto, forex, cfds,
+  bonds, funds, prediction-markets`. List `etfs` only when the source calls them out
+  separately; `funds` means mutual funds; event contracts are `prediction-markets`.
 
 ### What the statuses mean
 

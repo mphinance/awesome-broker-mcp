@@ -3,7 +3,12 @@ name: moomoo / Futu
 region: HK, US, CN, SG, JP (varies by Futu entity)
 status: official + community
 trading: true
-server_type: remote (official hosted MCP at mcp.moomoo.com/mcp) and local (official Agent Skills via the moomoo CLI; community MCP server via OpenD)
+server_type: remote + local  # official hosted MCP at mcp.moomoo.com/mcp; local official Agent Skills via the moomoo CLI and community MCP server via OpenD
+trading_via: official      # hosted MCP at mcp.moomoo.com
+paper_mode: available      # sim_trade_* paper tools alongside real-order tools
+confirm_step: tool-flow    # server-side need_order_confirm completed via trading_order_confirm, agent can call it
+auth: oauth
+asset_classes: [stocks, options, futures]   # per account skill; HK, US, SG, JP, CA, A-shares
 source_url: https://github.com/MoomooOpen/moomoo-agent-hub
 last_verified: 2026-11-11
 ---

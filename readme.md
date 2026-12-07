@@ -87,6 +87,7 @@ guardrail is whatever *you* configure client-side, not something the broker enfo
 - [❌ Confirmed no MCP route](#-confirmed-no-mcp-route)
 - [💻 Local vs. remote](#-local-vs-remote)
 - [⚠️ Before you connect one to real money](#-before-you-connect-one-to-real-money)
+- [🤖 Query this list from your agent](#-query-this-list-from-your-agent)
 - [📡 Watch for broker updates](#-watch-for-broker-updates)
 - [🤝 Contributing](#-contributing)
 - [🧠 The brain that decides what to trade](#-the-brain-that-decides-what-to-trade)
@@ -383,6 +384,29 @@ brokerage account. Some things worth sitting with first:
   tools out entirely, server-side.
 - **Separate the brain from the hands.** Analysis and execution don't have to be the
   same connector, and there's a real argument they shouldn't be.
+
+## 🤖 Query this list from your agent
+
+Every entry's frontmatter is published as data on every push to `main`, so an agent can
+check "which brokers can I trade through, with a paper mode and a real confirm step?"
+without scraping this page.
+
+- **Browse and filter:** [mphinance.github.io/awesome-broker-mcp](https://mphinance.github.io/awesome-broker-mcp/)
+  (sortable table: trades, route, paper mode, confirm step, region, asset class).
+- **JSON index:** [`index.json`](https://mphinance.github.io/awesome-broker-mcp/index.json),
+  one record per entry with `last_verified`, `days_since_verified` and a `stale` flag (over 90 days).
+- **For LLMs:** [`llms.txt`](https://mphinance.github.io/awesome-broker-mcp/llms.txt), with each
+  full entry at `/entries/<slug>.md`.
+- **As an MCP server** (read-only, runs locally over stdio, nothing to host):
+
+```bash
+claude mcp add broker-directory -- npx -y github:mphinance/awesome-broker-mcp
+```
+
+It exposes `search_brokers`, `get_broker` and `compare_brokers`. It reads the published
+index, never calls a broker API, never asks for credentials, and every answer states the
+date the entry was last verified. Details in [`mcp/README.md`](mcp/README.md). The field
+definitions are in [contributing.md](contributing.md#frontmatter-fields).
 
 ## 📡 Watch for broker updates
 

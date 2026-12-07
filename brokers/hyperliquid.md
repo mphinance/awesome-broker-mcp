@@ -4,6 +4,11 @@ region: Global / onchain (decentralized perps DEX)
 status: community
 trading: true
 server_type: local
+trading_via: community    # Impa-Ventures/hyperliquid-mcp
+paper_mode: unknown       # testnet flags exist only on other community repos
+confirm_step: unknown
+auth: api-key             # wallet private key via env var
+asset_classes: [crypto, futures]  # spot and perpetuals
 source_url: https://github.com/Impa-Ventures/hyperliquid-mcp
 last_verified: 2026-11-11
 confidence: medium

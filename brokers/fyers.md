@@ -4,6 +4,11 @@ region: India
 status: official
 trading: false
 server_type: remote
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth               # FYERS login window, AI never sees the password
+asset_classes: []         # holdings, positions, funds; classes not named
 source_url: https://support.fyers.in/portal/en/kb/articles/what-connections-are-available-with-fyers-mcp
 last_verified: 2026-11-11
 confidence: medium

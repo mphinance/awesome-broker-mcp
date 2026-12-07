@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "A verified directory of broker MCP servers — which brokers an AI can actually trade through.",
+  "bin": {
+    "awesome-broker-mcp": "mcp/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "check": "node scripts/check-freshness.mjs",
     "check:strict": "node scripts/check-freshness.mjs --strict",
@@ -10,7 +16,14 @@
     "check:upstream": "node scripts/check-upstream.mjs",
     "check:upstream:update": "node scripts/check-upstream.mjs --update",
     "install-hooks": "sh scripts/install-hooks.sh",
-    "check:stats": "node scripts/check-readme-stats.mjs"
+    "check:stats": "node scripts/check-readme-stats.mjs",
+    "validate": "node scripts/validate-entries.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "mcp": "node mcp/server.mjs"
   },
-  "license": "CC0-1.0"
+  "license": "CC0-1.0",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
 }

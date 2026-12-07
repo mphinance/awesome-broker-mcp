@@ -4,6 +4,11 @@ region: Global (Binance.com; Binance.US is a separate entity)
 status: community
 trading: true
 server_type: local
+trading_via: community   # TermiX-official/binance-mcp
+paper_mode: unknown
+confirm_step: unknown
+auth: api-key            # Binance API key/secret
+asset_classes: [crypto, futures]   # spot market orders; TWAP/VP algo orders for spot and futures
 source_url: https://github.com/TermiX-official/binance-mcp
 last_verified: 2026-11-11
 confidence: medium

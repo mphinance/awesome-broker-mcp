@@ -4,6 +4,11 @@ region: US
 status: community
 trading: false
 server_type: local
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: api-key              # Teller Application ID + mTLS client certificate
+asset_classes: []          # bank accounts, transactions, balances
 source_url: https://github.com/elcukro/bank-mcp
 last_verified: 2026-11-11
 confidence: medium

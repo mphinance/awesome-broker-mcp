@@ -4,6 +4,11 @@ region: EU (Denmark) / global
 status: community
 trading: true
 server_type: local
+trading_via: community     # chongkwongsheng/saxo-mcp
+paper_mode: default        # SIM by default, live needs 'live-i-mean-it'
+confirm_step: tool-flow    # confirm=True per call plus env gates
+auth: oauth                # Saxo OpenAPI OAuth 2.0
+asset_classes: [stocks, forex, cfds, futures, options]
 source_url: https://www.developer.saxo/
 last_verified: 2026-11-11
 confidence: medium

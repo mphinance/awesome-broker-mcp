@@ -4,6 +4,11 @@ region: Global CFD broker (MENA release 2026-06-08; availability by entity and r
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: default      # CAP_ENV defaults to demo
+confirm_step: tool-flow  # preview then separate confirm, 2 min expiry
+auth: api-key            # API key plus custom API password
+asset_classes: [cfds, forex, crypto]   # CFD broker; forex, crypto, commodities, indices
 source_url: https://github.com/capital-com-sv/capital-mcp
 last_verified: 2026-11-11
 confidence: high

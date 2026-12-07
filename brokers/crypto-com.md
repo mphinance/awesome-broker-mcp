@@ -3,7 +3,12 @@ name: Crypto.com
 region: Global
 status: official
 trading: true
-server_type: remote (hosted market-data server, read-only) and local (cdcx-cli MCP server, can trade)
+server_type: remote + local  # hosted market-data server read-only; local cdcx-cli MCP server can trade
+trading_via: official    # local cdcx-cli
+paper_mode: available    # uat profile via CDCX_PROFILE; paper trading is CLI-only
+confirm_step: tool-flow  # mutating calls require acknowledged: true, model-supplied
+auth: api-key            # Exchange API key and secret
+asset_classes: [crypto]  # orders, margin, bots
 source_url: https://mcp.crypto.com/docs/getting-started
 last_verified: 2026-11-11
 confidence: high

@@ -3,7 +3,12 @@ name: Webull
 region: US (+ HK, JP, SG, TH, MY, UK, MX, BR, EU, ZA, AU per-product)
 status: official
 trading: true
-server_type: remote (Cloud MCP) + local (OpenAPI MCP)
+server_type: remote + local  # Cloud MCP hosted; OpenAPI MCP local
+trading_via: official       # Cloud MCP instructions; local OpenAPI MCP also trades
+paper_mode: unknown         # Cloud MCP not stated; local OpenAPI MCP defaults to uat sandbox
+confirm_step: human-in-app  # Cloud MCP orders need confirmation in Webull app or desktop
+auth: oauth                 # Cloud MCP OAuth 2.0; OpenAPI MCP uses App Key + Secret
+asset_classes: [stocks, options, futures, crypto, prediction-markets]
 source_url: https://github.com/webull-inc
 last_verified: 2026-11-11
 ---

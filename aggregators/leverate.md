@@ -3,7 +3,12 @@ name: Leverate
 region: Global; vendor sells to CFD brokers and prop firms
 status: official
 trading: true
-server_type: remote (endpoint not published)
+server_type: remote  # endpoint not published
+trading_via: official      # MCP for Traders
+paper_mode: none           # live only, no demo mentioned
+confirm_step: tool-flow    # two-phase, trader approves in AI app; enforcement point unstated
+auth: api-key              # account-bound token, protocol not published
+asset_classes: [cfds]      # vendor serves CFD brokers and prop firms
 source_url: https://leverate.com/mcp
 last_verified: 2026-11-11
 confidence: medium

@@ -3,7 +3,12 @@ name: NinjaTrader
 region: US
 status: official + community
 trading: true
-server_type: remote (official, hosted by NinjaTrader), plus local community servers and a third-party hosted option (CrossTrade)
+server_type: remote + local  # official hosted by NinjaTrader, plus local community servers and a third-party hosted option (CrossTrade)
+trading_via: official
+paper_mode: available      # separate Demo and Live endpoints, you pick which to add
+confirm_step: client-only  # destructiveHint on write tools, approval depends on client settings
+auth: oauth                # OAuth 2.1
+asset_classes: [futures, prediction-markets]   # futures and event contracts
 source_url: https://docs.ninjatrader.com/mcp
 last_verified: 2026-11-11
 confidence: high

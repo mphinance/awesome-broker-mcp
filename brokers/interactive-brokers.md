@@ -4,6 +4,11 @@ region: US / International
 status: official
 trading: draft-only
 server_type: remote
+trading_via: official     # draft-only hosted connector
+paper_mode: unknown
+confirm_step: human-in-app  # drafts approved in IBKR AI Instructions tab
+auth: oauth               # connector sign-in with IBKR login, no keys shared
+asset_classes: [stocks, etfs, options, futures]  # options and futures added 2026-06-22
 source_url: https://claude.com/connectors/interactive-brokers
 last_verified: 2026-11-11
 confidence: high
