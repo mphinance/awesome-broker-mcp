@@ -4,6 +4,11 @@ region: US
 status: community
 trading: true
 server_type: local
+trading_via: community     # tylerflar/claude-fidelity-mcp, Playwright browser automation
+paper_mode: unknown       # dry_run preview is a per-call flag, not a paper account
+confirm_step: tool-flow   # dry_run defaults true on order tools; model can pass false
+auth: password            # drives your Fidelity web login and 2FA
+asset_classes: []         # entry does not name tradable asset classes
 source_url: https://github.com/tylerflar/claude-fidelity-mcp
 last_verified: 2026-11-11
 confidence: medium

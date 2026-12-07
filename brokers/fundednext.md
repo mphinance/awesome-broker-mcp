@@ -4,6 +4,11 @@ region: Global online prop firm (UAE-registered operator per its footer)
 status: official
 trading: false
 server_type: remote
+trading_via: none
+paper_mode: unknown       # accounts themselves are simulated prop accounts
+confirm_step: n/a
+auth: oauth               # bearer OAuth flow, optional dashboard token
+asset_classes: []         # account data only, covered products not stated
 source_url: https://fundednext.com/mcp
 last_verified: 2026-11-11
 confidence: medium

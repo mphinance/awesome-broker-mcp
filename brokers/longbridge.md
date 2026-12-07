@@ -3,7 +3,12 @@ name: Longbridge
 region: Asia (Hong Kong/Singapore) — US & HK markets
 status: official
 trading: true
-server_type: remote (hosted)
+server_type: remote  # hosted at mcp.longbridge.com
+trading_via: official
+paper_mode: available      # x-papertrading header or LONGBRIDGE_PAPERTRADING; live by default
+confirm_step: tool-flow    # elicitation form or dry-run 3-digit confirmation_code (v0.18.0)
+auth: oauth                # OAuth 2.1; Agent Auth Code fallback
+asset_classes: [stocks, options, funds]   # US/HK equities, options/warrants, mutual funds
 source_url: https://open.longbridge.com/docs/mcp
 last_verified: 2026-12-07
 confidence: high

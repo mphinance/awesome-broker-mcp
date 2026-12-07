@@ -4,6 +4,11 @@ region: US
 status: official + community
 trading: true
 server_type: local
+trading_via: official
+paper_mode: available      # production default, sandbox opt-in via TASTYTRADE_ENV=sandbox
+confirm_step: tool-flow    # single-use dry-run token bound to args, 60s expiry
+auth: api-key              # OAuth client id/secret + refresh token in env, no interactive login
+asset_classes: [options]   # option chains and order entry; other classes not stated for official server
 source_url: https://github.com/tastytrade/tastytrade-mcp
 last_verified: 2026-11-11
 ---

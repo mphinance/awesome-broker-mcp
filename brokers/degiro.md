@@ -4,6 +4,11 @@ region: EU (Netherlands)
 status: community
 trading: true
 server_type: local
+trading_via: community   # jaenster/degiro-mcp behind DEGIRO_TRADING=true
+paper_mode: unknown
+confirm_step: tool-flow  # check_order returns confirmation_id for confirm_order, model can call both
+auth: password           # username, password and TOTP seed, private web API
+asset_classes: []        # not stated in entry
 source_url: https://github.com/jaenster/degiro-mcp
 last_verified: 2026-11-11
 confidence: medium

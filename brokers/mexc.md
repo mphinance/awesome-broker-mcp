@@ -4,6 +4,11 @@ region: Global
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: none           # no testnet or paper mode found in README
+confirm_step: tool-flow    # confirmation_required then confirm=true when host has no dialog
+auth: api-key              # API profiles under ~/.mexc
+asset_classes: [crypto, futures]   # spot plus contract/futures
 source_url: https://github.com/mexcdevelop/mexc-cli
 last_verified: 2026-11-11
 confidence: medium

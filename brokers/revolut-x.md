@@ -4,6 +4,11 @@ region: UK / EEA (Revolut's crypto exchange)
 status: official
 trading: true
 server_type: n/a
+trading_via: official      # first-party agent skills, no MCP server
+paper_mode: none           # no paper mode found
+confirm_step: client-only  # skill text asks for confirmation, not enforced
+auth: api-key              # API key with Ed25519 request signing
+asset_classes: [crypto]
 source_url: https://github.com/revolut-engineering/revolut-agent-skills
 last_verified: 2026-11-11
 confidence: medium

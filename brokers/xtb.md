@@ -4,6 +4,11 @@ region: EU (Poland) / UK
 status: community
 trading: true
 server_type: local
+trading_via: community      # dead upstream, mirrors only
+paper_mode: unknown
+confirm_step: unknown
+auth: unknown
+asset_classes: [cfds, forex]   # CFDs, forex, indices via xStation
 source_url: https://github.com/mcp-research/sharplygroup__xtb-mcp-server
 last_verified: 2026-11-11
 confidence: low

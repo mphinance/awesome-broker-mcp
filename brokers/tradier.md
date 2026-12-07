@@ -4,6 +4,11 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: available       # PAPER_TRADING header with a paper token
+confirm_step: client-only   # orders execute directly from the tool call
+auth: api-key               # personal access token header
+asset_classes: [stocks, options]
 source_url: https://docs.tradier.com/docs/tradier-mcp
 last_verified: 2026-11-11
 ---

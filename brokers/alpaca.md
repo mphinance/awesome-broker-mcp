@@ -3,7 +3,12 @@ name: Alpaca
 region: US
 status: official
 trading: true
-server_type: remote (official hosted OAuth MCP) and local (uvx alpaca-mcp-server)
+server_type: remote + local  # official hosted OAuth MCP; local via uvx alpaca-mcp-server
+trading_via: official
+paper_mode: default        # local server; hosted picks live or paper by endpoint
+confirm_step: client-only  # no per-order confirmation documented
+auth: api-key              # local server; hosted uses oauth
+asset_classes: [stocks, etfs, options, crypto]
 source_url: https://alpaca.markets/mcp-server
 last_verified: 2026-11-11
 ---

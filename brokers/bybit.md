@@ -4,6 +4,11 @@ region: Global (not available to US retail)
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: available    # BYBIT_TESTNET=true
+confirm_step: unknown    # order pre-check exists, no enforced confirm described
+auth: api-key            # HMAC secret or RSA private key
+asset_classes: [crypto, futures]   # spot and derivatives
 source_url: https://github.com/bybit-exchange/trading-mcp
 last_verified: 2026-11-11
 confidence: high

@@ -4,6 +4,11 @@ region: US
 status: aggregator-only
 trading: true
 server_type: n/a
+trading_via: aggregator    # ConnectTrade only
+paper_mode: none           # ConnectTrade matrix lists no paper trading for Lightspeed (broker API has its own paper env)
+confirm_step: tool-flow    # ConnectTrade mandatory two-step trade confirmation
+auth: unknown              # ConnectTrade platform credentials, type not stated
+asset_classes: [stocks, options]   # per ConnectTrade capability matrix
 source_url: https://lightspeed.com/trading/api-trading
 last_verified: 2026-11-11
 confidence: medium

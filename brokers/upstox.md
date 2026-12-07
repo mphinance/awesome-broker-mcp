@@ -3,7 +3,12 @@ name: Upstox
 region: India
 status: official
 trading: false
-server_type: remote (hosted)
+server_type: remote  # hosted
+trading_via: none           # official MCP read-only by design
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth                 # daily re-authorization
+asset_classes: [funds]      # mutual funds named; holdings/positions classes not stated
 source_url: https://upstox.com/developer/api-documentation/mcp-integration/
 last_verified: 2026-11-11
 confidence: high

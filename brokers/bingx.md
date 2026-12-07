@@ -4,6 +4,11 @@ region: Global
 status: official
 trading: true
 server_type: n/a
+trading_via: official    # first-party skills, no MCP server
+paper_mode: available    # prod-vst simulated environment
+confirm_step: client-only   # typed CONFIRM in prod-live is a skill instruction, not server-enforced
+auth: api-key            # BINGX_API_KEY plus secret
+asset_classes: [crypto, futures]   # spot, USDT-M perpetuals, coin-margined contracts
 source_url: https://github.com/BingX-API/api-ai-skills
 last_verified: 2026-11-11
 confidence: medium

@@ -3,7 +3,12 @@ name: OANDA
 region: Global (US / UK / EU / APAC)
 status: community
 trading: false
-server_type: local (stdio)
+server_type: local  # stdio
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: unknown              # aobathree/oanda-mcp auth not stated
+asset_classes: [forex]     # read-only forex prices and account data
 source_url: https://developer.oanda.com/
 last_verified: 2026-11-11
 confidence: low

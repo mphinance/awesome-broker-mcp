@@ -4,6 +4,11 @@ region: US (broker coverage varies)
 status: official
 trading: true
 server_type: remote
+trading_via: official      # trading server
+paper_mode: unknown
+confirm_step: tool-flow    # place requires preview_token from matching preview
+auth: oauth                # OAuth 2.0 + PKCE, DCR
+asset_classes: [stocks, etfs, options, futures]   # futures on tastytrade; no crypto orders
 source_url: https://docs.snaptrade.com/docs/mcp-server
 last_verified: 2026-11-11
 ---

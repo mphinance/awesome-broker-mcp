@@ -4,6 +4,11 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official      # hosted mcp.public.com; local server also trades
+paper_mode: none
+confirm_step: client-only  # hosted: preflight not enforced; local v0.11.0 adds an elicitation gate
+auth: oauth                # Meta Muse path uses an API key; local server uses a secret
+asset_classes: [stocks, etfs, options, crypto, bonds]   # event contracts buyable on local server, hosted not verified
 source_url: https://public.com/api/docs/templates/hosted-mcp
 last_verified: 2026-12-07
 confidence: high

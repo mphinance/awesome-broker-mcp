@@ -3,7 +3,12 @@ name: Angel One (SmartAPI)
 region: India
 status: community
 trading: true
-server_type: local (stdio, self-run Python)
+server_type: local  # stdio, self-run Python
+trading_via: community   # bhavesh0009/angel-one-mcp-server
+paper_mode: available    # dry-run mode, default not stated
+confirm_step: unknown
+auth: password           # API key plus client code, password and TOTP secret
+asset_classes: [stocks, futures, options]   # Indian equities and F&O
 source_url: https://github.com/bhavesh0009/angel-one-mcp-server
 last_verified: 2026-11-11
 confidence: medium

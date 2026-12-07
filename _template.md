@@ -1,9 +1,14 @@
 ---
 name: Broker Name
 region: US
-status: official          # official | community | aggregator-only | none
-trading: true             # can it place a real order?
-server_type: remote       # remote | local | n/a
+status: official          # official | community | aggregator-only | none | official + community
+trading: true             # true | false | draft-only: can it place a real order?
+server_type: remote       # remote | local | remote + local | n/a
+trading_via: official     # official | community | aggregator | none   (none iff trading: false)
+paper_mode: available     # default | available | none | unknown
+confirm_step: tool-flow   # human-in-app | tool-flow | client-only | n/a | unknown   (n/a iff trading: false)
+auth: oauth               # oauth | api-key | password | none | unknown
+asset_classes: [stocks, options]  # stocks, etfs, options, futures, crypto, forex, cfds, bonds, funds, prediction-markets; [] if none/unknown
 source_url: https://example.com/docs/mcp
 last_verified: YYYY-MM-DD # the date YOU checked
 ---

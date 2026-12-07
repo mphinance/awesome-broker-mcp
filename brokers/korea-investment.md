@@ -4,6 +4,11 @@ region: South Korea (domestic stocks, futures/options, bonds; overseas stocks an
 status: official
 trading: true
 server_type: local
+trading_via: official     # KIS Trading MCP
+paper_mode: default       # env_dv defaults to demo per call; model can send real
+confirm_step: client-only # no confirm or draft step found in code
+auth: api-key             # App Key and App Secret, separate paper pair
+asset_classes: [stocks, etfs, futures, options, bonds]  # KR and overseas stocks, F&O, bonds, ETF/ETN
 source_url: https://github.com/koreainvestment/open-trading-api/tree/main/MCP/Kis%20Trading%20MCP
 last_verified: 2026-11-11
 confidence: high

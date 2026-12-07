@@ -4,6 +4,11 @@ region: Global (crypto exchange; Africa, UK and parts of Europe, Asia)
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: none           # no paper mode found; LUNO_API_DOMAIN can point at staging
+confirm_step: client-only  # writes gated by ALLOW_WRITE_OPERATIONS, no per-order confirm
+auth: api-key              # API key id + secret
+asset_classes: [crypto]
 source_url: https://github.com/luno/luno-mcp
 last_verified: 2026-11-11
 confidence: medium

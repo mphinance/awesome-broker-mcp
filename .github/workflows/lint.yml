@@ -36,6 +36,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate entry frontmatter
+        # Enums, required keys, and trading:false <=> trading_via:none <=> confirm_step:n/a.
+        # The frontmatter feeds index.json and the MCP server, so a bad value is a wrong answer.
+        run: node scripts/validate-entries.mjs
       - name: Check entry freshness
         # Non-strict on PRs: an old entry shouldn't block an unrelated fix.
         # The scheduled run is what nags.
@@ -93,6 +97,7 @@ jobs:
             --exclude 'github\.com/abaddon83/trading212MCP'
             --exclude 'api\.gatemcp\.ai'
             --exclude 'connecttrade\.com/docs/cookbook#'
+            --exclude 'mphinance\.github\.io/awesome-broker-mcp'
             './**/*.md'
           # --accept includes 202/401/403/405/429: many entries here are live broker
           # MCP/API endpoints that are reachable but reject lychee's unauthenticated
@@ -107,6 +112,8 @@ jobs:
           # Also excluded: two repos that 404 now (deriv, trading212), a gate.io MCP root that
           # answers 503 to a plain GET, and connecttrade's cookbook anchors (the page builds its
           # headings client-side, so lychee never sees the fragments).
+          # Our own Pages site is excluded because pages.yml deploys it in the same push, so a
+          # PR (or the race on main) would see a 404 that is not a real break.
           fail: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

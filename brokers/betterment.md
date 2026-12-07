@@ -4,6 +4,11 @@ region: US
 status: none
 trading: false
 server_type: n/a
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: unknown            # no server exists
+asset_classes: []
 source_url: none found
 last_verified: 2026-11-11
 confidence: high

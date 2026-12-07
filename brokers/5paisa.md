@@ -4,6 +4,11 @@ region: India
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: unknown
+confirm_step: unknown      # no confirmation step described
+auth: api-key              # XStream API credentials + TOTP
+asset_classes: [stocks]
 source_url: https://5paisa.com/technology/mcp-ai-trading-assistant
 last_verified: 2026-11-11
 confidence: low

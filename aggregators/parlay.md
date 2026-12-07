@@ -4,6 +4,11 @@ region: Global (prediction-market venues)
 status: official
 trading: false
 server_type: remote
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth                # bearer tokens also for Cursor/Claude Code/Cline
+asset_classes: [prediction-markets]   # read-only market search
 source_url: https://github.com/parlay-run/parlay-mcp
 last_verified: 2026-11-11
 confidence: medium

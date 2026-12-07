@@ -4,6 +4,11 @@ region: Global; vendor sells to brokerages (no retail access)
 status: official
 trading: true
 server_type: n/a
+trading_via: official      # marketing claim only
+paper_mode: unknown
+confirm_step: unknown
+auth: unknown              # nothing public
+asset_classes: []
 source_url: https://fortex.com/en/news/agentic-ai-trading-workflows-for-brokerages/
 last_verified: 2026-11-11
 confidence: low

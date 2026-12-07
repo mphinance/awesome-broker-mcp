@@ -4,6 +4,11 @@ region: Global (OKX US is a separate entity)
 status: official
 trading: true
 server_type: local
+trading_via: official
+paper_mode: unknown        # entry does not mention demo; live appears to be the default
+confirm_step: unknown      # only a --read-only flag is described
+auth: api-key              # keys in ~/.okx/config.toml, signed locally
+asset_classes: [crypto, futures, options, prediction-markets]   # spot, swap, futures, options, event contracts
 source_url: https://github.com/okx/agent-trade-kit
 last_verified: 2026-11-11
 confidence: high

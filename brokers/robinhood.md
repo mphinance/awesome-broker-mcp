@@ -4,6 +4,11 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: unknown        # not stated; trades go to a real dedicated MCP account
+confirm_step: client-only  # in-app trade approvals exist but are off by default for MCP accounts and still rolling out
+auth: oauth
+asset_classes: [stocks, options, crypto]   # no multi-leg options, no futures
 source_url: https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/
 last_verified: 2026-12-07
 ---

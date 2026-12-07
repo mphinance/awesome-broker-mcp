@@ -4,6 +4,11 @@ region: Freedom24 / Tradernet customers (country availability not checked)
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: unknown       # README suggests a dedicated test account, no paper mode stated
+confirm_step: tool-flow   # live orders may need a security-session one-time code first
+auth: api-key             # API key and secret as HMAC headers
+asset_classes: []         # asset classes per tool not read
 source_url: https://github.com/tradernet-api/tradernet-mcp-claude
 last_verified: 2026-11-11
 confidence: medium

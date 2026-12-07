@@ -3,7 +3,12 @@ name: Axiory (Axiory.ai)
 region: Global; excludes the US, Canada, EU/EEA and Belize per the Axiory page
 status: official
 trading: true
-server_type: remote (endpoint not published)
+server_type: remote  # endpoint not published
+trading_via: official    # Axiory.ai beta, low confidence
+paper_mode: available    # demo with virtual funds, live flow undocumented
+confirm_step: unknown    # no confirmation step published
+auth: unknown            # no auth flow published
+asset_classes: []        # not listed
 source_url: https://axiory.com/who-we-are/company-news/it-s-not-impossible-axiory-ai-bridges-the-gap
 last_verified: 2026-11-11
 confidence: low

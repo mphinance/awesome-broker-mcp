@@ -4,6 +4,11 @@ region: Global (22 brokers + CSV import; availability depends on each broker)
 status: community
 trading: false
 server_type: local
+trading_via: none
+paper_mode: available      # simulated paper_* tools, off by default
+confirm_step: n/a
+auth: api-key              # varies per broker; some bring-your-own OAuth app
+asset_classes: []          # read-only, 22 brokers, classes not enumerated
 source_url: https://github.com/LuxAlgo/broker-sdk
 last_verified: 2026-11-27
 ---

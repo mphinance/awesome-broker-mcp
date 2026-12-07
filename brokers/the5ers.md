@@ -4,6 +4,11 @@ region: Global online prop firm (eligibility not checked)
 status: official
 trading: false
 server_type: remote
+trading_via: none           # read-only by design
+paper_mode: unknown
+confirm_step: n/a
+auth: unknown               # signed-in trader; sign-in flow not exercised
+asset_classes: []           # prop-account data; asset classes not named
 source_url: https://the5ers.com/the5ers-mcp/
 last_verified: 2026-11-11
 confidence: high

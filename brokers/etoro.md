@@ -3,7 +3,12 @@ name: eToro
 region: International (not available to US retail)
 status: official + community
 trading: true
-server_type: remote (official, hosted) / local (community)
+server_type: remote + local  # official hosted remote; community local
+trading_via: official
+paper_mode: available    # account real or demo, no default; demo vs real scopes
+confirm_step: tool-flow  # prepare-trade/prepare-close signed token required for place-*
+auth: oauth              # or x-user-key plus x-api-key header pair
+asset_classes: []        # not stated in entry
 source_url: https://builders.etoro.com/tools/mcp
 last_verified: 2026-11-11
 confidence: medium

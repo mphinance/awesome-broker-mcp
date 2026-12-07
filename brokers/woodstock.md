@@ -4,6 +4,11 @@ region: Japan
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: unknown
+confirm_step: client-only   # page warns orders can go through without per-order confirm
+auth: oauth
+asset_classes: [stocks]     # US stocks
 source_url: https://www.woodstock.club/ja/mcp
 last_verified: 2026-11-11
 confidence: medium

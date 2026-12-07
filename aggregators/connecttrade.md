@@ -4,6 +4,11 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official
+paper_mode: available      # paper on Alpaca, TradeStation, Tradier, TradeZero
+confirm_step: tool-flow    # create_order -> confirm_trade(confirmation_id), 2 min expiry
+auth: api-key              # bearer JWT minted from platform credentials
+asset_classes: [stocks, options, futures, crypto]   # per broker matrix
 source_url: https://connecttrade.com/docs/mcp
 last_verified: 2026-11-11
 confidence: high

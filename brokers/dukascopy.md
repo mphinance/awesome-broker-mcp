@@ -4,6 +4,11 @@ region: Switzerland (site excludes Belgium, Israel, Russia, Turkey, Canada and t
 status: official
 trading: true
 server_type: remote
+trading_via: official    # demo accounts only today
+paper_mode: default      # JForex demo only, live not yet published
+confirm_step: unknown    # no confirmation behaviour documented
+auth: oauth              # Dukascopy login window
+asset_classes: []        # not stated; JForex accounts
 source_url: https://ai.dukascopy.com/
 last_verified: 2026-11-11
 confidence: medium

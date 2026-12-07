@@ -4,6 +4,11 @@ region: Global; vendor sells to brokers and prop firms (corporate customers only
 status: official
 trading: true
 server_type: remote
+trading_via: official      # MCP for Traders
+paper_mode: unknown        # demo vs live not stated
+confirm_step: unknown      # confirmation in AI app; server vs client enforcement not stated
+auth: api-key              # Trader API bearer token
+asset_classes: []          # instruments not stated
 source_url: https://match-trader.com/mcp-for-traders/
 last_verified: 2026-11-11
 confidence: high

@@ -3,7 +3,12 @@ name: Tradovate
 region: US
 status: official + community
 trading: true
-server_type: remote (official, shared with NinjaTrader) or local community (stdio; Go binary or Node)
+server_type: remote + local  # official hosted (shared with NinjaTrader); community stdio Go binary or Node
+trading_via: official       # NinjaTrader-run hosted server
+paper_mode: available       # separate Demo and Live endpoints
+confirm_step: unknown       # per-tool permissions and destructive hints; details on NinjaTrader entry
+auth: oauth                 # OAuth 2.1
+asset_classes: [futures, prediction-markets]   # futures and event contracts
 source_url: https://docs.ninjatrader.com/mcp
 last_verified: 2026-11-11
 confidence: high

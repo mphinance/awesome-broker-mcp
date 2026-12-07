@@ -4,6 +4,11 @@ region: US
 status: community
 trading: false
 server_type: local
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth              # E*TRADE OAuth 1.0a
+asset_classes: [stocks, options]   # read: quotes, option chains, portfolio
 source_url: https://github.com/davdunc/mcp_etrade
 last_verified: 2026-11-11
 confidence: high

@@ -4,6 +4,11 @@ region: US / Global
 status: official
 trading: true
 server_type: local
+trading_via: official     # kraken-mcp binary from kraken-cli
+paper_mode: default       # default scopes include paper; trade/futures scopes are opt-in
+confirm_step: tool-flow   # MCP elicitation for dangerous tools, or acknowledged flag; off with --allow-dangerous
+auth: api-key             # Kraken API key, kraken auth login mints a restricted key
+asset_classes: [crypto, futures, stocks, etfs, forex]  # spot, perps, xStocks, forex
 source_url: https://docs.kraken.com/home/mcp
 last_verified: 2026-11-11
 confidence: high

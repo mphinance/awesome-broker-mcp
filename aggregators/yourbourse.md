@@ -4,6 +4,11 @@ region: Global (broker-side platform for MT4, MT5 and crypto brokers)
 status: official
 trading: true
 server_type: local
+trading_via: official      # client mode
+paper_mode: unknown
+confirm_step: tool-flow    # two-step plan then commit, per README
+auth: password             # YB_LOGIN / YB_PASSWORD; admin can use API keys
+asset_classes: []          # instruments depend on broker, not enumerated
 source_url: https://github.com/yourbourse/trade-server-mcp
 last_verified: 2026-11-11
 confidence: medium

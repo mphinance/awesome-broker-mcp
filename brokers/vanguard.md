@@ -4,6 +4,11 @@ region: US
 status: official
 trading: false
 server_type: remote
+trading_via: none           # advisor model-portfolio data only
+paper_mode: unknown
+confirm_step: n/a
+auth: none                  # per connector listing, sign-in not required
+asset_classes: [funds]      # public model portfolio data
 source_url: https://advisors.vanguard.com/docs/vanguard-advisor-tools-mcp
 last_verified: 2026-11-11
 ---
