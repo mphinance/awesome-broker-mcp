@@ -9,7 +9,7 @@ paper_mode: unknown
 confirm_step: unknown     # page describes no order-confirmation step
 auth: oauth
 asset_classes: [stocks, futures, options]  # stocks and F&O at announcement
-source_url: https://groww.in/updates/groww-mcp
+source_url: https://mcp.groww.in/mcp
 last_verified: 2026-11-11
 confidence: medium
 ---
@@ -36,10 +36,10 @@ The page says AI tools see data only with explicit permission, no background syn
 
 - Live probe, 2026-11-11 (unauthenticated initialize POST, default curl user agent): HTTP 307 to `/mcp/`, then HTTP 401 with a Bearer `invalid_token` challenge and OAuth resource metadata at `mcp.groww.in/.well-known/oauth-protected-resource`. The endpoint is live and requires OAuth. No tool was called, so tools are unverified.
 - Page is 2025-08-04; limits and plan requirements may have changed. License and repository not found.
+- The 2025-08-04 announcement page (`groww.in/updates/groww-mcp`) returned 404 when re-checked on 2026-12-08, so `source_url` now points at the live endpoint itself, as the Dhan entry does. Every claim above still traces to that page as it read on 2026-11-11.
 
 ## Sources
 
 Checked directly on 2026-11-11:
 
-- <https://groww.in/updates/groww-mcp>
 - <https://mcp.groww.in/mcp> (probe)
