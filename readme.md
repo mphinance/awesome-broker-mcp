@@ -38,20 +38,20 @@ are mostly recycled from each other. So this is a directory that checks.
 Then a second pass re-checked all of it with a mandate to **refute** the first.
 **11 of 19 original entries needed correcting** — two brokers we wrongly said had no
 route, one server we said trades that can't, one we said doesn't that does. Those
-corrections are [documented in place](brokers/etrade.md), not quietly edited.
+corrections are documented in place, not quietly edited.
 
 ## 🚀 Start here
 
 **Just tell me what to use:**
 
-| If you want… | Use | Why |
-|---|---|---|
-| 🛡️ **The safest thing that still trades** | [Interactive Brokers](brokers/interactive-brokers.md) | The server *cannot* submit. You approve every order in IBKR's own UI. Architectural, not a setting. |
-| 🧪 **To experiment without risking money** | [Alpaca](brokers/alpaca.md) (local server) or [Kraken](brokers/kraken.md) | Paper/sandbox is the **default**, and you can leave trading tools off entirely, server-side. Alpaca's hosted endpoint has no such default: its live URL is live. |
-| 📊 **Analysis only, no execution** | [SnapTrade](aggregators/snaptrade.md) (portfolio server) / [Truthifi](aggregators/truthifi.md) | Connect SnapTrade's read-only portfolio endpoint, not its trading one; Truthifi has a few write tools. Most people wiring up an LLM want analysis — that needs no trading scope. |
-| 🌍 **Crypto** | [Kraken](brokers/kraken.md), [OKX](brokers/okx.md), [Bybit](brokers/bybit.md), [Gemini](brokers/gemini.md) | All official, all trade, and many more now (Bitget, Gate, MEXC, Luno and others, see the Crypto table). Crypto is years ahead of traditional brokerage here. |
-| 🇮🇳 **India** | [Zerodha](brokers/zerodha-kite-connect.md), [Upstox](brokers/upstox.md) | Both official. Zerodha trades on the self-hosted build; Upstox is read-only. |
-| 🏦 **Fidelity / Vanguard / M1 / Wealthfront** | *Nothing good* | No account route. Vanguard's official MCP is advisor-only public model-portfolio data (read-only, no accounts). See [confirmed no MCP route](#-confirmed-no-mcp-route). |
+| If you want…                                  | Use                                     | Why                                                                                                                                                                              |
+| --------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🛡️ **The safest thing that still trades**    | Interactive Brokers                     | The server *cannot* submit. You approve every order in IBKR's own UI. Architectural, not a setting.                                                                              |
+| 🧪 **To experiment without risking money**    | Alpaca (local server) or Kraken         | Paper/sandbox is the **default**, and you can leave trading tools off entirely, server-side. Alpaca's hosted endpoint has no such default: its live URL is live.                 |
+| 📊 **Analysis only, no execution**            | SnapTrade (portfolio server) / Truthifi | Connect SnapTrade's read-only portfolio endpoint, not its trading one; Truthifi has a few write tools. Most people wiring up an LLM want analysis — that needs no trading scope. |
+| 🌍 **Crypto**                                 | Kraken, OKX, Bybit, Gemini              | All official, all trade, and many more now (Bitget, Gate, MEXC, Luno and others, see the Crypto table). Crypto is years ahead of traditional brokerage here.                     |
+| 🇮🇳 **India**                                | Zerodha, Upstox                         | Both official. Zerodha trades on the self-hosted build; Upstox is read-only.                                                                                                     |
+| 🏦 **Fidelity / Vanguard / M1 / Wealthfront** | *Nothing good*                          | No account route. Vanguard's official MCP is advisor-only public model-portfolio data (read-only, no accounts). See confirmed no MCP route.                                      |
 
 **🧰 Agent skills catalog:** see [docs/skills/](docs/skills/README.md) for what each broker's official and community agent skills do, and which guardrails are code versus prompt text.
 
@@ -59,8 +59,8 @@ corrections are [documented in place](brokers/etrade.md), not quietly edited.
 
 **🔎 Ask the sources directly:** the [awesome-broker-mcp source pack](https://notebook.google.com/notebook/7764266e-a289-4224-9cca-d0b278f7b7ca) is a public NotebookLM notebook of the primary docs behind these entries (broker MCP docs, API references, server repos). Chat with it, or open its briefing, mind map, infographic and audio overview. It answers from the sources and says "unconfirmed" when none back a claim.
 
-**⚠️ Read [before you connect one to real money](#-before-you-connect-one-to-real-money) first.** Some of these place live
-orders on a tool call, and [one has no paper mode at all](brokers/public.md).
+**⚠️ Read before you connect one to real money first.** Some of these place live
+orders on a tool call, and one has no paper mode at all.
 
 ![Every entry compared: status, trading capability, server type, and the caveat that matters most for each](images/broker-mcp-full-comparison.png)
 
@@ -68,11 +68,11 @@ orders on a tool call, and [one has no paper mode at all](brokers/public.md).
 drift from them — regenerate it whenever an entry changes.</sub>
 
 **The pattern worth noticing:** the official integrations trend conservative — hosted
-plus draft-approval ([IBKR](brokers/interactive-brokers.md),
-[Trade It](aggregators/trade-agent.md)), or hosted with no execution path at
-all ([Kalshi](brokers/kalshi.md)'s official connector, SnapTrade's portfolio endpoint), or
+plus draft-approval (IBKR,
+Trade It), or hosted with no execution path at
+all (Kalshi's official connector, SnapTrade's portfolio endpoint), or
 hosted where an order is only a queued instruction a human confirms in the broker's own app
-([Webull](brokers/webull.md)'s Cloud MCP). The brokers with the most compliance exposure
+(Webull's Cloud MCP). The brokers with the most compliance exposure
 chose the most cautious posture, and that isn't an accident. Community servers mostly
 skip straight to direct execution with no platform-level approval step; there, the
 guardrail is whatever *you* configure client-side, not something the broker enforces.
@@ -97,47 +97,50 @@ guardrail is whatever *you* configure client-side, not something the broker enfo
 **The legend.** Two things decide almost everything: *who wrote it* and *can it actually
 place an order*.
 
-| | Means |
-|---|---|
-| ✅ | **Trades.** Places a real order on its own tool call. |
-| 📝 | **Draft only.** Builds an order; *you* submit it in the broker's UI. The server can't. |
-| 👁️ | **Read-only.** Cannot place an order. Some of these are official and deliberate. |
-| 🔀 | **Both.** Ships two servers — one reads, one trades. |
-| ⚠️ | **Caveat that changes the answer.** Read the page before acting. |
-| 💀 | **Dead upstream.** The repo is gone; only mirrors remain. |
-| ❌ | **No MCP route.** Checked, confirmed nothing exists. |
+|     | Means                                                                                  |
+| --- | -------------------------------------------------------------------------------------- |
+| ✅   | **Trades.** Places a real order on its own tool call.                                  |
+| 📝  | **Draft only.** Builds an order; *you* submit it in the broker's UI. The server can't. |
+| 👁️ | **Read-only.** Cannot place an order. Some of these are official and deliberate.       |
+| 🔀  | **Both.** Ships two servers — one reads, one trades.                                   |
+| ⚠️  | **Caveat that changes the answer.** Read the page before acting.                       |
+| 💀  | **Dead upstream.** The repo is gone; only mirrors remain.                              |
+| ❌   | **No MCP route.** Checked, confirmed nothing exists.                                   |
 
-*The "official" count is first-party routes: hosted servers, local servers, and a few first-party CLI or skills packs with no MCP server (marked **No MCP** in the tables). It does not mean every one is production-ready; check the entry.*
+> The "official" count is first-party routes: hosted servers, local servers, and a few first-party CLI or skills packs with no MCP server (marked **No MCP** in the tables). It does not mean every one is production-ready; check the entry.
 
-**Status — who wrote it:**
+### Status — who wrote it
 
-- **Official** — first-party, built or hosted by the broker.
-- **Community** — a third-party repo. Not endorsed by the broker. Some are excellent.
-  You are still handing broker credentials to a stranger's code.
-- **Aggregator-only** — no direct server; reachable only through an aggregator such as SnapTrade, Truthifi or ConnectTrade.
-- **None** — checked, confirmed nothing exists.
+**Official** — first-party, built or hosted by the broker.
+
+**Community** — a third-party repo. Not endorsed by the broker. Some are excellent.
+You are still handing broker credentials to a stranger's code.
+
+**Aggregator-only** — no direct server; reachable only through an aggregator such as SnapTrade, Truthifi or ConnectTrade.
+
+**None** — checked, confirmed nothing exists.
 
 **"Has an MCP server" and "can trade" are different claims**, and the gap between them is
-where most of the confusion lives. [Webull](brokers/webull.md) ships two servers; the cloud one can only queue
-instructions that you confirm in the Webull app. [IG](brokers/ig.md), [Upstox](brokers/upstox.md) and
-[Crypto.com](brokers/crypto-com.md)'s hosted server are official but deliberately read-only (Crypto.com's separate local `cdcx-cli` server can trade).
-[eToro](brokers/etoro.md)'s official server used to be docs-only and now trades, through signed two-step prepare/place tokens.
+where most of the confusion lives. Webull ships two servers; the cloud one can only queue
+instructions that you confirm in the Webull app. IG, Upstox and
+Crypto.com's hosted server are official but deliberately read-only (Crypto.com's separate local `cdcx-cli` server can trade).
+eToro's official server used to be docs-only and now trades, through signed two-step prepare/place tokens.
 
 ### Three traps worth knowing before you read the tables
 
 > **1. official/community ≠ local/remote.** Who wrote it and where it runs are
-> *independent* axes. [Alpaca](brokers/alpaca.md) and [Kraken](brokers/kraken.md) are
+> *independent* axes. Alpaca and Kraken are
 > official **and** local. We shipped that error ourselves — Alpaca sat under "community"
 > because it runs locally, which slandered a broker who built and stands behind it.
 >
 > **2. A README claiming MCP doesn't make it MCP.** We verify the tool surface, not the
-> marketing. [E\*TRADE](brokers/etrade.md)'s library has `place_order` but never registers
+> marketing. E\*TRADE's library has `place_order` but never registers
 > it as an MCP tool — it *cannot* trade, whatever the listings say.
-> [OANDA](brokers/oanda.md)'s only "order-capable" server has no MCP SDK in its
+> OANDA's only "order-capable" server has no MCP SDK in its
 > dependencies at all; it's a FastAPI app claiming MCP in prose.
 >
 > **3. Safe defaults are not the norm.** A few ship paper/sandbox by default. One has
-> [no paper mode at all](brokers/public.md). Most sit in between, and the difference is
+> no paper mode at all. Most sit in between, and the difference is
 > one env var you have to know about.
 
 ### 🛡️ Safety posture at a glance
@@ -145,22 +148,22 @@ instructions that you confirm in the Webull app. [IG](brokers/ig.md), [Upstox](b
 The most useful sort order in this whole directory — what happens if you connect it and
 say something careless:
 
-| Posture | Who | What it means |
-|---|---|---|
-| **Cannot execute, by design** | [IBKR](brokers/interactive-brokers.md) | The server physically can't submit. No env var turns it on. |
-| **Draft-first, tool-flow enforced** | [Trade It](aggregators/trade-agent.md) · [ConnectTrade](aggregators/connecttrade.md) | Must draft, show you, then a second tool call executes (ConnectTrade adds a 2-minute expiry and read/trade token scopes). A server-side step, but the confirm is still a tool call the assistant makes, so it is only as strong as your client's human-in-the-loop. |
-| **Paper / sandbox by default** | [Alpaca](brokers/alpaca.md) (local server only; hosted paper is a separate URL) · [Kraken](brokers/kraken.md) · [Webull](brokers/webull.md) | Live trading is opt-in via an env var or scope. Server-side. |
-| **Live on a tool call** | [Robinhood](brokers/robinhood.md) · [Tradier](brokers/tradier.md) · [tastytrade](brokers/tastytrade.md) (defaults to **production**) · most community servers | No approval step the broker enforces by default (Robinhood has an opt-in toggle, off for MCP accounts). Your client config is the only guardrail. |
-| **Live, and no paper mode exists** | [Public.com](brokers/public.md) | Preflight tools plus your client's approval prompt, OAuth scopes on the hosted server, and dedicated accounts as the real safeguard. The local server (v0.11.0) adds a server-side preflight, elicitation confirm and optional `PUBLIC_COM_MAX_ORDER_*` caps. Every confirmation is real money. Nothing to practise on. |
+| Posture                             | Who                                                                                    | What it means                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cannot execute, by design**       | IBKR                                                                                   | The server physically can't submit. No env var turns it on.                                                                                                                                                                                                                                                             |
+| **Draft-first, tool-flow enforced** | Trade It · ConnectTrade                                                                | Must draft, show you, then a second tool call executes (ConnectTrade adds a 2-minute expiry and read/trade token scopes). A server-side step, but the confirm is still a tool call the assistant makes, so it is only as strong as your client's human-in-the-loop.                                                     |
+| **Paper / sandbox by default**      | Alpaca (local server only; hosted paper is a separate URL) · Kraken · Webull           | Live trading is opt-in via an env var or scope. Server-side.                                                                                                                                                                                                                                                            |
+| **Live on a tool call**             | Robinhood · Tradier · tastytrade (defaults to **production**) · most community servers | No approval step the broker enforces by default (Robinhood has an opt-in toggle, off for MCP accounts). Your client config is the only guardrail.                                                                                                                                                                       |
+| **Live, and no paper mode exists**  | Public.com                                                                             | Preflight tools plus your client's approval prompt, OAuth scopes on the hosted server, and dedicated accounts as the real safeguard. The local server (v0.11.0) adds a server-side preflight, elicitation confirm and optional `PUBLIC_COM_MAX_ORDER_*` caps. Every confirmation is real money. Nothing to practise on. |
 
 **Two axes people conflate:** official/community is about *who wrote it*. local/remote
 is about *where it runs*. They're independent — Alpaca and Kraken are official **and**
-local. We shipped that error ourselves; see [alpaca.md](brokers/alpaca.md).
+local. We shipped that error ourselves; see alpaca.md.
 
 **A README claiming MCP doesn't make it MCP.** We verify the tool surface, not the
-marketing. [E\*TRADE](brokers/etrade.md)'s library has `place_order` but never registers
+marketing. E\*TRADE's library has `place_order` but never registers
 it as an MCP tool — it cannot trade, whatever the listings say.
-[OANDA](brokers/oanda.md)'s only "order-capable" server has no MCP SDK in its
+OANDA's only "order-capable" server has no MCP SDK in its
 dependencies at all.
 
 **Where the landscape actually is:** crypto exchanges are well ahead of traditional
@@ -175,70 +178,70 @@ First-party. Built or hosted by the broker themselves.
 
 ### 📈 Equities & multi-asset
 
-| Broker | Trades? | What it trades | Type |
-|---|---|---|---|
-| [Alpaca](brokers/alpaca.md) | ✅ Yes | Equities, ETFs, crypto, multi-leg options; fixed income quotes only. 🛡️ **Paper by default on the local server**; hosted OAuth endpoints exist with separate live and paper URLs | Local (`uvx`) + Remote (hosted OAuth) |
-| [Interactive Brokers](brokers/interactive-brokers.md) | 📝 Draft only | Global, multi-asset. 🛡️ The server *cannot* submit — you approve every order in IBKR's own UI | Remote |
-| [Robinhood](brokers/robinhood.md) | ✅ Yes | Stocks, options, crypto (futures not listed). Dedicated MCP account; trade approvals exist but are **off by default** for external agents | Remote |
-| [Tradier](brokers/tradier.md) | ✅ Yes | Equities + multi-leg options | Remote |
-| [tastytrade](brokers/tastytrade.md) | ✅ Yes | Quotes, option chains, order entry. ⚠️ **Defaults to production**; sandbox is opt-in. Dry-run-gated orders, `READ_ONLY` switch. A community server (`tasty-agent`) also exists | Local |
-| [Webull](brokers/webull.md) | 🔀 Both | Cloud MCP queues order instructions you confirm in the Webull app; `webull-openapi-mcp` (local) places orders directly. 🛡️ **Sandbox by default** | Remote + local |
-| [TradeStation](brokers/tradestation.md) | ✅ Yes | Equities + more. Needs a paid AI tier and a $10k balance | Remote |
-| [Public.com](brokers/public.md) | ✅ Yes | Stocks, ETFs, options, crypto, bonds; brokerage + IRA + business. Hosted OAuth server at `mcp.public.com/mcp`. The local server (v0.11.0) preflights and confirms every order and can also buy event contracts; whether the hosted one exposes that is unconfirmed. ⚠️ **No paper mode, all orders live** | Remote + local |
-| [eToro](brokers/etoro.md) | ✅ Yes | Official MCP opens and closes positions via two-step `prepare-*` / `place-*` tokens (about 2 min expiry), demo or real account chosen explicitly. Generic `execute-write` has no server-side confirm. Agent Portfolios is still **REST, not MCP** | Remote |
-| [Longbridge](brokers/longbridge.md) | ✅ Yes | US + HK equities, options, warrants. ~203 tools, OAuth 2.1. Since v0.18.0 every money-moving write (orders, multi-leg, DCA, alerts) needs confirmation: an elicitation form on capable clients, otherwise a dry-run code (a mistake guard, not human approval) | Remote |
-| [Tiger Brokers](brokers/tiger-brokers.md) | ✅ Yes | Stocks, options, futures across US/HK/CN/SG. Only guardrail is the `TIGERMCP_READONLY` env var | Local (`uvx`) |
-| [moomoo / Futu](brokers/moomoo.md) | ✅ Yes | Official hosted MCP at `mcp.moomoo.com/mcp` (OAuth; real and simulated orders, 4 skills in `moomoo-agent-plugin`), plus official **Agent Skills** driven by the `moomoo` CLI (no OpenD). Guardrails are skill text; no caps documented | Remote + Local |
-| [TradeZero](brokers/tradezero.md) | ✅ Yes | Official hosted MCP (launched 2026-08-08): 21 tools (14 read, 7 write), OAuth, no market data. Guardrails are client-side only | Remote |
-| [NinjaTrader](brokers/ninjatrader.md) / [Tradovate](brokers/tradovate.md) | ✅ Yes | Futures. One official hosted server (OAuth 2.1, 29 tools) covers both; can place orders | Remote |
-| [Kalshi](brokers/kalshi.md) | 👁️ No | Event contracts. Official hosted connector is read-only; order placement only via community servers | Remote |
-| [Vanguard](brokers/vanguard.md) | 👁️ No | Official advisor tools MCP: one tool, `get_model_portfolios`, public US model-portfolio data, no sign-in, no client or account data. Handshake unconfirmed (endpoint did not answer us). Account access only via SnapTrade / Truthifi, read-only | Remote |
-| [Korea Investment & Securities](brokers/korea-investment.md) | ✅ Yes | Korean stocks, futures/options, bonds, plus overseas stocks. 8 dispatcher tools over about 166 operations. ⚠️ **Demo is the default, but real vs demo is a per-call parameter and only a prompt restricts live; no confirm step or order caps. Fetches code from the repo's main branch at run time** | Local |
-| [Zerodha](brokers/zerodha-kite-connect.md) | ✅ Yes | Indian equities, F&O, currency, commodities. Order placement only on the self-hosted build | Remote + local |
-| [Upstox](brokers/upstox.md) | 👁️ No | Read-only by design | Remote |
-| [Groww](brokers/groww.md) | ✅ Yes | Indian stocks and F&O: portfolio analysis, F&O analysis and order placement. Hosted, OAuth (announced 2025-08-04) | Remote |
-| [Dhan](brokers/dhan.md) | ✅ Yes | Hosted `mcp.dhan.co/mcp` (OAuth 401 on probe). Docs section unreadable, details from one secondary source, low confidence | Remote |
-| [5paisa](brokers/5paisa.md) | ✅ Yes | "5paisa MCP" via Claude Desktop on the XStream APIs. Low confidence: no repo or license found | Local |
-| [FYERS](brokers/fyers.md) | 👁️ No | Hosted read-only server (`mcp.fyers.in/mcp`): portfolio and market data | Remote |
-| [Kotak Neo](brokers/kotak-neo.md) | 👁️ No | Hosted read-only server: holdings, portfolio, order book, research | Remote |
-| [Woodstock](brokers/woodstock.md) | ✅ Yes | Japan. Hosted MCP (`mcp.app.woodstock.co/mcp`, OAuth). ⚠️ The page warns orders may go through without a confirmation step | Remote |
-| [Freedom24](brokers/freedom24.md) | ✅ Yes | Tradernet API MCP, API-key auth (`tradernet.com/mcp/tn`) | Remote |
+| Broker                                                                    | Trades?       | What it trades                                                                                                                                                                                                                                                                                            | Type                                  |
+| ------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| [Alpaca](brokers/alpaca.md)                                               | ✅ Yes         | Equities, ETFs, crypto, multi-leg options; fixed income quotes only. 🛡️ **Paper by default on the local server**; hosted OAuth endpoints exist with separate live and paper URLs                                                                                                                         | Local (`uvx`) + Remote (hosted OAuth) |
+| [Interactive Brokers](brokers/interactive-brokers.md)                     | 📝 Draft only | Global, multi-asset. 🛡️ The server *cannot* submit — you approve every order in IBKR's own UI                                                                                                                                                                                                            | Remote                                |
+| [Robinhood](brokers/robinhood.md)                                         | ✅ Yes         | Stocks, options, crypto (futures not listed). Dedicated MCP account; trade approvals exist but are **off by default** for external agents                                                                                                                                                                 | Remote                                |
+| [Tradier](brokers/tradier.md)                                             | ✅ Yes         | Equities + multi-leg options                                                                                                                                                                                                                                                                              | Remote                                |
+| [tastytrade](brokers/tastytrade.md)                                       | ✅ Yes         | Quotes, option chains, order entry. ⚠️ **Defaults to production**; sandbox is opt-in. Dry-run-gated orders, `READ_ONLY` switch. A community server (`tasty-agent`) also exists                                                                                                                            | Local                                 |
+| [Webull](brokers/webull.md)                                               | 🔀 Both       | Cloud MCP queues order instructions you confirm in the Webull app; `webull-openapi-mcp` (local) places orders directly. 🛡️ **Sandbox by default**                                                                                                                                                        | Remote + local                        |
+| [TradeStation](brokers/tradestation.md)                                   | ✅ Yes         | Equities + more. Needs a paid AI tier and a $10k balance                                                                                                                                                                                                                                                  | Remote                                |
+| [Public.com](brokers/public.md)                                           | ✅ Yes         | Stocks, ETFs, options, crypto, bonds; brokerage + IRA + business. Hosted OAuth server at `mcp.public.com/mcp`. The local server (v0.11.0) preflights and confirms every order and can also buy event contracts; whether the hosted one exposes that is unconfirmed. ⚠️ **No paper mode, all orders live** | Remote + local                        |
+| [eToro](brokers/etoro.md)                                                 | ✅ Yes         | Official MCP opens and closes positions via two-step `prepare-*` / `place-*` tokens (about 2 min expiry), demo or real account chosen explicitly. Generic `execute-write` has no server-side confirm. Agent Portfolios is still **REST, not MCP**                                                         | Remote                                |
+| [Longbridge](brokers/longbridge.md)                                       | ✅ Yes         | US + HK equities, options, warrants. ~203 tools, OAuth 2.1. Since v0.18.0 every money-moving write (orders, multi-leg, DCA, alerts) needs confirmation: an elicitation form on capable clients, otherwise a dry-run code (a mistake guard, not human approval)                                            | Remote                                |
+| [Tiger Brokers](brokers/tiger-brokers.md)                                 | ✅ Yes         | Stocks, options, futures across US/HK/CN/SG. Only guardrail is the `TIGERMCP_READONLY` env var                                                                                                                                                                                                            | Local (`uvx`)                         |
+| [moomoo / Futu](brokers/moomoo.md)                                        | ✅ Yes         | Official hosted MCP at `mcp.moomoo.com/mcp` (OAuth; real and simulated orders, 4 skills in `moomoo-agent-plugin`), plus official **Agent Skills** driven by the `moomoo` CLI (no OpenD). Guardrails are skill text; no caps documented                                                                    | Remote + Local                        |
+| [TradeZero](brokers/tradezero.md)                                         | ✅ Yes         | Official hosted MCP (launched 2026-08-08): 21 tools (14 read, 7 write), OAuth, no market data. Guardrails are client-side only                                                                                                                                                                            | Remote                                |
+| [NinjaTrader](brokers/ninjatrader.md) / [Tradovate](brokers/tradovate.md) | ✅ Yes         | Futures. One official hosted server (OAuth 2.1, 29 tools) covers both; can place orders                                                                                                                                                                                                                   | Remote                                |
+| [Kalshi](brokers/kalshi.md)                                               | 👁️ No        | Event contracts. Official hosted connector is read-only; order placement only via community servers                                                                                                                                                                                                       | Remote                                |
+| [Vanguard](brokers/vanguard.md)                                           | 👁️ No        | Official advisor tools MCP: one tool, `get_model_portfolios`, public US model-portfolio data, no sign-in, no client or account data. Handshake unconfirmed (endpoint did not answer us). Account access only via SnapTrade / Truthifi, read-only                                                          | Remote                                |
+| [Korea Investment & Securities](brokers/korea-investment.md)              | ✅ Yes         | Korean stocks, futures/options, bonds, plus overseas stocks. 8 dispatcher tools over about 166 operations. ⚠️ **Demo is the default, but real vs demo is a per-call parameter and only a prompt restricts live; no confirm step or order caps. Fetches code from the repo's main branch at run time**     | Local                                 |
+| [Zerodha](brokers/zerodha-kite-connect.md)                                | ✅ Yes         | Indian equities, F&O, currency, commodities. Order placement only on the self-hosted build                                                                                                                                                                                                                | Remote + local                        |
+| [Upstox](brokers/upstox.md)                                               | 👁️ No        | Read-only by design                                                                                                                                                                                                                                                                                       | Remote                                |
+| [Groww](brokers/groww.md)                                                 | ✅ Yes         | Indian stocks and F&O: portfolio analysis, F&O analysis and order placement. Hosted, OAuth (announced 2025-08-04)                                                                                                                                                                                         | Remote                                |
+| [Dhan](brokers/dhan.md)                                                   | ✅ Yes         | Hosted `mcp.dhan.co/mcp` (OAuth 401 on probe). Docs section unreadable, details from one secondary source, low confidence                                                                                                                                                                                 | Remote                                |
+| [5paisa](brokers/5paisa.md)                                               | ✅ Yes         | "5paisa MCP" via Claude Desktop on the XStream APIs. Low confidence: no repo or license found                                                                                                                                                                                                             | Local                                 |
+| [FYERS](brokers/fyers.md)                                                 | 👁️ No        | Hosted read-only server (`mcp.fyers.in/mcp`): portfolio and market data                                                                                                                                                                                                                                   | Remote                                |
+| [Kotak Neo](brokers/kotak-neo.md)                                         | 👁️ No        | Hosted read-only server: holdings, portfolio, order book, research                                                                                                                                                                                                                                        | Remote                                |
+| [Woodstock](brokers/woodstock.md)                                         | ✅ Yes         | Japan. Hosted MCP (`mcp.app.woodstock.co/mcp`, OAuth). ⚠️ The page warns orders may go through without a confirmation step                                                                                                                                                                                | Remote                                |
+| [Freedom24](brokers/freedom24.md)                                         | ✅ Yes         | Tradernet API MCP, API-key auth (`tradernet.com/mcp/tn`)                                                                                                                                                                                                                                                  | Remote                                |
 
 ### ₿ Crypto
 
 *Crypto is years ahead of traditional brokerage here: a dozen first-party routes that trade, from hosted servers to local CLIs, plus skills-only packs (HTX, Revolut X, BingX) with no MCP server.*
 
-| Exchange | Trades? | What it trades | Type |
-|---|---|---|---|
-| [Kraken](brokers/kraken.md) | ✅ Yes | Spot (1,400+ pairs), futures, tokenized stocks (xStocks not in the USA), forex. 🛡️ **Paper built in**; live is opt-in per scope | Local |
-| [OKX](brokers/okx.md) | ✅ Yes | Spot, swap, futures, options, grid bots | Local |
-| [Bybit](brokers/bybit.md) | ✅ Yes | Spot, derivatives, positions | Local |
-| [Gemini](brokers/gemini.md) | ✅ Yes | Full Gemini trading API surface (local server). A hosted `api.gemini.com/mcp` also exists and calls itself read-only | Local (+ hosted, read-only) |
-| [Coinbase](brokers/coinbase.md) | ✅ Yes | Coinbase for Agents (hosted, OAuth): spot crypto, US equities and futures on your real account via Advanced Trade. Portfolio scoping and OAuth scopes, no forced confirm. Plus the onchain `cdp mcp` wallet server | Remote + local |
-| [Crypto.com](brokers/crypto-com.md) | ✅ Yes (local) / 👁️ No (hosted) | Hosted server is market data only. First-party local `cdcx-cli` (95 tools) trades; its `acknowledged` flag is model-supplied, and the CLI never prompts in JSON mode | Remote (read-only) + Local (trades) |
-| [Bitget](brokers/bitget.md) | ✅ Yes | Spot, futures and more via 14 tools over 89 operations on the Unified Trading Account. 🛡️ `--read-only` and `--paper-trading` flags | Local |
-| [Gate](brokers/gate-io.md) | ✅ Yes | Official hosted servers split by function (`api.gatemcp.ai`), plus `gate-cli` and a skills marketplace. Endpoints answered "mcp_disabled" when probed, so check before relying on it | Remote + local |
-| [MEXC](brokers/mexc.md) | ✅ Yes | Official CLI with a local MCP server, 309 operations (63 need no key). 🛡️ `--read-only`, `--dry-run`. Pre-1.0 | Local |
-| [Luno](brokers/luno.md) | ✅ Yes | Luno exchange API as an MCP server (Go, MIT). Writes off by default | Local |
-| [HTX](brokers/htx.md) | ✅ Yes | **No MCP:** official CLI plus 16 agent skills (`htx-skills-hub`) driving a local `htx-cli` | Local (skills) |
-| [Revolut X](brokers/revolut-x.md) | ✅ Yes | **No MCP:** 7 official agent skills for the Revolut X API, technical preview | Skills |
-| [BingX](brokers/bingx.md) | ✅ Yes | **No MCP:** 29 official skill modules. 🛡️ Simulated VST environment, CONFIRM required for live writes | Skills |
+| Exchange                            | Trades?                         | What it trades                                                                                                                                                                                                     | Type                                |
+| ----------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| [Kraken](brokers/kraken.md)         | ✅ Yes                           | Spot (1,400+ pairs), futures, tokenized stocks (xStocks not in the USA), forex. 🛡️ **Paper built in**; live is opt-in per scope                                                                                   | Local                               |
+| [OKX](brokers/okx.md)               | ✅ Yes                           | Spot, swap, futures, options, grid bots                                                                                                                                                                            | Local                               |
+| [Bybit](brokers/bybit.md)           | ✅ Yes                           | Spot, derivatives, positions                                                                                                                                                                                       | Local                               |
+| [Gemini](brokers/gemini.md)         | ✅ Yes                           | Full Gemini trading API surface (local server). A hosted `api.gemini.com/mcp` also exists and calls itself read-only                                                                                               | Local (+ hosted, read-only)         |
+| [Coinbase](brokers/coinbase.md)     | ✅ Yes                           | Coinbase for Agents (hosted, OAuth): spot crypto, US equities and futures on your real account via Advanced Trade. Portfolio scoping and OAuth scopes, no forced confirm. Plus the onchain `cdp mcp` wallet server | Remote + local                      |
+| [Crypto.com](brokers/crypto-com.md) | ✅ Yes (local) / 👁️ No (hosted) | Hosted server is market data only. First-party local `cdcx-cli` (95 tools) trades; its `acknowledged` flag is model-supplied, and the CLI never prompts in JSON mode                                               | Remote (read-only) + Local (trades) |
+| [Bitget](brokers/bitget.md)         | ✅ Yes                           | Spot, futures and more via 14 tools over 89 operations on the Unified Trading Account. 🛡️ `--read-only` and `--paper-trading` flags                                                                               | Local                               |
+| [Gate](brokers/gate-io.md)          | ✅ Yes                           | Official hosted servers split by function (`api.gatemcp.ai`), plus `gate-cli` and a skills marketplace. Endpoints answered "mcp_disabled" when probed, so check before relying on it                               | Remote + local                      |
+| [MEXC](brokers/mexc.md)             | ✅ Yes                           | Official CLI with a local MCP server, 309 operations (63 need no key). 🛡️ `--read-only`, `--dry-run`. Pre-1.0                                                                                                     | Local                               |
+| [Luno](brokers/luno.md)             | ✅ Yes                           | Luno exchange API as an MCP server (Go, MIT). Writes off by default                                                                                                                                                | Local                               |
+| [HTX](brokers/htx.md)               | ✅ Yes                           | **No MCP:** official CLI plus 16 agent skills (`htx-skills-hub`) driving a local `htx-cli`                                                                                                                         | Local (skills)                      |
+| [Revolut X](brokers/revolut-x.md)   | ✅ Yes                           | **No MCP:** 7 official agent skills for the Revolut X API, technical preview                                                                                                                                       | Skills                              |
+| [BingX](brokers/bingx.md)           | ✅ Yes                           | **No MCP:** 29 official skill modules. 🛡️ Simulated VST environment, CONFIRM required for live writes                                                                                                             | Skills                              |
 
 ### 💱 Forex / CFD
 
-| Broker | Trades? | What it trades | Type |
-|---|---|---|---|
-| [cTrader (Spotware)](brokers/ctrader-spotware.md) | ✅ Yes | Whatever your cTrader broker offers — FX, indices, commodities, crypto CFDs | Remote + local |
-| [ThinkMarkets](brokers/thinkmarkets.md) | ✅ Yes | CFDs on ThinkTrader — place, modify, close. Read-only or full-access scope, demo accounts, 7-day connections. Claude is the only confirmed client | Remote (per-user URL) |
-| [TraderEvolution](brokers/traderevolution.md) | ✅ Yes | 31 tools per the vendor: market/limit/stop + complex orders | Unknown |
-| [IG](brokers/ig.md) | 👁️ No | Strictly read-only: prices, positions, P&L, margin. ⚠️ **ChatGPT app only (AU)**; Claude is "coming soon" | Remote |
-| [Axi](brokers/axi.md) | ✅ Yes | MT5 accounts, live or demo, via a first-party hosted connector (`mcp.axi.com/mcp`, OAuth). Page says every action needs your approval | Remote |
-| [Capital.com](brokers/capital-com.md) | ✅ Yes | CFDs via the open-source `capital-mcp` (MIT). 🛡️ Demo default, two-phase confirm | Local |
-| [XBTFX](brokers/xbtfx.md) | ✅ Yes | FX, metals, indices, crypto, stocks on XBTFX MT5 accounts. 15 tools (8 read, 7 trade), MIT | Local |
-| [Dukascopy](brokers/dukascopy.md) | ✅ Demo only | JForex **demo** accounts only today; live listed as "summer-autumn 2026", no live endpoint. Experimental | Remote |
-| [Axiory](brokers/axiory.md) | ⚠️ Announced | Axiory.ai beta platform with an MCP server. No endpoint or tool list published and its own pages disagree on execution | Remote (unpublished) |
-| [FundedNext](brokers/fundednext.md) | 👁️ No | Prop firm. Official hosted MCP (`mcp.fundednext.com`, OAuth) for account data. States it cannot place trades | Remote |
-| [The5ers](brokers/the5ers.md) | 👁️ No | Prop firm. Official hosted MCP (`mcp.the5ers.com/mcp`), read-only per its own handshake | Remote |
+| Broker                                            | Trades?      | What it trades                                                                                                                                    | Type                  |
+| ------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| [cTrader (Spotware)](brokers/ctrader-spotware.md) | ✅ Yes        | Whatever your cTrader broker offers — FX, indices, commodities, crypto CFDs                                                                       | Remote + local        |
+| [ThinkMarkets](brokers/thinkmarkets.md)           | ✅ Yes        | CFDs on ThinkTrader — place, modify, close. Read-only or full-access scope, demo accounts, 7-day connections. Claude is the only confirmed client | Remote (per-user URL) |
+| [TraderEvolution](brokers/traderevolution.md)     | ✅ Yes        | 31 tools per the vendor: market/limit/stop + complex orders                                                                                       | Unknown               |
+| [IG](brokers/ig.md)                               | 👁️ No       | Strictly read-only: prices, positions, P&L, margin. ⚠️ **ChatGPT app only (AU)**; Claude is "coming soon"                                         | Remote                |
+| [Axi](brokers/axi.md)                             | ✅ Yes        | MT5 accounts, live or demo, via a first-party hosted connector (`mcp.axi.com/mcp`, OAuth). Page says every action needs your approval             | Remote                |
+| [Capital.com](brokers/capital-com.md)             | ✅ Yes        | CFDs via the open-source `capital-mcp` (MIT). 🛡️ Demo default, two-phase confirm                                                                 | Local                 |
+| [XBTFX](brokers/xbtfx.md)                         | ✅ Yes        | FX, metals, indices, crypto, stocks on XBTFX MT5 accounts. 15 tools (8 read, 7 trade), MIT                                                        | Local                 |
+| [Dukascopy](brokers/dukascopy.md)                 | ✅ Demo only  | JForex **demo** accounts only today; live listed as "summer-autumn 2026", no live endpoint. Experimental                                          | Remote                |
+| [Axiory](brokers/axiory.md)                       | ⚠️ Announced | Axiory.ai beta platform with an MCP server. No endpoint or tool list published and its own pages disagree on execution                            | Remote (unpublished)  |
+| [FundedNext](brokers/fundednext.md)               | 👁️ No       | Prop firm. Official hosted MCP (`mcp.fundednext.com`, OAuth) for account data. States it cannot place trades                                      | Remote                |
+| [The5ers](brokers/the5ers.md)                     | 👁️ No       | Prop firm. Official hosted MCP (`mcp.the5ers.com/mcp`), read-only per its own handshake                                                           | Remote                |
 
 *Not a broker, but worth knowing: TradingView ships an official MCP (`mcp.tradingview.com/mcp`, beta, paid plans) for charts, watchlists, alerts and data. It does not trade.*
 
@@ -248,53 +251,53 @@ Third-party. **Not endorsed by the broker.** Check the last commit before trusti
 with an account — abandonment is a live risk here, and several below are already
 effectively dead.
 
-| Broker | Trades? | What it trades | Type |
-|---|---|---|---|
-| [Charles Schwab](brokers/schwab.md) | ✅ Yes | Equities, options, brackets/OCO. Opt-in required | Local |
-| [moomoo / Futu](brokers/moomoo.md) | ✅ Yes | `moomoo-api-mcp` — the genuine standalone MCP server. 🛡️ SIMULATE-only until you set trade creds + `unlock_trade` | Local + OpenD gateway |
-| [eToro](brokers/etoro.md) | ✅ Yes | 35 tools against your own account. Defaults to `demo`. Community alternative to the official server | Local (`npx`) |
-| [Saxo Bank](brokers/saxo-bank.md) | ✅ Yes | Equities, FX, CFDs, futures, options. 🛡️ Writes are triple-gated, SIM by default | Local |
-| [Angel One](brokers/angel-one.md) | ✅ Yes | Indian equities + F&O via SmartAPI | Local |
-| [NinjaTrader](brokers/ninjatrader.md) | ✅ Yes | Futures, via a connected NT8 desktop install (community alternative to the official hosted server) | Local (bridges to NT8) |
-| [Tradovate](brokers/tradovate.md) | ✅ Yes | Futures — market/limit, configurable TIF (community alternative to the official hosted server) | Local |
-| [Kalshi](brokers/kalshi.md) | ✅ Yes | Event contracts — create/amend/cancel orders (the official connector cannot trade) | Local |
-| [Polymarket](brokers/polymarket.md) | ✅ Yes | Outcome tokens — market + limit orders | Local |
-| [Binance](brokers/binance.md) | ✅ Yes | ⚠️ Varies by repo — no single canonical server | Local |
-| [Hyperliquid](brokers/hyperliquid.md) | ✅ Yes | Perpetuals and spot on the Hyperliquid DEX | Local |
-| [Fidelity](brokers/fidelity.md) | ✅ Yes | ⚠️ Drives Fidelity's website with Playwright — your password + 2FA. `dry_run` defaults true on orders, but `fidelity_transfer` moves cash with no guard. ⚠️ Original repo deleted; a copy survives | Local |
-| [Trading 212](brokers/trading212.md) | ✅ Yes | Market/limit/stop + cancel, on the official beta API. ⚠️ KyuRish server's quickstart config hardcodes `live` (Rohan's defaults to `demo`) | Local |
-| [XTB](brokers/xtb.md) | 💀 Dead | **Upstream repo is deleted.** Survives only as mirrors and an unaudited npm republish | Local |
-| [Interactive Brokers](brokers/interactive-brokers.md) | ⚠️ Varies | Superseded by the official connector — use that instead | Local |
-| [E*TRADE](brokers/etrade.md) | 👁️ No | The client library has `place_order`; the **MCP surface never registers it**. Cannot trade | Local |
-| [OANDA](brokers/oanda.md) | 👁️ No | Read-only. The one "order-capable" server **isn't an MCP server at all** | Local |
-| [Questrade](brokers/questrade.md) | 👁️ No | Read-only, every server found | Local |
-| [Trade Republic](brokers/trade-republic.md) | 👁️ No | ⚠️ Reverse-engineers a private API; **may violate ToS** | Local |
-| [Fineco](brokers/fineco.md) | 👁️ No | Read-only | Local |
-| [Wealthsimple](brokers/wealthsimple.md) | ✅ Yes, unofficial | ⚠️ Only via `noahchalifour/ws` (0 stars, created 2026-11-14): private GraphQL API, **ToS forbids API trading**, account-termination risk. Wealthsimple has no official MCP; the other servers are public help/marketing content only | Local |
-| [Deriv](brokers/deriv.md) | 👁️ No | Community repo: 2 read-only tools, upstream now 404. Official hosted `mcp-api.deriv.com/mcp` is docs and schema only and cannot trade | Local |
-| [DEGIRO](brokers/degiro.md) | ✅ Yes, behind a flag | ⚠️ **No official API.** `jaenster/degiro-mcp` uses DEGIRO's private web API (may breach terms, days old); order tools exist only with `DEGIRO_TRADING=true`. `ivanrad07/degiro-mcp` is read-only | Local |
+| Broker                                      | Trades?              | What it trades                                                                                                                                                                                                                       | Type                   |
+| ------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- |
+| [Charles Schwab](brokers/schwab.md)         | ✅ Yes                | Equities, options, bracket/OCO orders. Opt-in required                                                                                                                                                                               | Local                  |
+| moomoo / Futu                               | ✅ Yes                | `moomoo-api-mcp` — the genuine standalone MCP server. 🛡️ SIMULATE-only until you set trade creds + `unlock_trade`                                                                                                                   | Local + OpenD gateway  |
+| eToro                                       | ✅ Yes                | 35 tools against your own account. Defaults to `demo`. Community alternative to the official server                                                                                                                                  | Local (`npx`)          |
+| [Saxo Bank](brokers/saxo-bank.md)           | ✅ Yes                | Equities, FX, CFDs, futures, options. 🛡️ Writes are triple-gated, SIM by default                                                                                                                                                    | Local                  |
+| [Angel One](brokers/angel-one.md)           | ✅ Yes                | Indian equities + F&O via SmartAPI                                                                                                                                                                                                   | Local                  |
+| NinjaTrader                                 | ✅ Yes                | Futures, via a connected NT8 desktop install (community alternative to the official hosted server)                                                                                                                                   | Local (bridges to NT8) |
+| Tradovate                                   | ✅ Yes                | Futures — market/limit, configurable TIF (community alternative to the official hosted server)                                                                                                                                       | Local                  |
+| Kalshi                                      | ✅ Yes                | Event contracts — create/amend/cancel orders (the official connector cannot trade)                                                                                                                                                   | Local                  |
+| [Polymarket](brokers/polymarket.md)         | ✅ Yes                | Outcome tokens — market + limit orders                                                                                                                                                                                               | Local                  |
+| [Binance](brokers/binance.md)               | ✅ Yes                | ⚠️ Varies by repo — no single canonical server                                                                                                                                                                                       | Local                  |
+| [Hyperliquid](brokers/hyperliquid.md)       | ✅ Yes                | Perpetuals and spot on the Hyperliquid DEX                                                                                                                                                                                           | Local                  |
+| [Fidelity](brokers/fidelity.md)             | ✅ Yes                | ⚠️ Drives Fidelity's website with Playwright — your password + 2FA. `dry_run` defaults true on orders, but `fidelity_transfer` moves cash with no guard. ⚠️ Original repo deleted; a copy survives                                   | Local                  |
+| [Trading 212](brokers/trading212.md)        | ✅ Yes                | Market/limit/stop + cancel, on the official beta API. ⚠️ KyuRish server's quickstart config hardcodes `live` (Rohan's defaults to `demo`)                                                                                            | Local                  |
+| [XTB](brokers/xtb.md)                       | 💀 Dead              | **Upstream repo is deleted.** Survives only as mirrors and an unaudited npm republish                                                                                                                                                | Local                  |
+| Interactive Brokers                         | ⚠️ Varies            | Superseded by the official connector — use that instead                                                                                                                                                                              | Local                  |
+| [E*TRADE](brokers/etrade.md)                | 👁️ No               | The client library has `place_order`; the **MCP surface never registers it**. Cannot trade                                                                                                                                           | Local                  |
+| [OANDA](brokers/oanda.md)                   | 👁️ No               | Read-only. The one "order-capable" server **isn't an MCP server at all**                                                                                                                                                             | Local                  |
+| [Questrade](brokers/questrade.md)           | 👁️ No               | Read-only, every server found                                                                                                                                                                                                        | Local                  |
+| [Trade Republic](brokers/trade-republic.md) | 👁️ No               | ⚠️ Reverse-engineers a private API; **may violate ToS**                                                                                                                                                                              | Local                  |
+| [Fineco](brokers/fineco.md)                 | 👁️ No               | Read-only                                                                                                                                                                                                                            | Local                  |
+| [Wealthsimple](brokers/wealthsimple.md)     | ✅ Yes, unofficial    | ⚠️ Only via `noahchalifour/ws` (0 stars, created 2026-11-14): private GraphQL API, **ToS forbids API trading**, account-termination risk. Wealthsimple has no official MCP; the other servers are public help/marketing content only | Local                  |
+| [Deriv](brokers/deriv.md)                   | 👁️ No               | Community repo: 2 read-only tools, upstream now 404. Official hosted `mcp-api.deriv.com/mcp` is docs and schema only and cannot trade                                                                                                | Local                  |
+| [DEGIRO](brokers/degiro.md)                 | ✅ Yes, behind a flag | ⚠️ **No official API.** `jaenster/degiro-mcp` uses DEGIRO's private web API (may breach terms, days old); order tools exist only with `DEGIRO_TRADING=true`. `ivanrad07/degiro-mcp` is read-only                                     | Local                  |
 
 ## 🔗 Aggregators
 
 One endpoint, many brokers. **Most are read-only** — good for "what do I hold
 everywhere," not a substitute for a broker's own trading server.
 
-| Aggregator | Trades? | Covers |
-|---|---|---|
-| [Trade It](aggregators/trade-agent.md) *(was Trade Agent)* | ✅ Yes — 🛡️ draft-first, explicit confirm | Robinhood, Schwab, E*TRADE, Webull, Public, tastytrade, Coinbase, Kraken |
-| [ConnectTrade](aggregators/connecttrade.md) | ✅ Yes — 🛡️ mandatory two-step confirm, scoped tokens. B2B: needs platform credentials | 21 brokers; 11 trade (Alpaca, IBKR, Lightspeed, moomoo, Public, tastytrade, TradeStation, Tradier, TradeZero, Webull, Sterling), 10 read-only (Schwab, Fidelity, 8 banks) |
-| [SnapTrade](aggregators/snaptrade.md) | 🔀 Both: read-only portfolio endpoint plus a separate trading endpoint (preview token, 5 min) | Not enumerated on the MCP docs page (ask `list_supported_brokerages`); the older list of Robinhood, Schwab, Fidelity and others is unverified |
-| [Truthifi](aggregators/truthifi.md) | 👁️ No — reads only; 2 non-financial write tools | 18,000+ institutions |
-| [Plaid](aggregators/plaid.md) | 👁️ No | Official, but developer diagnostics and Sandbox only, no account data |
-| [Teller](aggregators/teller.md) | 👁️ No | Community, read-only |
-| [Parlay](aggregators/parlay.md) | 👁️ No — read-only prediction-market data | Polymarket, Kalshi, Limitless, Manifold. Research only, not a broker route |
-| [Match-Trader](aggregators/match-trader.md) | ✅ Yes | Platform vendor with two hosted MCPs. **For Traders** (`mcp.match-trader.com/mcp`, per-account Bearer token with scoped functions, probe 401): read plus open, close and pending orders, usable only if your broker or prop firm runs Match-Trader and allows API access. **For Brokers**: staff-only, read-only today, no endpoint published | Brokers and prop firms on Match-Trader |
-| [Leverate](aggregators/leverate.md) | ✅ Yes, B2B | Back-office MCP (CRM, risk data) sold to brokers. No endpoint published. Not a retail route | Brokers using Leverate |
-| [Fortex 7](aggregators/fortex.md) | ⚠️ Claimed, B2B | Broker-tech vendor with built-in MCP servers per marketing posts. Low confidence, trade claim on one page only | Brokerages using Fortex |
-| [MetaTrader 5 (MetaQuotes)](aggregators/metaquotes-metatrader-5.md) | ✅ Yes | MetaQuotes help page describes MCP for MT5. Build that introduced it unclear (6030 vs 6060). A community mql5 server also exists | MT5 brokers |
-| [B2Trader (B2Broker)](aggregators/b2trader.md) | ✅ Yes, B2B | Broker-tech vendor docs list 23 read-only tools and 39 full-access tools. No confirmation step. For brokers on B2Broker's platform | Brokers using B2Trader |
-| [Your Bourse](aggregators/yourbourse.md) | ✅ Yes | `trade-server-mcp` (Apache-2.0, v2.2.0): plan first, then commit. Medium confidence | Self-hosted |
-| [LuxAlgo Broker SDK](aggregators/luxalgo-broker-sdk.md) | 👁️ No — MCP `broker_*` tools are read-only; the SDK's separate experimental orders module (Alpaca, Tradier, Binance testnet) is not exposed through them | 22 brokers + CSV import (Alpaca, Schwab, TradeStation, E*TRADE, Coinbase, Kraken, IBKR Flex, tastytrade and others). Community, MIT, keys stay local. Type: Remote + local (broker tools local-only) |
+| Aggregator                                                          | Trades?                                                                                                                                                   | Covers                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Trade It](aggregators/trade-agent.md) *(was Trade Agent)*          | ✅ Yes — 🛡️ draft-first, explicit confirm                                                                                                                 | Robinhood, Schwab, E*TRADE, Webull, Public, tastytrade, Coinbase, Kraken                                                                                                                                                                                                                                                                      |
+| [ConnectTrade](aggregators/connecttrade.md)                         | ✅ Yes — 🛡️ mandatory two-step confirm, scoped tokens. B2B: needs platform credentials                                                                    | 21 brokers; 11 trade (Alpaca, IBKR, Lightspeed, moomoo, Public, tastytrade, TradeStation, Tradier, TradeZero, Webull, Sterling), 10 read-only (Schwab, Fidelity, 8 banks)                                                                                                                                                                     |
+| [SnapTrade](aggregators/snaptrade.md)                               | 🔀 Both: read-only portfolio endpoint plus a separate trading endpoint (preview token, 5 min)                                                             | Not enumerated on the MCP docs page (ask `list_supported_brokerages`); the older list of Robinhood, Schwab, Fidelity and others is unverified                                                                                                                                                                                                 |
+| [Truthifi](aggregators/truthifi.md)                                 | 👁️ No — reads only; 2 non-financial write tools                                                                                                          | 18,000+ institutions                                                                                                                                                                                                                                                                                                                          |
+| [Plaid](aggregators/plaid.md)                                       | 👁️ No                                                                                                                                                    | Official, but developer diagnostics and Sandbox only, no account data                                                                                                                                                                                                                                                                         |
+| [Teller](aggregators/teller.md)                                     | 👁️ No                                                                                                                                                    | Community, read-only                                                                                                                                                                                                                                                                                                                          |
+| [Parlay](aggregators/parlay.md)                                     | 👁️ No — read-only prediction-market data                                                                                                                 | Polymarket, Kalshi, Limitless, Manifold. Research only, not a broker route                                                                                                                                                                                                                                                                    |
+| [Match-Trader](aggregators/match-trader.md)                         | ✅ Yes                                                                                                                                                     | Platform vendor with two hosted MCPs. **For Traders** (`mcp.match-trader.com/mcp`, per-account Bearer token with scoped functions, probe 401): read plus open, close and pending orders, usable only if your broker or prop firm runs Match-Trader and allows API access. **For Brokers**: staff-only, read-only today, no endpoint published | Brokers and prop firms on Match-Trader |
+| [Leverate](aggregators/leverate.md)                                 | ✅ Yes, B2B                                                                                                                                                | Back-office MCP (CRM, risk data) sold to brokers. No endpoint published. Not a retail route                                                                                                                                                                                                                                                   | Brokers using Leverate                 |
+| [Fortex 7](aggregators/fortex.md)                                   | ⚠️ Claimed, B2B                                                                                                                                           | Broker-tech vendor with built-in MCP servers per marketing posts. Low confidence, trade claim on one page only                                                                                                                                                                                                                                | Brokerages using Fortex                |
+| [MetaTrader 5 (MetaQuotes)](aggregators/metaquotes-metatrader-5.md) | ✅ Yes                                                                                                                                                     | MetaQuotes help page describes MCP for MT5. Build that introduced it unclear (6030 vs 6060). A community mql5 server also exists                                                                                                                                                                                                              | MT5 brokers                            |
+| [B2Trader (B2Broker)](aggregators/b2trader.md)                      | ✅ Yes, B2B                                                                                                                                                | Broker-tech vendor docs list 23 read-only tools and 39 full-access tools. No confirmation step. For brokers on B2Broker's platform                                                                                                                                                                                                            | Brokers using B2Trader                 |
+| [Your Bourse](aggregators/yourbourse.md)                            | ✅ Yes                                                                                                                                                     | `trade-server-mcp` (Apache-2.0, v2.2.0): plan first, then commit. Medium confidence                                                                                                                                                                                                                                                           | Self-hosted                            |
+| [LuxAlgo Broker SDK](aggregators/luxalgo-broker-sdk.md)             | 👁️ No — MCP `broker_*` tools are read-only; the SDK's separate experimental orders module (Alpaca, Tradier, Binance testnet) is not exposed through them | 22 brokers + CSV import (Alpaca, Schwab, TradeStation, E*TRADE, Coinbase, Kraken, IBKR Flex, tastytrade and others). Community, MIT, keys stay local. Type: Remote + local (broker tools local-only)                                                                                                                                          |
 
 Read-only is the norm for a reason. An aggregator already holds delegated credentials
 to every account you've linked; giving an LLM write access *through* that layer stacks
@@ -305,13 +308,13 @@ broker.
 
 No direct server, official or community.
 
-| Broker | Route | Trading |
-|---|---|---|
+| Broker                              | Route                                   | Trading                 |
+| ----------------------------------- | --------------------------------------- | ----------------------- |
 | [Lightspeed](brokers/lightspeed.md) | ConnectTrade MCP (platform credentials) | ✅ Yes, via ConnectTrade |
 
 > Fidelity and Trading 212 used to sit here. Both were wrong — each has a direct
 > community server that places real orders. They're in
-> [Community servers](#-community-servers) now, with the caveats that route deserves.
+> Community servers now, with the caveats that route deserves.
 
 ## ❌ Confirmed no MCP route
 
@@ -323,20 +326,20 @@ point of writing them down. If your broker is here, you've saved an afternoon.
 
 <br>
 
-| Broker | Notes |
-|---|---|
-| **SoFi** | In-app Composer AI only. No external MCP. |
-| **JP Morgan / Chase** | None found. |
-| **Merrill (Bank of America)** | None found. |
-| **Ally Invest** | None found. |
-| [M1 Finance](brokers/m1-finance.md) | No server, and no AI route to trading at all. |
-| [Wealthfront](brokers/wealthfront.md) | Nothing. No public API either. |
-| [Betterment](brokers/betterment.md) | Nothing, official or community. |
-| [Stash](brokers/stash.md) | Nothing. |
-| [Hargreaves Lansdown](brokers/hargreaves-lansdown.md) | Nothing. |
-| [AMP Futures / Rithmic](brokers/amp-futures-rithmic.md) | Nothing for AMP or for Rithmic. |
-| [FOREX.com (StoneX)](brokers/forex-com-stonex.md) | REST + FIX APIs, but no MCP. |
-| [MX](aggregators/mx.md) | Nothing. |
+| Broker                                                  | Notes                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| **SoFi**                                                | In-app Composer AI only. No external MCP.     |
+| **JP Morgan / Chase**                                   | None found.                                   |
+| **Merrill (Bank of America)**                           | None found.                                   |
+| **Ally Invest**                                         | None found.                                   |
+| [M1 Finance](brokers/m1-finance.md)                     | No server, and no AI route to trading at all. |
+| [Wealthfront](brokers/wealthfront.md)                   | Nothing. No public API either.                |
+| [Betterment](brokers/betterment.md)                     | Nothing, official or community.               |
+| [Stash](brokers/stash.md)                               | Nothing.                                      |
+| [Hargreaves Lansdown](brokers/hargreaves-lansdown.md)   | Nothing.                                      |
+| [AMP Futures / Rithmic](brokers/amp-futures-rithmic.md) | Nothing for AMP or for Rithmic.               |
+| [FOREX.com (StoneX)](brokers/forex-com-stonex.md)       | REST + FIX APIs, but no MCP.                  |
+| [MX](aggregators/mx.md)                                 | Nothing.                                      |
 
 </details>
 
@@ -345,45 +348,53 @@ point of writing them down. If your broker is here, you've saved an afternoon.
 Decides what you have to keep running. **This is not the same axis as
 official/community** — Alpaca and Kraken are both official *and* local.
 
-- **Remote / hosted** — paste a URL or add the connector, done. IBKR, Robinhood,
-  Tradier, Webull Cloud (in-app-confirmed orders), eToro MCP, Longbridge, Upstox, IG,
-  ThinkMarkets, Crypto.com (market data), TradeZero, Alpaca (hosted OAuth), moomoo (hosted OAuth), Gemini (hosted, read-only), NinjaTrader/Tradovate (shared hosted server), Kalshi (read-only), Public.com (`mcp.public.com/mcp`), Coinbase for Agents, SnapTrade,
-  Trade It, ConnectTrade, Parlay, Truthifi, Plaid, LuxAlgo (hosted endpoint; broker tools are local-only).
-- **Local** — a process runs on your machine. Alpaca (`uvx`), Kraken, OKX, Bybit,
-  Gemini (trading server), TradeStation, Crypto.com (`cdcx-cli`, trades), Public.com (also hosted), Coinbase (`cdp mcp`, also hosted), Tiger, community eToro (`npx`),
-  moomoo (official route via the `moomoo` CLI; the community server needs OpenD, two processes), LuxAlgo Broker SDK (`npx -y @luxalgo/mcp`, read-only broker tools), tastytrade, E*TRADE, Schwab, Saxo, NinjaTrader
-  (bridges to an NT8 desktop install), Tradovate, Kalshi, Polymarket, and Webull's
-  `webull-openapi-mcp` (direct execution).
+**Remote / hosted** — paste a URL or add the connector, done. IBKR, Robinhood,
+Tradier, Webull Cloud (in-app-confirmed orders), eToro MCP, Longbridge, Upstox, IG,
+ThinkMarkets, Crypto.com (market data), TradeZero, Alpaca (hosted OAuth), moomoo (hosted OAuth), Gemini (hosted, read-only), NinjaTrader/Tradovate (shared hosted server), Kalshi (read-only), Public.com (`mcp.public.com/mcp`), Coinbase for Agents, SnapTrade,
+Trade It, ConnectTrade, Parlay, Truthifi, Plaid, LuxAlgo (hosted endpoint; broker tools are local-only).
+
+**Local** — a process runs on your machine. Alpaca (`uvx`), Kraken, OKX, Bybit,
+Gemini (trading server), TradeStation, Crypto.com (`cdcx-cli`, trades), Public.com (also hosted), Coinbase (`cdp mcp`, also hosted), Tiger, community eToro (`npx`),
+moomoo (official route via the `moomoo` CLI; the community server needs OpenD, two processes), LuxAlgo Broker SDK (`npx -y @luxalgo/mcp`, read-only broker tools), tastytrade, E*TRADE, Schwab, Saxo, NinjaTrader
+(bridges to an NT8 desktop install), Tradovate, Kalshi, Polymarket, and Webull's
+`webull-openapi-mcp` (direct execution).
 
 ## ⚠️ Before you connect one to real money
 
 This list documents what exists. It is not a recommendation to wire an LLM to your
 brokerage account. Some things worth sitting with first:
 
-- **Prompt injection reaches your account.** If an agent reads a webpage, an email, or
-  a Discord message, that text can carry instructions. When the same agent holds a
-  trading tool, a hostile string is one hop from an order. The blast radius of a
-  jailbreak stops being "wrong answer" and starts being "wrong position."
-- **Prefer draft-first.** IBKR's official connector, Trade It and ConnectTrade all build an
-  order and require a separate confirm step. That pattern exists because the vendors
-  thought about this. It's the shape you want.
-- **Prefer paper-by-default.** Alpaca (`ALPACA_PAPER_TRADE=true`) and Kraken (paper
-  scope on, trade scope off) both ship safe defaults. That's a real signal about how
-  much thought went in.
-- **Paper first. For longer than feels necessary.** Nothing here is battle-tested at
-  the level your money assumes.
-- **Community servers are strangers' code holding your credentials.** Read it. Check
-  the last commit. Ask what happens if the maintainer walks away — [XTB](brokers/xtb.md)
-  is what that looks like: upstream deleted, aggregator sites still listing it as live.
-- **A README claiming MCP doesn't make it MCP.** The only order-capable "OANDA MCP
-  server" turned out to be a plain FastAPI REST wrapper with no MCP SDK in its
-  dependencies at all. We only caught it by reading `requirements.txt`.
-- **Least privilege.** If read-only answers your question, use read-only. Most people
-  wiring up an LLM want analysis, not execution — and analysis needs no trading scope.
-  Alpaca's `ALPACA_TOOLSETS` and Kraken's service scopes let you leave the trading
-  tools out entirely, server-side.
-- **Separate the brain from the hands.** Analysis and execution don't have to be the
-  same connector, and there's a real argument they shouldn't be.
+**Prompt injection reaches your account.** If an agent reads a webpage, an email, or
+a Discord message, that text can carry instructions. When the same agent holds a
+trading tool, a hostile string is one hop from an order. The blast radius of a
+jailbreak stops being "wrong answer" and starts being "wrong position."
+
+**Prefer draft-first.** IBKR's official connector, Trade It and ConnectTrade all build an
+order and require a separate confirm step. That pattern exists because the vendors
+thought about this. It's the shape you want.
+
+**Prefer paper-by-default.** Alpaca (`ALPACA_PAPER_TRADE=true`) and Kraken (paper
+scope on, trade scope off) both ship safe defaults. That's a real signal about how
+much thought went in.
+
+**Paper first. For longer than feels necessary.** Nothing here is battle-tested at
+the level your money assumes.
+
+**Community servers are strangers' code holding your credentials.** Read it. Check
+the last commit. Ask what happens if the maintainer walks away — XTB
+is what that looks like: upstream deleted, aggregator sites still listing it as live.
+
+**A README claiming MCP doesn't make it MCP.** The only order-capable "OANDA MCP
+server" turned out to be a plain FastAPI REST wrapper with no MCP SDK in its
+dependencies at all. We only caught it by reading `requirements.txt`.
+
+**Least privilege.** If read-only answers your question, use read-only. Most people
+wiring up an LLM want analysis, not execution — and analysis needs no trading scope.
+Alpaca's `ALPACA_TOOLSETS` and Kraken's service scopes let you leave the trading
+tools out entirely, server-side.
+
+**Separate the brain from the hands.** Analysis and execution don't have to be the
+same connector, and there's a real argument they shouldn't be.
 
 ## 🤖 Query this list from your agent
 
@@ -391,13 +402,16 @@ Every entry's frontmatter is published as data on every push to `main`, so an ag
 check "which brokers can I trade through, with a paper mode and a real confirm step?"
 without scraping this page.
 
-- **Browse and filter:** [mphinance.github.io/awesome-broker-mcp](https://mphinance.github.io/awesome-broker-mcp/)
-  (sortable table: trades, route, paper mode, confirm step, region, asset class).
-- **JSON index:** [`index.json`](https://mphinance.github.io/awesome-broker-mcp/index.json),
-  one record per entry with `last_verified`, `days_since_verified` and a `stale` flag (over 90 days).
-- **For LLMs:** [`llms.txt`](https://mphinance.github.io/awesome-broker-mcp/llms.txt), with each
-  full entry at `/entries/<slug>.md`.
-- **As an MCP server** (read-only, runs locally over stdio, nothing to host):
+**Browse and filter:** [mphinance.github.io/awesome-broker-mcp](https://mphinance.github.io/awesome-broker-mcp/)
+(sortable table: trades, route, paper mode, confirm step, region, asset class).
+
+**JSON index:** `https://mphinance.github.io/awesome-broker-mcp/index.json`,
+one record per entry with `last_verified`, `days_since_verified` and a `stale` flag (over 90 days).
+
+**For LLMs:** [`llms.txt`](https://mphinance.github.io/awesome-broker-mcp/llms.txt), with each
+full entry at `/entries/<slug>.md`.
+
+**As an MCP server** (read-only, runs locally over stdio, nothing to host):
 
 ```bash
 claude mcp add broker-directory -- npx -y github:mphinance/awesome-broker-mcp
@@ -466,7 +480,7 @@ Maintained alongside [TraderMatrix Pro](https://tradermatrix.pro/?ref=MPHINANCE)
 *intelligence* layer (screeners, options flow, technicals) that deliberately doesn't place
 trades — and its free, credential-light sibling [momentum-mcp](https://github.com/mphinance/momentum-mcp)
 (73 open MCP tools, no subscription required). So the full stack:
-[alpha-skills](https://github.com/mphinance/alpha-skills) is the brain, the brokers above
+alpha-skills is the brain, the brokers above
 are the hands, TraderMatrix/momentum-mcp are the live-data intelligence feeding both, and
 [Vesper](https://github.com/mphinance/trading-agent) is a live agent built on all three with
 a human-approval gate before any order. The [SDK](https://github.com/mphinance/traderdaddy-sdk)

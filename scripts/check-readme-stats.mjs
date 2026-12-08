@@ -34,7 +34,7 @@ let md = readFileSync(README, "utf8");
 
 // File-less no-route rows: table rows inside the no-route <details> with no link to an entry file.
 const det = md.match(/<details>\s*<summary><b>\d+ brokers with no MCP route[\s\S]*?<\/details>/)?.[0] || "";
-const fileless = det.split("\n").filter((l) => /^\| /.test(l) && !/^\| Broker/.test(l) && !/^\|---/.test(l) && !/\((brokers|aggregators)\//.test(l)).length;
+const fileless = det.split("\n").filter((l) => /^\| /.test(l) && !/^\| Broker/.test(l) && !/^\|[\s|:-]+\|$/.test(l) && !/\((brokers|aggregators)\//.test(l)).length;
 entries += fileless;
 none += fileless;
 const checks = [

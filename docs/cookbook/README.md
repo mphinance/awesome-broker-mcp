@@ -204,7 +204,6 @@ Things people built on these servers and skills.
 |---|---|---|---|
 | [Claude + Alpaca MCP + Google Sheets](https://alpaca.markets/learn/mcp-trading-with-claude-alpaca-google-sheets) | Official guide: Claude Desktop with the Alpaca MCP server, trades logged to Google Sheets | Paper by default (`ALPACA_PAPER_TRADE=true`), live switch documented | Official guide, 2026-06 |
 | [Deploy the Alpaca MCP server remotely](https://alpaca.markets/learn/how-to-deploy-alpaca-mcp-server-remotely-on-claude-mobile-app) | Official guide: Docker deploy so Claude web and mobile can reach it | Paper or live by config | Official guide |
-| [AlpacaTradingAgent](https://github.com/huygiatrng/AlpacaTradingAgent) | Multi-agent LLM trading framework in the TradingAgents style, places trades on Alpaca (Apache-2.0) | Paper or live, default not confirmed | 284, 2026-10-27 |
 | [ClaudeTrading](https://github.com/khoks/ClaudeTrading) | Autonomous Claude Code skills plus scheduled tasks. Closest thing to Alpaca skills in practice | Paper only, hard-coded to the paper API URL | 4, 2026-05-10 |
 | [synthetix-alpha](https://github.com/alan-d-smith/synthetix-alpha) | LLM agents do the research, a deterministic runtime trades through the Alpaca CLI and MCP (MIT) | Paper | 4, 2026-09-04 |
 
@@ -212,7 +211,6 @@ Things people built on these servers and skills.
 
 | Project | What it does | Mode | Stars, last push |
 |---|---|---|---|
-| [lablab.ai AI Trading Agents hackathon](https://lablab.ai/ai-hackathons/ai-trading-agents) | Kraken CLI track, ran 2026-03-30 to 04-12, with a gallery of entries (KrakenSense, QuantTrade Lite and others). Ranking used a read-only Kraken key | Paper or sandbox per entry | Event page |
 | [hackathon-trading-agent](https://github.com/JudyaiLab/hackathon-trading-agent) | Kraken CLI agent with ERC-8004 identity and walk-forward validation | Paper (README reports 11+ days of paper trading) | 41, 2026-04-12 |
 | [swiftward-ai-trading-agents](https://github.com/disciplinedware/swiftward-ai-trading-agents) | Multi-agent harness on Kraken CLI with risk controls | Not verified | 6, 2026-04-12 |
 | [Axion-Trader](https://github.com/rishabjn10/Axion-Trader) | Autonomous agent on Kraken CLI plus Gemini Flash, multi-timeframe signals | Not verified | 1, 2026-03-31 |

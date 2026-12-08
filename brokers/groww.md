@@ -41,5 +41,4 @@ The page says AI tools see data only with explicit permission, no background syn
 
 Checked directly on 2026-11-11:
 
-- <https://groww.in/updates/groww-mcp>
 - <https://mcp.groww.in/mcp> (probe)

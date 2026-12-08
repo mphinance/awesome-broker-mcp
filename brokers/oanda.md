@@ -111,5 +111,4 @@ Checked directly on 2026-07-16 and re-checked 2026-11-11 (developer.oanda.com, G
 - <https://developer.oanda.com/>
 - <https://glama.ai/mcp/servers/aobathree/oanda-mcp>
 - <https://github.com/aobathree/oanda-mcp>
-- <https://github.com/BJLG-92/oanda-mcp-server>
 - <https://github.com/florinel-chis/oanda-mcp> (README and metadata, 2026-11-11; `gh repo list oanda` reviewed)
