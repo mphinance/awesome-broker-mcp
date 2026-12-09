@@ -78,6 +78,50 @@ export function daysSince(dateStr, now = new Date()) {
 
 export const STALE_DAYS = 90;
 
+// Split an entry body into its `## ` sections, in order. Text before the first `## `
+// (the `# Title` line) is dropped. `###` and deeper stay inside their parent section.
+export function splitSections(body) {
+  const out = [];
+  let cur = null;
+  for (const line of String(body).split(/\r?\n/)) {
+    const h = line.match(/^##\s+(.*?)\s*$/);
+    if (h && !line.startsWith("###")) {
+      cur = { heading: h[1], lines: [] };
+      out.push(cur);
+    } else if (cur) cur.lines.push(line);
+  }
+  return out.map((s) => ({ heading: s.heading, text: s.lines.join("\n").trim() }));
+}
+
+// Canonical section names an agent can ask for, mapped to the heading prefix they match.
+// Several headings can match one name ("Safety / guardrails (official server)").
+export const SECTION_ALIASES = {
+  overview: "overview",
+  connect: "how to connect",
+  scope: "trading scope",
+  safety: "safety",
+  caveats: "caveats",
+  sources: "sources",
+};
+
+// Sections whose heading starts with the alias target, or contains the free text given.
+export function pickSections(sections, name) {
+  const want = String(name).trim().toLowerCase();
+  const prefix = SECTION_ALIASES[want];
+  return sections.filter((s) => {
+    const h = s.heading.toLowerCase();
+    return prefix ? h.startsWith(prefix) : h.includes(want);
+  });
+}
+
+// The enum fields whose trailing `# comment` carries nuance an agent must not lose
+// (e.g. `paper_mode: default  # local server; hosted picks live or paper by endpoint`).
+export const NOTE_FIELDS = [
+  "status", "trading", "server_type", "trading_via", "paper_mode", "confirm_step", "auth", "asset_classes",
+];
+
+export const CONTEXT7_ID = /^\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?$/;
+
 export const DEFAULT_REPO = "mphinance/awesome-broker-mcp";
 export const DEFAULT_SITE_URL = "https://mphinance.github.io/awesome-broker-mcp";
 
@@ -86,6 +130,8 @@ export const DEFAULT_SITE_URL = "https://mphinance.github.io/awesome-broker-mcp"
 export function toIndexRecord(e, { repo = DEFAULT_REPO, branch = "main", siteUrl = DEFAULT_SITE_URL, now = new Date() } = {}) {
   const d = e.data;
   const days = daysSince(d.last_verified, now);
+  const notes = {};
+  for (const k of NOTE_FIELDS) if (e.comments?.[k]) notes[k] = e.comments[k];
   return {
     slug: e.slug,
     kind: e.kind,
@@ -104,6 +150,9 @@ export function toIndexRecord(e, { repo = DEFAULT_REPO, branch = "main", siteUrl
     days_since_verified: days,
     stale: days === null ? true : days > STALE_DAYS,
     confidence: d.confidence ?? null,
+    notes,
+    context7_id: d.context7_id || null,
+    sections: splitSections(e.body ?? "").map((s) => s.heading),
     entry_url: `https://github.com/${repo}/blob/${branch}/${e.path}`,
     raw_url: `https://raw.githubusercontent.com/${repo}/${branch}/${e.path}`,
     site_entry_url: `${siteUrl}/entries/${e.slug}.md`,
