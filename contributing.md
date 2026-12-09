@@ -40,6 +40,7 @@ worth protecting.
 | `source_url` | URL | The single best first-party source. |
 | `last_verified` | `YYYY-MM-DD` | **The date you personally checked.** |
 | `confidence` | `high` \| `medium` \| `low` | Optional. How sure the checker was. |
+| `context7_id` | `/org/project` | Optional. The [Context7](https://context7.com) library ID for the broker's own API docs, so an agent can pull current docs after reading the safety facts here. Use the broker's official docs, not a third-party SDK, and only an ID you resolved yourself. |
 
 Values are **strict enums**: one bare token, nothing else on the value. Nuance goes in a
 trailing `# comment` on the same line (`confirm_step: tool-flow  # preview token required`),

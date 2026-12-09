@@ -417,7 +417,7 @@ full entry at `/entries/<slug>.md`.
 claude mcp add broker-directory -- npx -y github:mphinance/awesome-broker-mcp
 ```
 
-It exposes `search_brokers`, `get_broker` and `compare_brokers`. It reads the published
+It exposes `search_brokers`, `get_broker` (whole entry or one section), `get_safety` and `compare_brokers`. Field-level notes ride along with every result, so a bare `paper_mode: default` never hides "local server only". It reads the published
 index, never calls a broker API, never asks for credentials, and every answer states the
 date the entry was last verified. Details in [`mcp/README.md`](mcp/README.md). The field
 definitions are in [contributing.md](contributing.md#frontmatter-fields).

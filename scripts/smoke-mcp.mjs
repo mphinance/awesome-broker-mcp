@@ -51,7 +51,7 @@ try {
 
   const list = await rpc("tools/list", {});
   const names = (list.result?.tools ?? []).map((t) => t.name).sort();
-  check(names.join(",") === "compare_brokers,get_broker,search_brokers", `tools/list -> ${names.join(", ")}`);
+  check(names.join(",") === "compare_brokers,get_broker,get_safety,search_brokers", `tools/list -> ${names.join(", ")}`);
   check((list.result?.tools ?? []).every((t) => t.annotations?.readOnlyHint === true), "every tool is readOnlyHint");
 
   const s = await rpc("tools/call", { name: "search_brokers", arguments: { trades: true, paper_mode: "default" } });
@@ -66,9 +66,29 @@ try {
   const bad = await rpc("tools/call", { name: "get_broker", arguments: { slug: "krakken" } });
   check(bad.result?.isError === true && /kraken/.test(bad.result?.content?.[0]?.text ?? ""), `get_broker(krakken) -> isError with close matches: ${bad.result?.content?.[0]?.text}`);
 
+  const alp = (sr.results ?? []).find((r) => r.slug === "alpaca");
+  check(!!alp?.notes?.paper_mode, `search_brokers carries field notes: alpaca paper_mode note = ${JSON.stringify(alp?.notes?.paper_mode)}`);
+
+  const sec = await rpc("tools/call", { name: "get_broker", arguments: { slug: "alpaca", section: "connect" } });
+  const st = sec.result?.content?.[0]?.text ?? "";
+  check(!sec.result?.isError && st.includes("## How to connect") && !st.includes("## Caveats"), "get_broker(alpaca, section=connect) -> only that section");
+  check(st.includes("API docs (Context7): /"), "get_broker header carries context7_id when set");
+
+  const nosec = await rpc("tools/call", { name: "get_broker", arguments: { slug: "alpaca", section: "nonsense-heading" } });
+  check(nosec.result?.isError === true && /Overview/.test(nosec.result?.content?.[0]?.text ?? ""), "get_broker(unknown section) -> isError listing headings");
+
+  const sa = await rpc("tools/call", { name: "get_safety", arguments: { slug: "alpaca" } });
+  const sat = sa.result?.content?.[0]?.text ?? "";
+  check(!sa.result?.isError && sat.includes("Guardrail fields:") && sat.includes("## Safety") && sat.includes("## Caveats"), "get_safety(alpaca) -> fields + Safety + Caveats");
+
+  const sk = await rpc("tools/call", { name: "get_safety", arguments: { slug: "kraken" } });
+  const skt = sk.result?.content?.[0]?.text ?? "";
+  check(!sk.result?.isError && skt.includes("no dedicated Safety section") && skt.includes("## Trading scope"), "get_safety(kraken, no Safety heading) -> falls back to Trading scope + Caveats, says so");
+
   const c = await rpc("tools/call", { name: "compare_brokers", arguments: { slugs: ["alpaca", "tradier", "public"] } });
   const ct = c.result?.content?.[0]?.text ?? "";
   check(!c.result?.isError && ct.includes("| confirm_step |") && ct.includes("Freshness:"), "compare_brokers(alpaca, tradier, public) -> table + freshness");
+  check(ct.includes("Field notes"), "compare_brokers includes field notes");
   console.log("\n" + ct.split("\n").slice(0, 13).join("\n"));
 } catch (e) {
   fails.push(e.message);
