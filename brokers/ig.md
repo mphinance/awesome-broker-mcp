@@ -3,9 +3,14 @@ name: IG
 region: UK / global broker — but the MCP server is live in Australia only
 status: official
 trading: false
-server_type: remote (hosted; ChatGPT app only, no client-configurable URL)
+server_type: remote  # hosted; ChatGPT app only, no client-configurable URL
+trading_via: none
+paper_mode: unknown       # page does not mention a demo account
+confirm_step: n/a
+auth: oauth
+asset_classes: [cfds]     # read-only view of an IG CFD account
 source_url: https://www.ig.com/au/trading-platforms/ai-assistant
-last_verified: 2026-10-09
+last_verified: 2026-11-11
 confidence: high
 ---
 
@@ -54,9 +59,19 @@ transaction history, watchlists, portfolio metrics.
   endpoints including `POST /positions/otc`, but it is Agent Skills definitions, NOT
   an MCP server — and "IG-incubator" is an unverified personal GitHub user account
   (not an org, no company/email set, 1 repo, 0 stars, created and abandoned
-  2026-03-10). Do not treat it as official IG.
+  2026-03-10). Do not treat it as official IG. Provenance detail (docs/skills/ig.md, GitHub
+  API 2026-11-11): the repo's single commit is authored `Myer Raymond <myer.raymond@ig.com>`,
+  each skill folder's `LICENSE.md` reads "Copyright (c) 2026 IG Group" and the frontmatter author
+  is `IG-Aus`, which is consistent with IG staff but is not verification; the repo has no root
+  LICENSE (API reports `license: null`) and nothing links it from IG. Its `AGENTS.md` shows a
+  Claude Desktop config launching `node ig-mcp-server/index.js`, but **no `ig-mcp-server`
+  directory exists in the repo**, so that referenced server cannot be installed from it.
 
 ## Sources
+
+Re-read 2026-11-11 (no substantive change: ChatGPT live, Claude still "Coming Soon", "Authenticated and read-only"):
+
+- <https://www.ig.com/au/trading-platforms/ai-assistant>
 
 Checked directly on 2026-10-09:
 

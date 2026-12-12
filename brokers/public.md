@@ -4,8 +4,13 @@ region: US
 status: official
 trading: true
 server_type: remote
+trading_via: official      # hosted mcp.public.com; local server also trades
+paper_mode: none
+confirm_step: client-only  # hosted: preflight not enforced; local v0.11.0 adds an elicitation gate
+auth: oauth                # Meta Muse path uses an API key; local server uses a secret
+asset_classes: [stocks, etfs, options, crypto, bonds]   # event contracts buyable on local server, hosted not verified
 source_url: https://public.com/api/docs/templates/hosted-mcp
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 confidence: high
 ---
 
@@ -15,13 +20,13 @@ confidence: high
 
 Official **hosted** MCP server at `https://mcp.public.com/mcp`, plus an Apache-2.0
 **local** server ([`publicdotcom-mcp-server`](https://github.com/PublicDotCom/publicdotcom-mcp-server),
-v0.8.0, 2026-10-09) for people who would rather run it themselves. The hosted server
+v0.11.0, 2026-11-17) for people who would rather run it themselves. The hosted server
 launched 2026-06-25 and is now the headline path: Public lists Claude, Claude Code,
 ChatGPT, Codex, Perplexity, Grok and Meta Muse as supported clients.
 
 Notable for IRA support (most brokers here only cover taxable accounts) and for letting
 you open **separate brokerage accounts for AI agents** (multi-account support shipped
-2026-05-20).
+2026-05-19 per the API changelog).
 
 > ### ⚠️ There is no paper trading mode
 >
@@ -43,14 +48,14 @@ authenticated).
 codex mcp add public --url https://mcp.public.com/mcp   # Codex; then: codex mcp login public
 ```
 
-Verified live 2026-10-12: the endpoint answers `401` with a `WWW-Authenticate` header
+Re-probed 2026-11-11 (first verified 2026-10-12): the endpoint answers `401` with a `WWW-Authenticate` header
 pointing at OAuth protected-resource metadata, which advertises scopes `trading.read`,
 `trading.write`, `marketdata` and `openid`. Bearer tokens only, in the header.
 
 Per-client auth differs: ChatGPT/Codex, Claude, Perplexity and Grok use **OAuth**;
 **Meta Muse uses a Public API key** as the Bearer token (and Grok has an alternate Agent
 Skill path that also takes a key). API keys are generated in Account Settings →
-Security → API and are open to all Public members, no approval needed.
+Security → API (open to all members, no approval; not confirmed on the hosted pages re-read 2026-11-11, treat as unverified).
 
 **Local server (still supported).** Python, `uv` or `pip install publicdotcom-mcp-server`,
 configured with `PUBLIC_COM_SECRET` and `PUBLIC_COM_ACCOUNT_ID` in
@@ -68,19 +73,32 @@ Order types: market, limit, stop, stop-limit, plus OCO, OTO and bracket orders (
 and options). Tax-lot selection when closing positions. Brokerage, IRA and business
 accounts. US markets only.
 
-The local server exposes about 40 tools: roughly 30 read-only (quotes, chains, Greeks,
-history, tax lots, bond search, preflights) and 10 write tools (`place_order`,
-`place_multileg_order`, four vertical-spread helpers, `place_short_order`,
-`flatten_and_go_short`, `cancel_order`, `cancel_and_replace_order`). Read tools carry
-`readOnlyHint: true`; write tools do not.
+Newer order features (changelog, Aug to Oct 2026): bracket/OCO/OTO via `orderClass`,
+trailing stop-loss legs on bracket and OTO orders (2026-10-27), market-on-close and
+limit-on-close order types (2026-10-26), notional and fractional limit orders.
 
-**Prediction markets / event contracts are read-only over MCP.** You can browse
-categories, events, YES/NO prices and bars (`get_event_*`), but the server does not place
-event-contract orders. Public's prediction-markets product is a separate surface.
+The local server (v0.10.0 README; tools not re-counted at v0.11.0) exposed 46 tools by my count of its tables: 35
+read-only (quotes, chains, Greeks, history, tax lots, bond search, event-contract
+browsing, preflights) and 11 write tools (`place_order`, `place_multileg_order`, four
+vertical-spread helpers, `place_short_order`, `buy_event_contract`,
+`flatten_and_go_short`, `cancel_order`, `cancel_and_replace_order`). `place_order`
+accepts the on-close types and bracket exits. Read tools carry `readOnlyHint: true`;
+write tools do not.
+
+**Prediction markets / event contracts: browsable, and now buyable on the local server.**
+The v0.9.0 release (2026-10-21, "recurring event-contract trading") and the v0.10.0
+README list `buy_event_contract` (YES or NO side, DAY limit order, at the ask by
+default) with `preflight_buy_event_contract`, plus `get_event_*`, `get_current_event`
+and `wait_for_settlement`. Public's API changelog added event-contract endpoints on
+2026-10-13 and says its prediction markets guide covers placing a first event contract
+order. Whether the hosted server exposes `buy_event_contract` was not verified. The
+earlier "read-only over MCP" claim here is stale.
 
 ## Safety / guardrails
 
-**Confirm-first, with a human gate that lives in your client, not in Public's server.**
+**Hosted server: confirm-first, with a human gate that lives in your client, not in Public's server. Local server v0.11.0 (2026-11-17) now enforces a gate itself.**
+
+Local server, per the v0.11.0 release, PR #19 and README (read 2026-12-07): every order tool except `cancel_order` runs an order gate before anything reaches the trading API. It preflights the exact order it would submit (a failed preflight sends nothing), enforces optional env-var caps `PUBLIC_COM_MAX_ORDER_QUANTITY` and `PUBLIC_COM_MAX_ORDER_VALUE` (unset by default; a malformed value blocks every order), and asks the user to confirm through MCP elicitation when the client supports it (`PUBLIC_COM_ORDER_CONFIRMATION`: `auto` default, `required`, `off`; under `auto` a client without elicitation falls back to its own tool-approval prompt, so the gate is not guaranteed human approval). `PUBLIC_COM_READ_ONLY=true` removes every non-read-only tool. The PR says nothing had run against a real API when written and that the same changes were being ported to the hosted server's `develop` branch; whether the hosted server has them was not verified, and neither was the local gate against a live account. Everything below about preflight and client approval still describes the hosted server.
 
 Public's docs describe a preflight step (estimated fill cost, buying-power impact, order
 type) before submission. The preflight tools are separate from the placement tools, and
@@ -124,12 +142,25 @@ Compare [IBKR](interactive-brokers.md), where the server cannot submit at all, a
   to offer a product on top of it go through Public's partnership program, which is
   distinct from you connecting your own account.
 
+## Related first-party repos
+
+All under the `PublicDotCom` org, none archived. README read 2026-11-11; stars and last push as of that date.
+
+- [`publicdotcom-agent-skill`](https://github.com/PublicDotCom/publicdotcom-agent-skill): 1 `SKILL.md` (4 stars, pushed 2026-10-29, no license file). The current agent skill: portfolio, tax lots, quotes, option chains and multi-leg, bonds, event contracts, preflight and place orders, cancel-and-replace. Script-based, uses the `publicdotcom-py` SDK and your API key, no MCP.
+- [`publicdotcom-cli`](https://github.com/PublicDotCom/publicdotcom-cli): `public` command-line client for the Trading API (9 stars, pushed 2026-10-29, Apache-2.0). `pipx install publicdotcom-cli`. Can submit order requests, so treat it as live.
+- [`claw-skill-public-dot-com`](https://github.com/PublicDotCom/claw-skill-public-dot-com): OpenClaw version of the skill (42 stars, pushed 2026-05-22, 1 `SKILL.md`, no license file). Older and narrower than the agent-skill repo (no tax lots, bonds or event contracts in its feature list).
+- [`publicdotcom-perplexity-skill`](https://github.com/PublicDotCom/publicdotcom-perplexity-skill): same skill packaged for Perplexity Computer (7 stars, pushed 2026-05-22, 1 `SKILL.md`, no license file).
+
 ## Sources
 
-Checked directly on 2026-10-12:
+Re-checked 2026-11-11: the llms.txt, the hosted-mcp page, the API changelog (entries
+through 2026-11-11, including new Order Updates and Trades WebSocket streams on
+2026-11-09 and 2026-11-11), and the GitHub releases and README for the local server.
+Others below were last read 2026-10-12.
 
-- <https://public.com/llms.txt> (lists `/mcp-trading`, `/api`, prediction markets, and
-  a Meta Muse guide; no `llms-full.txt` or `openapi.json`)
+- <https://public.com/llms.txt> (now a Yoast-generated list linking `/api` and
+  prediction markets; `/mcp-trading` and the Meta Muse guide are no longer listed; no
+  `llms-full.txt` or `openapi.json`)
 - <https://public.com/mcp-trading>
 - <https://public.com/api/docs/templates/hosted-mcp> and its `claude`, `chatgpt`,
   `grok`, `meta-muse` pages

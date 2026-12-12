@@ -2,10 +2,15 @@
 name: Scalable Capital
 region: EU (Germany, Austria, Italy, Spain, France, Netherlands)
 status: official
-trading: true
+trading: draft-only        # every order is confirmed in the Scalable app with 2FA
 server_type: remote
+trading_via: official
+paper_mode: unknown        # no paper or demo mode mentioned on the pages checked
+confirm_step: human-in-app # Scalable app, 2FA
+auth: oauth                # browser sign-in with 2FA; 401 advertises OAuth protected-resource metadata
+asset_classes: [stocks, etfs]
 source_url: https://de.scalable.capital/en/agentic-investing
-last_verified: 2026-10-19
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -15,8 +20,8 @@ confidence: medium
 
 Scalable Capital (a German bank and broker, Scalable Capital Bank GmbH, Munich) runs an
 **official, hosted MCP server** called "Agentic Investing", launched in August 2026. It can
-prepare buy and sell orders on your real account, and each order executes only after you
-confirm it explicitly in a separate step. Scalable also ships an official local CLI. The
+prepare buy and sell orders on your real account, and each order must be confirmed in the
+Scalable app with 2FA before it executes. Scalable also ships an official local CLI. The
 CLI is a separate product with its own access setting.
 
 ## How to connect
@@ -50,6 +55,8 @@ password or API key into the chat.
 
 ## Safety / guardrails
 
+- **Every order is confirmed in Scalable's own app.** The FAQ says: "Every order submitted
+  via Scalable MCP must also be confirmed in the Scalable app using 2FA."
 - **Order confirmation is a separate, explicit step.** Scalable's FAQ says the agent can
   *prepare* an order, and before it is submitted you must review the order details,
   estimated costs, disclosures and warnings, then confirm it. "An order preview does not
@@ -67,9 +74,9 @@ password or API key into the chat.
 - We didn't connect an account, so the tool list comes from Scalable's pages, not from a
   live `tools/list`. Scalable notes that the AI provider may expose fewer functions than
   the server supports.
-- Scalable doesn't say where the "separate step" confirmation happens: in the chat (for
-  example MCP elicitation) or in Scalable's own UI. If it turns out to be Scalable's UI,
-  this entry should move to `draft-only`.
+- The FAQ does not say whether the first "separate step" confirmation happens in the chat
+  or in Scalable's UI. It does not change the classification: the final 2FA confirmation is
+  in the Scalable app.
 - Scalable doesn't publish a country list for Agentic Investing itself. The region above
   is where Scalable operates.
 - Scalable's disclaimer says AI outputs and transactions "originate solely from the third
@@ -77,7 +84,7 @@ password or API key into the chat.
 
 ## Sources
 
-Checked directly on 2026-10-19:
+Checked directly on 2026-10-19, re-checked 2026-12-12:
 
 - <https://de.scalable.capital/en/agentic-investing> (product page: MCP URL, per-client setup, permission levels, "payments are never handled by agents", CLI vs MCP)
 - <https://help.scalable.capital/en/agentic-investing-aac939f8/how-do-i-connect-to-scalable-mcp-75fc6a40> (access levels, global scope, web-only setup, 2FA sign-in)

@@ -4,8 +4,13 @@ region: Global (crypto)
 status: official
 trading: true
 server_type: remote + local
+trading_via: official    # Coinbase for Agents
+paper_mode: unknown
+confirm_step: client-only   # orders_preview exists but is not forced
+auth: oauth              # remote OAuth; local CLI uses a CDP API key
+asset_classes: [crypto, stocks, futures]   # spot crypto, eligible US equities, CFM dated futures
 source_url: https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp
-last_verified: 2026-10-12
+last_verified: 2026-11-11
 ---
 
 # Coinbase
@@ -39,7 +44,9 @@ claude mcp add coinbase --transport http https://agents.coinbase.com/mcp
 then `/mcp` > coinbase > Authenticate and sign in with Coinbase. On Claude web/desktop,
 add a custom connector with that URL. No CDP API key is needed on the remote path. Coinbase
 **allowlists clients**: supported today are ChatGPT, Grok, Grok Bot, Muse, Perplexity
-Computer, Claude, Claude Code and Codex CLI. On the approval screen you choose which
+Computer, Hermes, Claude, Claude Code and Codex CLI. Dynamic Client Registration and Client ID
+Metadata Documents are supported, but Coinbase still approves clients by allowlist, so a
+successful registration does not grant every account, scope or tool. On the approval screen you choose which
 portfolios the agent can touch. An unauthenticated POST to the endpoint returns 401.
 
 **Coinbase for Agents (local CLI).** `npm i -g @coinbase/coinbase-cli` (Node 22+), create a
@@ -56,8 +63,10 @@ install the CLI, walk through API key creation, and verify the connection. Claud
 
 **Coinbase for Agents** (per the Coinbase MCP docs and agent skill): spot crypto (900+
 pairs), eligible US equities (`TICKER-QUOTE` ids such as `AAPL-USD`), and US derivatives
-(CFM dated futures, needs account approval, default portfolio only). Orders execute
+(CFM dated futures, needs account approval, default portfolio only; futures market orders take `base_size` in contracts).
+Isolated agent portfolios are spot crypto only. Orders execute
 through Coinbase Advanced Trade, so Advanced Trade fees and eligibility apply.
+Tool names carry a `coinbase_` prefix on the core server (for example `coinbase_portfolios_list`).
 Order tools: `orders_preview`, `orders_create`, `orders_list`, `orders_get`,
 `orders_fills`, `orders_edit`, `orders_cancel`, `orders_close_position`. Market and limit
 orders are documented; equities regular-hours market orders only, extended sessions take
@@ -111,11 +120,32 @@ framing.
   come from Coinbase's docs (`coinbase-mcp`, `coinbase-for-agents/skill.md`, `cdp-cli-mcp`),
   the OAuth protected-resource metadata, and an unauthenticated probe of the endpoint.
   The authoritative tool list is whatever `tools/list` returns on your connection.
+- Coinbase's docs index (`llms.txt`) now also lists an **Agentic Wallet** suite (`awal` CLI, plus a
+  separate Agentic Wallet MCP via `npx @coinbase/payments-mcp`) for x402 payments and, on the CLI,
+  send and trade. The MCP variant only discovers and pays for services. Not covered further here.
+- **Agent skills caveats (docs/skills/coinbase.md, repos read as files, nothing executed):**
+  Coinbase's own `coinbase/agentic-wallet-skills` (`awal` CLI, onchain wallet, not the brokerage
+  account) has **no confirmation step and no default spend cap** on `send` and `trade`: a single
+  `npx awal send '$5.00' 0x...` moves real USDC at the agent's discretion. Separately, the
+  community `visusnet/coinbase-mcp-server` ships a `coinbase-trading` skill that runs **fully
+  autonomously** ("without confirmation"), and its `.claude/settings.json` **pre-allows**
+  `create_order`, `cancel_orders`, `edit_order`, `close_position`, `commit_convert_trade`,
+  `move_portfolio_funds` and other fund-moving tools, switching off Claude Code's permission
+  prompt for them. Create its API key without transfer or withdraw permission.
 - Aggregators that list Coinbase (Trade It and others) are a separate path from the above.
+
+## Other repos (not endorsed by Coinbase)
+
+READMEs read 2026-11-11; stars and pushes from the GitHub API the same day. Source code was not read.
+
+- **[visusnet/coinbase-mcp-server](https://github.com/visusnet/coinbase-mcp-server)** (community, local HTTP server on port 3005, or `npx coinbase-mcp-server`; 7 stars, last push 2026-05-09, MIT, not archived). Places real orders: the README claims 74 tools, including create, edit, cancel and preview orders, portfolios and fund moves between them, converts, and futures and perpetuals positions, plus indicator tools. It also ships a `/trade` Claude skill (1 `SKILL.md`) that runs an autonomous trading loop. Guardrails per the README: a `dry-run` mode for the skill, a "real money" warning, and a recommendation to use read-only or test keys; no server-side order approval is described. **Caution:** it needs a Coinbase CDP API key and EC private key in a `.env` on your machine, and the skill is designed to trade unattended. Tiny, new-ish repo with a one-person maintainer.
+- **[OrestisStefanou/CoinbaseMcpServer](https://github.com/OrestisStefanou/CoinbaseMcpServer)** (community, local, Python 3.13 with `uv`; 0 stars, last push 2026-08-22, **no license file**). Five tools: product search, portfolio list, portfolio breakdown, order history and `createCoinbaseOrder` (market orders only). A `READ_ONLY=true` environment variable disables the order tool, but it defaults to `false`. Credentials stay in the server environment and are not sent over MCP. **Caution:** unlicensed, zero stars, no track record, and it holds a Coinbase API key; if you try it, set `READ_ONLY=true`.
+- **[rangertaha/coinbase-mcp](https://github.com/rangertaha/coinbase-mcp)** (community, local stdio Go binary; 1 star, last push 2026-07-15, MIT, not archived; the repo name is `coinbase-mcp`, not `coinbase-mcp-server`, which returns 404). Wraps the Advanced Trade API. README read 2026-11-11; source not read. Public market-data tools work with no credentials. With a CDP API key and secret it also exposes accounts, portfolios and orders, where `orders_create` (market, limit, stop-limit, bracket), edit, cancel and close-position are marked as write tools, plus `orders_preview` to simulate first. Gating per the README: `COINBASE_READONLY=true` hides every mutating tool, and a view-only CDP key (`can_trade=false`) forces the same at registration. Default is not read-only, so with a trade-enabled key the order tools are live. **Caution:** one star, one maintainer, and the key lives in environment variables or a local `.env`; use a view-only key.
+- **[jramkissoon/mcp-coinbase](https://github.com/jramkissoon/mcp-coinbase)** (community, local Go binary, stdio or HTTP; 0 stars, last push 2026-09-23, Apache-2.0, not archived). **Read-only public market data only:** 6 tools (spot price, candles, L2 order book, recent trades, product list, server time). README says no authentication is required and it queries Coinbase's public REST endpoints, so no credentials are involved and it cannot touch an account. README read 2026-11-11; source not read. Useful only as a data feed, and a brand-new zero-star repo.
 
 ## Sources
 
-Checked directly on 2026-10-12:
+Checked directly on 2026-11-11 (docs re-read; OAuth scope list and the 401 on unauthenticated POST re-confirmed unchanged):
 
 - <https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp> (markdown export)
 - <https://docs.cdp.coinbase.com/coinbase-for-agents/skill.md>

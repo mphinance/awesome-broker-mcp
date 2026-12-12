@@ -3,9 +3,14 @@ name: eToro
 region: International (not available to US retail)
 status: official + community
 trading: true
-server_type: remote (official, hosted) / local (community)
+server_type: remote + local  # official hosted remote; community local
+trading_via: official
+paper_mode: available    # account real or demo, no default; demo vs real scopes
+confirm_step: tool-flow  # prepare-trade/prepare-close signed token required for place-*
+auth: oauth              # or x-user-key plus x-api-key header pair
+asset_classes: []        # not stated in entry
 source_url: https://builders.etoro.com/tools/mcp
-last_verified: 2026-10-12
+last_verified: 2026-11-11
 confidence: medium
 ---
 
@@ -24,7 +29,7 @@ server was docs-only with two tools and could not place a trade. **That is no lo
 >   for MCP. That part stands: Agent Portfolios is REST.
 > - In July we then found the official MCP server and described it as docs-only
 >   (`get-all-routes` and `get-route-spec`). On 2026-10-12 the server's own skill file
->   (`https://mcp.public-api.etoro.com/skill`, version 1.21.1) documents **seventeen tools**,
+>   (`https://mcp.public-api.etoro.com/skill`, version 1.21.1 on 2026-10-12, 1.23.17 on 2026-11-11, still seventeen tools) documents **seventeen tools**,
 >   including real-account order placement. The builders.etoro.com MCP page still says
 >   "two tools", so eToro's own pages disagree with each other. We trust the server's
 >   skill file for the tool list, but see the caveats: we could not authenticate to
@@ -110,7 +115,7 @@ there is less reason to run this one.
 - **Don't reuse our old summary.** "eToro's official MCP server is docs-only" is out of
   date. Equally, "the official server trades" comes with the gating notes above.
 - Conflicting eToro pages: the MCP tool page says two tools; the server's skill file says
-  seventeen. The OpenAPI document is at v1.390.0 with 148 paths (July: v1.387.0, also 148).
+  seventeen. The OpenAPI document is at v1.400.0 with 148 paths (2026-10-12: v1.390.0; July: v1.387.0, also 148). The builders.etoro.com MCP page still says two tools as of 2026-11-11.
 - We could not authenticate, so the 17-tool list, the scope behavior and the token gate
   come from the skill file, not a live `tools/list` or order. The skill file also embeds
   an application `x-api-key` that eToro labels an identifier, not a secret; we do not
@@ -119,7 +124,26 @@ there is less reason to run this one.
   skill text and OpenAPI document, not tested.
 - Not available to US retail.
 
+- Other first-party repo: [`etoro/etoro-mcp-plugin`](https://github.com/etoro/etoro-mcp-plugin),
+  a Cursor marketplace plugin (`.mcp.json` only, no code) pointing at the same
+  `https://mcp.public-api.etoro.com` endpoint; README read 2026-11-11. 1 star, last push
+  2026-10-01, no license listed, not archived. The README distinguishes it from the
+  separate "eToro API integration for Cursor" docs plugin. No new tools; just a client
+  wrapper.
+
+## Other community repos (not eToro's)
+
+README read 2026-11-11, no clone, so tool counts are README claims. None archived. Third-party
+code that touches eToro keys; the first-party hosted server above is the safer default.
+
+| Repo | What it is | Stars | Last push | License |
+|---|---|---|---|---|
+| [`orkblutt/etoro-mcp`](https://github.com/orkblutt/etoro-mcp) | Wraps the public API, 34 tools, README shows placing limit orders | 10 | 2026-02-13 | none listed |
+| [`florinel-chis/etoro-mcp`](https://github.com/florinel-chis/etoro-mcp) | Toolset-selectable server: 62 read tools; 5 trading tools behind `ETORO_MCP_ENABLE_TRADING` and 38 other write tools behind `ETORO_MCP_ENABLE_WRITES`; demo environment by default | 1 | 2026-07-17 | MIT |
+
 ## Sources
+
+Re-read on 2026-11-11: the skill file (v1.23.17, seventeen tools), builders.etoro.com/tools/mcp (still two tools) and the OpenAPI version (v1.400.0). The Agent Portfolios pages changed by a few bytes only.
 
 Checked directly on 2026-10-12:
 

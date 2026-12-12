@@ -4,8 +4,13 @@ region: US
 status: community
 trading: false
 server_type: local
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: oauth              # E*TRADE OAuth 1.0a
+asset_classes: [stocks, options]   # read: quotes, option chains, portfolio
 source_url: https://github.com/davdunc/mcp_etrade
-last_verified: 2026-07-16
+last_verified: 2026-11-11
 confidence: high
 ---
 
@@ -66,8 +71,8 @@ Read it as a calculator the model may consult, not a control.
 
 ## Caveats
 
-- **One commit, ever.** "Initial release", 2025-09-08, never touched since. 6 stars, 0
-  open issues.
+- **One commit, ever.** "Initial release", 2025-09-08, never touched since. 8 stars at
+  2026-11-11 (up from 6); still no commits since.
 - `pyproject.toml` declares GPL-3.0 but there is **no LICENSE file**, so GitHub reports
   `license: null`. If licensing matters to you, this is unresolved.
 - Glama rates maintenance **D** and warns it "cannot currently be installed... due to
@@ -75,6 +80,18 @@ Read it as a calculator the model may consult, not a control.
 - Maintainer *is* identified (David Duncan / davdunc) — an earlier version of this page
   said otherwise. The concern isn't anonymity, it's that the project has never been
   updated.
+
+## Other community repos
+
+README read 2026-11-11, no clone, so safety claims are README claims and tool registration
+was not verified (see the lesson above: check `list_tools()` before believing an order
+claim). None archived.
+
+| Repo | What it is | Stars | Last push | License |
+|---|---|---|---|---|
+| [`kerryjiang/OpenEtradeMcp`](https://github.com/kerryjiang/OpenEtradeMcp) | .NET global tool; tools auto-generated from E*TRADE's OpenAPI spec; optional MCP-elicitation confirmation for order placement, cancel and modify; sandbox support | 5 | 2026-10-03 | Apache-2.0 |
+| [`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) | npm package; reads always on, order placement opt-in behind a code-enforced preview then place handshake, including multi-leg; OAuth 1.0a with VIP-TOTP renewal | 1 | 2026-11-11 | MIT |
+| [`chrisguidry/etrade-mcp`](https://github.com/chrisguidry/etrade-mcp) | Read-only: 7 tools (accounts, balances, portfolio, transactions, quotes); README says none can place, change or cancel orders | 2 | 2026-11-06 | none listed |
 
 ## Sources
 

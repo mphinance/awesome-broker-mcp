@@ -4,8 +4,13 @@ region: Global (US / UK / EU / CA / APAC) — GAIN Capital / StoneX
 status: none
 trading: false
 server_type: n/a
+trading_via: none
+paper_mode: unknown
+confirm_step: n/a
+auth: unknown             # no MCP server found
+asset_classes: []
 source_url: none found
-last_verified: 2026-07-16
+last_verified: 2026-11-11
 confidence: medium
 ---
 
@@ -40,5 +45,19 @@ None.
 - DIY-wrapper candidate: FOREX.com REST API supports full order execution against live
   streaming prices across ~80 markets, plus FIX for lower-level access. A custom MCP
   wrapper is the only route today.
+- Re-check 2026-11-11: forex.com (including `/llms.txt` and `/en-us/`) still returns HTTP 403 to a default curl, so it is walled and the first-party claim stays unverified. `developer.stonex.com` returned 200 but was not rendered (JS app), so it is also unverified. The GitHub search API for `forex.com mcp` returned 0 results and `stonex mcp` returned the two repos already noted. `last_verified` is deliberately not bumped.
+- **Real-browser check, 2026-11-11.** forex.com loads normally in a desktop browser (the 403 is
+  for scripted fetches only). `forex.com/llms.txt` serves the site's 404 page, so there is no
+  llms.txt, and a guessed API-trading URL also 404s, so the API landing page was not read
+  this round. A web search for a FOREX.com or StoneX MCP announcement found none; the
+  results were other vendors (cTrader, Axiory, Match-Trade, Fortex, Leverate). The "none"
+  status therefore rests on the llms.txt absence, the search, and no repo or press hit, not
+  on a read of an official API page.
 - If StoneX ships something, it would most likely appear at developer.stonex.com —
   worth re-checking that portal with a JS-capable fetch later.
+
+## Community repo found 2026-11-11 (StoneX Client, not FOREX.com)
+
+- **[anaisbetts/stonex-mcp](https://github.com/anaisbetts/stonex-mcp)** (community, local stdio via `npx -y stonex-mcp --cookies <file>`; 2 stars, created and last pushed 2026-08-03, MIT, not archived; README and file tree read, source not read). A typed client plus MCP server for the **StoneX Client** web portal (`client.stonex.com`, REST under `vulcan.stonex.com/torchapi`). The README describes read endpoints only: accounts, balances, summary, positions, activity, performance, projected income and documents. No order tools are named, so treat it as read-only, unverified at the code level. This is the StoneX client portal, not the FOREX.com trading platform, and it is not an order route.
+- **Auth caution:** there is no API key. You export your logged-in browser session as a `cookies.txt` and the server mints a bearer JWT from it, caching the token on disk (`~/.cache/stonex-mcp/access-token.json` on Linux). That is a live session credential for your whole StoneX account in a file, run by a one-maintainer repo, and it works by replaying the web app's private API, which StoneX has not sanctioned. The README says to treat both files like passwords.
+- This corrects the earlier caveat above: a `stonex-mcp` repo does exist and is not the Chinese ops-diagnostics tool that earlier search hit. The status of this entry (no FOREX.com MCP) is unchanged.
