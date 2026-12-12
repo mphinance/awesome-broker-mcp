@@ -10,7 +10,7 @@ confirm_step: tool-flow   # order tools return a preview unless confirm=true
 auth: api-key             # Kalshi API key plus RSA private key
 asset_classes: [prediction-markets]
 source_url: https://docs.kalshi.com/getting_started/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -24,7 +24,8 @@ It is **read-only for trading** (not strictly read-only: alert writes exist): pu
 tools use OAuth (scopes `read::mcp_portfolio`, `read::mcp_alerts`, `write::mcp_alerts`, no API
 key pasted). The docs state it "does not place or cancel orders, transfer funds, or save trade
 drafts"; `get_market_links` returns links so you submit the order on Kalshi yourself. It
-covers prediction markets and perps, and can create and delete price alerts (docs list `get_price_alerts`, `create_price_alert`, `delete_price_alert`; replace is not a separate tool).
+covers prediction markets and perps (including perps risk and liquidation-price reads and
+settlements), has a ChatGPT plugin and a `submit_feedback` tool, and can create and delete price alerts (docs list `get_price_alerts`, `create_price_alert`, `delete_price_alert`; replace is not a separate tool).
 To place orders from an agent you still need a community server. Those are unusually mature
 for this category; the most credible is 9crusher/mcp-server-kalshi
 (32 stars, v0.2.4 on 2026-08-23, last push 2026-09-19), which wraps the Kalshi REST API and supports full order lifecycle. It
@@ -72,7 +73,7 @@ KALSHI_ENV=prod.
 - [`cejor6/kalshi-mcp-server`](https://github.com/cejor6/kalshi-mcp-server): Python, on PyPI
   and the MCP Registry, README claims 26 tools and 4 resources, RSA-PSS auth, a two-step
   prepare then `kalshi_confirm_order` flow with safety caps, optional self-hosted OAuth proxy.
-  MIT per README badge, 3 stars, last push 2026-11-08, not archived. The README's own
+  MIT, 4 stars, last push 2026-12-06 (recent commits are dependency bumps), not archived. The README's own
   confirmation flow is a mistake guard the model can complete itself, not human approval.
 - [`kadengriffith/kalshi`](https://github.com/kadengriffith/kalshi): one agent skill
   (`kalshi-predictions`, Python CLI for markets, orderbooks, balances, trades) plus a prompt
@@ -81,6 +82,9 @@ KALSHI_ENV=prod.
   no first-party MCP or skills repo there.
 
 ## Sources
+
+Re-checked 2026-12-12: the official connector docs, the 9crusher README and repo metadata (no push
+since 2026-09-19), and the cejor6 README and commits.
 
 Checked directly on 2026-07-16; official connector docs re-read 2026-11-11:
 

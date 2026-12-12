@@ -10,7 +10,7 @@ confirm_step: tool-flow    # place requires preview_token from matching preview
 auth: oauth                # OAuth 2.0 + PKCE, DCR
 asset_classes: [stocks, etfs, options, futures]   # futures on tastytrade; no crypto orders
 source_url: https://docs.snaptrade.com/docs/mcp-server
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # SnapTrade
@@ -34,6 +34,9 @@ Hosted endpoints:
 
 **Claude**: Settings → Connectors → Add custom connector → paste the URL.
 **ChatGPT**: chatgpt.com/plugins → + → Add custom MCP server, set authentication to OAuth.
+**Perplexity**: a SnapTrade connector is in Perplexity's connector store.
+
+Account numbers, including masked ones, are removed from MCP responses (per the docs).
 
 **Auth**: OAuth 2.0 authorization-code + PKCE, with Dynamic Client Registration
 (RFC 7591) and token introspection (RFC 7662). Tokens are scoped `read` on the portfolio server; the trading server adds `trade` when you approve trading. Your SnapTrade `userId`/`userSecret`
@@ -48,8 +51,9 @@ unverified.
 
 ## Trading scope
 
-Portfolio server: none (19 tools, read-only; `request_connection_link` only generates a
-single-use link that expires after 5 minutes). Trading server (21 tools) adds
+Portfolio server: none (read-only, now including portfolio, income and wealth-rank summary tools;
+`request_connection_link` only generates a single-use link that expires after 5 minutes). The docs
+no longer state tool counts. Trading server adds
 `Trading_previewSimpleOrder`, `Trading_placeSimpleOrder` and `Trading_cancelOrder`.
 Stocks and ETFs (including fractional where the brokerage allows), single-leg and
 multi-leg options, and futures and futures options on tastytrade. Crypto orders are not
@@ -78,3 +82,9 @@ available. All subject to what each brokerage and account allows.
 - Community alternative for the underlying API:
   [`dangelov/mcp-snaptrade`](https://github.com/dangelov/mcp-snaptrade) — not
   independently verified, listed for reference only (not re-checked 2026-11-11).
+
+## Sources
+
+Re-checked 2026-12-12: <https://docs.snaptrade.com/docs/mcp-server> and
+<https://docs.snaptrade.com/llms.txt>. Endpoints were not re-probed; the community repo was not
+re-read.

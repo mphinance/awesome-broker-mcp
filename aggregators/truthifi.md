@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth
 asset_classes: []          # account aggregation, classes not enumerated
 source_url: https://truthifi.com/mcp-tools
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -48,10 +48,8 @@ accounts in any way."*
 stating.**
 
 Truthifi's marketing page says "strictly read-only." Their more technical tools page is
-narrower and more accurate: *"Read-only by default. Nearly every tool only reads your
-data; the two write tools, `run_scan` and `create_asset_liability`, are clearly
-marked."* As of 2026-11-11 the tools page lists 30 tools and names three write tools:
-`run_scan`, `create_asset_liability` and `delete_asset_liability`. `connect_account`,
+narrower and more accurate: *"Three of the 30 tools change data inside Truthifi, and each is
+marked: create_asset_liability, delete_asset_liability and run_scan."* (read 2026-12-12). `connect_account`,
 `fix_connections` and `upgrade` are action-oriented and the page does not detail them.
 
 So the server has write tools. **None of them trade, move money, or touch brokerage
@@ -74,7 +72,7 @@ MCP-specific).
 
 ## The `Truthifi/truthifi-mcp` repo
 
-[Truthifi/truthifi-mcp](https://github.com/Truthifi/truthifi-mcp) is **first-party**: it sits in the `Truthifi` GitHub organization (created 2021, homepage truthifi.com) and its homepage field points to truthifi.com/features/mcp. Repo created 2026-10-02; 0 stars, last push 2026-11-01, MIT, not archived (checked 2026-11-11).
+[Truthifi/truthifi-mcp](https://github.com/Truthifi/truthifi-mcp) is **first-party**: it sits in the `Truthifi` GitHub organization (created 2021, homepage truthifi.com) and its homepage field points to truthifi.com/features/mcp. Repo created 2026-10-02; 0 stars, last push 2026-11-25 (README setup wording), MIT, not archived (checked 2026-12-12).
 
 It is **not a separate server**. The README says the repo holds documentation, client configuration and agent skills only, and that the server is the hosted one at `https://api.truthifi.com/mcp` (Streamable HTTP, OAuth with Dynamic Client Registration, registry name `com.truthifi/mcp`). There is nothing to build or run. What it adds beyond the hosted-server docs:
 
@@ -83,6 +81,9 @@ It is **not a separate server**. The README says the repo holds documentation, c
 - A more current tool count than this page's: the README says **34 tools**, with **three** that change data inside Truthifi only (`create_asset_liability`, `delete_asset_liability` and `run_scan`), and says Truthifi's access to bank and brokerage accounts is read-only. That agrees with the "no trading, small set of non-financial write tools" reading above. It also shows a per-tool credit cost (0 to 3) and plan limits, which affects how many calls you get.
 
 ## Sources
+
+Re-checked 2026-12-12: the tools page (still says 30 tools; the repo README says 34) and the repo
+README. The skills and `/features/mcp` page were not re-read.
 
 Checked directly on 2026-11-11 (tools page now 30 tools, endpoint unchanged; the auth mechanism is not described on that page; the Claude connect hub says "over 18,000 US financial institutions"):
 

@@ -10,7 +10,7 @@ confirm_step: human-in-app  # Cloud MCP orders need confirmation in Webull app o
 auth: oauth                 # Cloud MCP OAuth 2.0; OpenAPI MCP uses App Key + Secret
 asset_classes: [stocks, options, futures, crypto, prediction-markets]
 source_url: https://github.com/webull-inc
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # Webull
@@ -39,10 +39,11 @@ Hosted endpoint: `https://api.webull.com/mcp`
 password on Webull's own authorization page. No API key exposed to the AI platform.
 
 **Trading scope**: **no longer read-only (changed since the 2026-07 check).** The
-endpoint table at developer.webull.com now lists about 80 tools. Roughly 70 are
+endpoint table at developer.webull.com listed 104 tools on 2026-12-12. 94 are
 non-trading (account/position/balance, order history/status, market data for stocks,
-futures, crypto and event contracts, watchlists, analyst
-ratings, financials, fund data, dividend/earnings calendars). Ten are marked
+options, futures, crypto and event contracts, watchlists, analyst
+ratings, financials, fund data, dividend/earnings calendars, news, 13F and insider data,
+community posts). Ten are marked
 **Trading**: `place_stock_instruction`, `place_option_single_instruction`,
 `place_option_strategy_instruction`, `place_futures_instruction`,
 `place_crypto_instruction`, `place_event_instruction`, `place_algo_instruction`,
@@ -51,9 +52,13 @@ ratings, financials, fund data, dividend/earnings calendars). Ten are marked
 Desktop"*: the agent creates a pending order instruction and the human confirms it in
 Webull's own app. The agent cannot send a live order to the market on its own.
 
-**Safety**: least-privilege. You choose which accounts and capability groups the agent
-can see. The docs list four groups (Account Info, Order Query, Market Data, Security
-Master); how the trading tools are authorized is not spelled out on that page.
+"Non-Trading" is not the same as read-only: it includes watchlist edits and
+`create_community_post` / `create_community_comment`, which the docs say publish under your
+account. No in-app confirmation is documented for those.
+
+**Safety**: least-privilege. On the authorization page you pick the accounts, and for
+each one either the Non-Trading or the Trading capability (Trading adds the ability to
+generate order instructions).
 
 Setup list also now includes Kiro and Cherry Studio, and the docs name Claude, ChatGPT
 and Grok as AI marketplaces.
@@ -78,7 +83,8 @@ auto-refresh; re-auth needed only after the 15-day expiry.
 **Trading scope — full order lifecycle**: place, modify (`replace_*_order`), cancel,
 query. Stocks, options, futures, crypto, event contracts. Combo orders
 (OTO/OCO/OTOCO, US only), multi-leg options (US only), algo orders — TWAP, VWAP, POV
-(US only). Region-specific order types and session validation apply. Single-leg option
+(US only). Release 1.2.8 to 1.2.10 (2026-11-23 to 2026-12-07) added the AU region and
+JP `trade_currency` support. Region-specific order types and session validation apply. Single-leg option
 and equity orders can leg into or out of an existing multi-leg position (US only,
 added 2026-08/09). Order and `preview_*` tools exist for stocks, options and futures.
 `WEBULL_TOOLSETS` (`account`, `market-data`, `trading`, `instrument`) lets you switch
@@ -87,28 +93,29 @@ the trading tools off entirely, server-side.
 **Safety / guardrails**: **sandbox is the default.** `WEBULL_ENVIRONMENT` accepts `uat`
 (sandbox) or `prod` and defaults to `uat`. The security section says so outright:
 *"Default sandbox — The server defaults to UAT (sandbox) environment. You must
-explicitly set `WEBULL_ENVIRONMENT=prod` for live trading."* The CLI repo
+explicitly set `WEBULL_ENVIRONMENT=prod` for live trading."* **But the README's MCP client
+config examples set `"WEBULL_ENVIRONMENT": "prod"`**, so change that before pasting them if
+you want the sandbox. The CLI repo
 (`webull-openapi-cli`, Go) is a separate tool, not an MCP server. That puts Webull alongside [Alpaca](alpaca.md) and [Kraken](kraken.md) in the
 small group that ships safe-by-default, and it's the kind of fact this directory should
 lead with rather than omit.
 
 Beyond that: notional limits by currency (`WEBULL_MAX_ORDER_NOTIONAL_USD` default
-`10000`), max order quantity caps (`MAX_ORDER_QUANTITY` default `1000`), symbol
+`10000`), max order quantity caps (`WEBULL_MAX_ORDER_QUANTITY` default `1000`), symbol
 whitelist enforcement (`WEBULL_SYMBOL_WHITELIST`), and audit logging
 (`WEBULL_AUDIT_LOG_FILE`) — all backed by `guards.py` / `audit.py` in the tree.
 
-**Maintenance**: Apache 2.0, 31 stars, latest release 1.2.6 (2026-10-26; 1.2.5 on
-2026-10-17 was "th mcp open", i.e. Thailand), last push 2026-11-11 (earlier work: HK execution
-support, option leg-in/leg-out). The README as last read (2026-10-12) lists regions US, HK, JP, SG, MY, UK, MX, BR, ZA, and pins `fastmcp` 3.0.2
-and `webull-openapi-python-sdk` 3.0.0. Actively developed but a young project, not
+**Maintenance**: Apache 2.0, 34 stars, latest release 1.2.10 (2026-12-07). The README as
+read 2026-12-12 lists regions US, HK, JP, SG, MY, UK, MX, BR, ZA, AU, and pins `fastmcp` 3.0.2
+and `webull-openapi-python-sdk` 3.1.1. Actively developed but a young project, not
 battle-tested at scale. The earlier `webull-mcp-server` and `webull-agent-skills` repos
 in the same org are archived (2026-06-02); use the current ones.
 
 ## 3. OpenAPI Skills and CLI: **no longer an MCP server**
 
 `github.com/webull-inc/webull-openapi-skills`: an agent skill plus the `webull-skill`
-CLI, built on the official SDK, same org. Apache 2.0, 13 stars, latest
-release 1.2.3 (2026-10-26, "support marker and community"; 1.2.2 on 2026-10-17 added Thailand). It ships a Claude Code plugin manifest (added 2026-08).
+CLI, built on the official SDK, same org. Apache 2.0, 17 stars, latest
+release 1.2.7 (2026-12-07; 1.2.5 and 1.2.6 on 2026-11-23 added AU and JP `trade_currency`). It ships a Claude Code plugin manifest (added 2026-08).
 
 **Correction:** earlier versions of this page said the repo was "both a CLI and an MCP
 server" (its README once said *"This skill works as an MCP server"* with an `mcpServers`
@@ -122,7 +129,8 @@ symbol whitelist, audit log) and the same sandbox-by-default posture (`WEBULL_EN
 defaults to `uat`).
 
 There is also `github.com/webull-inc/webull-openapi-cli`, a Go CLI marked "Alpha
-Preview" (v1.0.7, 2026-11-05, "single-leg option support", 7 stars) with confirmation prompts and `--dry-run`. It is
+Preview" (v1.1.0, 2026-11-23, 8 stars) with confirmation prompts (skippable with `-y`) and
+`--dry-run`. v1.0.8 (2026-11-18) added OAuth device login, currently US only. It is
 a CLI, not an MCP server.
 
 ## How they relate
@@ -149,15 +157,13 @@ flowchart TD
   Webull app or desktop. That is a strong guardrail, but it comes from Webull's docs
   only; not tested here with a live account.
 - Full unattended trading requires the local `webull-openapi-mcp`, a young repo
-  (28 stars). Keep it on `uat` until you have read `guards.py` and set the notional,
+  (34 stars). Keep it on `uat` until you have read `guards.py` and set the notional,
   quantity and whitelist limits yourself. Spot-check current state before real money.
-- The Cloud MCP trading-capability authorization flow is not documented on the page
-  checked; confirm it in the consent screen.
-
 ## Sources
 
-Release metadata (mcp, skills, cli) re-checked 2026-11-11 via the GitHub API; the
-rest below was checked directly on 2026-10-12:
+Checked 2026-12-12: the Cloud MCP docs page, the mcp README, the skills and CLI READMEs,
+release notes and org repo list. The skills repo history (MCP removal) was checked
+2026-10-12 and not re-read:
 
 - <https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/> (Cloud MCP endpoint table)
 - <https://github.com/webull-inc/webull-openapi-mcp> (README, releases, commits)

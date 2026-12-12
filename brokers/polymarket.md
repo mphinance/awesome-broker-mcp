@@ -6,11 +6,11 @@ trading: true
 server_type: local
 trading_via: community     # BrainDAO/mcp-polymarket
 paper_mode: unknown
-confirm_step: unknown
+confirm_step: client-only  # no confirm step; optional spend caps are on main, not yet on npm
 auth: api-key              # wallet private key in POLYMARKET_PRIVATE_KEY
 asset_classes: [prediction-markets]
 source_url: https://github.com/BrainDAO/mcp-polymarket
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -20,7 +20,7 @@ confidence: medium
 
 No first-party Polymarket MCP server was found. The community field is large but
 fragmented, with at least six independent implementations of varying quality.
-BrainDAO/mcp-polymarket (formerly IQAIcom; 20 stars, published as @iqai/mcp-polymarket on npm,
+BrainDAO/mcp-polymarket (formerly IQAIcom; 22 stars, published as @iqai/mcp-polymarket on npm,
 latest release v0.1.0 on 2026-08-10, which migrated to Polymarket's V2 exchange and pUSD collateral) is trading-capable via an optional
 POLYMARKET_PRIVATE_KEY. Read-only alternatives exist for data-only use.
 
@@ -35,6 +35,15 @@ npx @iqai/mcp-polymarket  (set POLYMARKET_PRIVATE_KEY to enable trading tools; o
 Polymarket outcome tokens: market and limit orders, open-order management,
 portfolio/position tracking. Trading tools only activate when a wallet private key is
 supplied; without it the server is read-only market data.
+
+## Safety / guardrails
+
+There is no confirm step: `place_order` and `place_market_order` sign and send. On 2026-11-12 the
+repo merged server-side spend limits
+([PR #65](https://github.com/BrainDAO/mcp-polymarket/pull/65): `POLYMARKET_MAX_ORDER_USD`,
+`POLYMARKET_MAX_SESSION_USD`, unset by default) and `destructiveHint` annotations. **The published
+npm package is still 0.1.0 (2026-08-10), which predates them**, so `npx @iqai/mcp-polymarket` does
+not enforce these limits yet. Build from source if you need them, and keep the wallet balance small.
 
 ## Caveats
 
@@ -63,10 +72,14 @@ Under the `Polymarket` org. README read 2026-11-11; stars and last push as of th
 
 - [`Polymarket/agent-skills`](https://github.com/Polymarket/agent-skills): 1 `SKILL.md` (199 stars, last push 2026-02-19, no license file) plus reference files for auth, orders, market data, WebSocket, CTF operations, bridge and gasless relayer. Teaches an agent to build against the API; not an executor.
 - [`Polymarket/polymarket-cli`](https://github.com/Polymarket/polymarket-cli): Rust CLI, JSON output for scripts and agents (2,907 stars, last push 2026-05-26, no license file). Browse markets without a wallet; trading needs a private key. The README warns it is early, experimental software and not for large funds.
-- [`Polymarket/polymarket-us-python`](https://github.com/Polymarket/polymarket-us-python) and [`polymarket-us-typescript`](https://github.com/Polymarket/polymarket-us-typescript): official SDKs for Polymarket US (MIT, pushed 2026-10-09). SDKs only, no MCP or skills.
+- [`Polymarket/polymarket-us-python`](https://github.com/Polymarket/polymarket-us-python) and [`polymarket-us-typescript`](https://github.com/Polymarket/polymarket-us-typescript): official SDKs for Polymarket US (MIT, pushed 2026-12-02). SDKs only, no MCP or skills.
 - [`Polymarket/agents`](https://github.com/Polymarket/agents): ARCHIVED, last push 2024-11-05 (3,817 stars, MIT). LLM trading-agent framework; read-only archive, do not build on it.
 
 ## Sources
+
+Re-checked 2026-12-12: the BrainDAO README, PR #65, releases and the npm registry record;
+`docs.polymarket.com/llms.txt` (no MCP mention) and the `Polymarket` GitHub org repo names (no MCP
+repo). Other community repos were not re-read.
 
 Checked directly on 2026-07-16; repo, v0.1.0 release notes and README re-read 2026-11-11:
 

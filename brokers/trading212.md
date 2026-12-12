@@ -10,7 +10,7 @@ confirm_step: client-only   # no server-side confirm on order tools
 auth: api-key               # Trading 212 API key, Basic Auth
 asset_classes: [stocks, etfs]
 source_url: https://github.com/RohanAnandPandit/trading212-mcp-server
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -25,14 +25,17 @@ Basic Auth). This is a real API-backed path, not screen-scraping.
 > An earlier version of this page said "none through any existing MCP server" and filed
 > Trading 212 as `aggregator-only`, reachable only via SnapTrade. That was wrong.
 
-Two servers were read at source (re-read 2026-10-12):
+Two servers were read at source (2026-10-12; Rohan's re-checked 2026-12-12):
 
 1. [`RohanAnandPandit/trading212-mcp-server`](https://github.com/RohanAnandPandit/trading212-mcp-server)
-   MIT, 66 stars, last push 2026-11-07 (a dependency/validation branch; `main`'s latest commit is 2026-10-23, "validate cached responses and maintain API model coverage"), not archived. Substantially
+   MIT, 71 stars, last push 2026-12-12 (`main`'s latest commit is 2026-11-29, a dependency bump), not archived. Substantially
    rewritten since the July check (MCP Python SDK 2.x, package layout under
    `src/trading212_mcp/`, SQLite response cache, request validation); the changelog
-   still says 0.2.0 "Unreleased," so it is installed from a git checkout (or
-   `pip install .`), not from a published release. 28 tools:
+   still says 0.2.0 "Unreleased." It is installed from a git checkout (or
+   `pip install .`), or, since 2026-11-17, as a Claude Code plugin from the repo's own
+   marketplace (`/plugin install trading212 --marketplace RohanAnandPandit/trading212-mcp-server`),
+   which stores the key in the system credential store and defaults the environment to
+   `demo`. The repo also adds a read-only portfolio analysis skill. 28 tools:
    `place_market_order`, `place_limit_order`, `place_stop_order`,
    `place_stop_limit_order`, `cancel_order`, pie CRUD, positions, history and
    instrument search. Tools carry MCP annotations (`read_only_hint` /
@@ -120,9 +123,10 @@ READMEs read 2026-11-11; stars and last push as of that date. None are endorsed 
 
 ## Sources
 
-Re-checked 2026-11-11: Rohan repo metadata/README/commits via GitHub, `docs.trading212.com/api`
-and `llms.txt` (unchanged substance), and SnapTrade's MCP docs. KyuRish repo last push
-is still 2026-08-20. Earlier check 2026-10-12 (both repos cloned, client, settings and tool
+Re-checked 2026-12-12: Rohan repo (README, changelog, `settings.py` default, tool registrations),
+KyuRish repo metadata (last push still 2026-08-20), Trading 212 `llms.txt`, the API base probes and
+SnapTrade's MCP docs. Earlier check 2026-11-11: Rohan repo metadata/README/commits via GitHub, `docs.trading212.com/api`
+and `llms.txt` (unchanged substance), and SnapTrade's MCP docs. Earlier check 2026-10-12 (both repos cloned, client, settings and tool
 registration read; Trading 212 API docs via `docs.trading212.com/llms.txt`, PyPI
 metadata for KyuRish):
 

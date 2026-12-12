@@ -11,7 +11,7 @@ auth: api-key              # local server; hosted uses oauth
 asset_classes: [stocks, etfs, options, crypto]
 source_url: https://alpaca.markets/mcp-server
 context7_id: /websites/alpaca_markets_us  # official Alpaca docs; resolved 2026-12-09
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # Alpaca
@@ -30,7 +30,7 @@ you must not expose it to the public internet with your Alpaca keys. The second 
 **remote**, below.
 
 **Alpaca also runs hosted, OAuth-protected MCP endpoints.** The first-party
-[`alpacahq/agentic`](https://github.com/alpacahq/agentic) repo (README read 2026-11-11)
+[`alpacahq/agentic`](https://github.com/alpacahq/agentic) repo (README read 2026-12-12)
 lists `https://api.alpaca.markets/mcp` (Trading and Market Data, live),
 `https://paper-api.alpaca.markets/mcp` (paper), plus Broker API endpoints at
 `broker-api.alpaca.markets/mcp` and `broker-api.sandbox.alpaca.markets/mcp` for broker
@@ -38,7 +38,7 @@ partners. Setup is via Cursor, Claude Code or Codex plugins (`alpaca-trading`,
 `alpaca-broker`) or a manual config. Per the README, hosted access currently supports
 those three clients (plus VS Code for Broker MCP). Both Trading endpoints expose Market Data
 tools alongside trading tools. We read the README and probed `api.alpaca.markets/mcp`
-(unauthenticated `initialize` POST returns 401, re-probed 2026-11-11); we did not
+(unauthenticated `initialize` POST returns 401 on both, re-probed 2026-12-12); we did not
 authenticate or enumerate tools.
 
 > Earlier versions of this page filed Alpaca under *community*. That was wrong. The
@@ -51,7 +51,8 @@ authenticate or enumerate tools.
 **Hosted (remote, OAuth, no API keys):** install the `alpaca-trading` plugin in Claude Code
 (`claude plugin marketplace add alpacahq/agentic`, then `/plugin`, install, `/reload-plugins`,
 `/mcp` to run the OAuth flow) or add the URLs manually (`"type": "http"` in Claude Code).
-Live and paper are **two separate endpoints** (`api.alpaca.markets/mcp` and
+Since 2026-12-11 the repo calls the two products
+**Trading API MCP** and **Broker API MCP**. Live and paper are **two separate endpoints** (`api.alpaca.markets/mcp` and
 `paper-api.alpaca.markets/mcp`), each its own server entry.
 
 **Local:**
@@ -87,7 +88,7 @@ applies.
 paper vs live is whichever endpoint you connect to, and `api.alpaca.markets/mcp` is the live
 one. The agentic README describes no confirmation step, toolset filter or spend cap for the
 hosted servers. For the local server, `ALPACA_PAPER_TRADE` defaults to `true`; you set it
-to `false` to trade live. You get $100k in simulated funds to exercise a workflow
+to `false` to trade live. A free paper account is enough to exercise a workflow
 before any of it is real.
 
 For the local server, `ALPACA_TOOLSETS` restricts which tool groups are exposed, and the filtering happens
@@ -111,44 +112,52 @@ among the better safety postures in this list. The hosted live endpoint has neit
 
 ## Caveats
 
+- **First-party pages disagree on hosted client support.** The `agentic` README says hosted access
+  supports Cursor, Claude Code and Codex (plus VS Code for Broker). The
+  [product page](https://alpaca.markets/mcp-server) says you can use "Cursor, Claude, and ChatGPT,
+  with our hosted MCP", and the [Trading API MCP docs](https://docs.alpaca.markets/us/docs/trading-api-mcp)
+  list Claude Desktop, VS Code, PyCharm and Gemini CLI as "Local or Remote" (both read 2026-12-12).
+  We did not try any of them. The same docs page counts 65 tools and tells you to review
+  AI-suggested orders before confirming; it describes no server-side confirmation.
 - **This is v2, a complete rewrite.** "None of the V1 tools exist in V2 — tool names,
   parameters, and schemas have changed." An old v1 tutorial will not match current
   behavior.
-- Alpaca's own marketing page says you "switch to live trading by just updating your
-  API keys," which reads as though keys alone decide. The repo is clearer and is what
-  we follow: the `ALPACA_PAPER_TRADE` env var is the switch, defaulting to paper.
-  Verify your own config rather than trusting either sentence.
+- For the local server, live trading needs `ALPACA_PAPER_TRADE=false` and live API keys (repo
+  and docs). Verify your own config. An older "switch to live by updating your API keys" line
+  we quoted from the product page was not found there on 2026-12-12.
 - The `alpaca-mcp-server` package is local-only. Self-hosting it remotely for mobile/ChatGPT
   means running a trading-capable server on a cloud box, your operational problem. Alpaca's
   hosted endpoints are the supported remote route, but currently only for Cursor, Claude Code
-  and Codex (README as read 2026-11-11), not Claude mobile or ChatGPT.
+  and Codex per the README (read 2026-12-12); see the conflicting product page above.
 - The earlier "no hosted endpoint" finding on this page is superseded by `alpacahq/agentic`.
 - Distributed via PyPI/uvx and, since the repo moved to publishing from GitHub Releases,
   tagged releases exist (v2.3.2 on 2026-09-15, v2.4.0 on 2026-10-12, v2.4.1 on 2026-11-04). Earlier text here
-  said no releases were published; that is out of date. 1,016 stars at last check.
+  said no releases were published; that is out of date. 1,174 stars, last push 2026-11-24
+  (2026-12-12).
 - The server sends a versioned `APCA-MCP-TRADING/<version>` User-Agent; set
   `ALPACA_MCP_USER_AGENT` to an empty string to opt out.
-- Not checked first-hand: the product page's "no minimum deposit" and $100k paper-fund
-  claims (the page is client-rendered; the $100k and "switch to live by updating your
-  API keys" wording was read from the page text), and live-trading behavior itself.
-  We read docs and source, we did not place orders.
+- Not checked first-hand: live-trading behavior. We read docs and source, we did not place
+  orders.
 
 ## Other first-party repos (alpacahq)
 
-Read from each README on 2026-11-11. Star counts and last push as of that date.
+Read from each README; star counts and last push as of 2026-12-12.
 
 | Repo | What it is | Stars | Last push | License |
 |---|---|---|---|---|
-| [`alpacahq/agentic`](https://github.com/alpacahq/agentic) | Plugin marketplace (Cursor, Claude Code, Codex) bundling the hosted Trading and Broker MCP endpoints; also documents local Trading MCP and the CLI | 7 | 2026-11-09 | MIT |
-| [`alpacahq/alpaca-skills`](https://github.com/alpacahq/alpaca-skills) | Open agent skills (`SKILL.md`): 4 Trading API (backtest, paper trading, CLI, MCP) and 10 Broker API skills (onboarding/KYC, funding, journals, orders, SSE, reconciliation and others) | 166 | 2026-11-11 | Apache-2.0 |
-| [`alpacahq/cli`](https://github.com/alpacahq/cli) | Alpaca Trading CLI built for agents. README flags it as **alpha preview**, with no confirmation prompts; `position close-all` and `order cancel-all` execute immediately. Paper is the default, live is opt-in | 204 | 2026-10-22 | Apache-2.0 |
+| [`alpacahq/agentic`](https://github.com/alpacahq/agentic) | Plugin marketplace (Cursor, Claude Code, Codex) bundling the hosted Trading and Broker MCP endpoints; also documents local Trading MCP and the CLI | 11 | 2026-12-11 | MIT |
+| [`alpacahq/alpaca-skills`](https://github.com/alpacahq/alpaca-skills) | Open agent skills (`SKILL.md`): 4 Trading API (backtest, paper trading, CLI, MCP) and 10 Broker API skills (onboarding/KYC, funding, journals, orders, SSE, reconciliation and others) | 179 | 2026-12-08 | Apache-2.0 |
+| [`alpacahq/cli`](https://github.com/alpacahq/cli) | Alpaca Trading CLI built for agents. README flags it as **alpha preview**, with no confirmation prompts; `position close-all` and `order cancel-all` execute immediately. Paper is the default, live is opt-in. Latest v0.0.16 (2026-12-03: adds international stock data, removes forex data commands) | 220 | 2026-12-03 | Apache-2.0 |
 
 None of these are archived. The CLI warning matters: unlike the MCP server's toolset
 filtering, the CLI has no guardrails beyond paper-by-default.
 
 ## Sources
 
-Checked directly on 2026-10-12 (`alpacahq/agentic` README and an unauthenticated probe of `api.alpaca.markets/mcp` on 2026-11-11; release notes re-read for v2.4.1 on 2026-11-11):
+Re-checked 2026-12-12: `agentic`, `cli`, `alpaca-skills` and `alpaca-mcp-server` READMEs, release
+lists, the product page, the Trading API MCP docs page and both hosted endpoints.
+
+Earlier checks on 2026-10-12 (`alpacahq/agentic` README and an unauthenticated probe of `api.alpaca.markets/mcp` on 2026-11-11; release notes re-read for v2.4.1 on 2026-11-11):
 
 - <https://github.com/alpacahq/alpaca-mcp-server> (README, v2.3.2 and v2.4.0 release
   notes, PRs #90, #109, #126, #131 for the trust-boundary envelope, index-tool removal

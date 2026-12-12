@@ -1,28 +1,39 @@
 ---
 name: Charles Schwab
 region: US
-status: community
+status: official + community
 trading: true
-server_type: local
-trading_via: community     # jkoelker/schwab-mcp
-paper_mode: unknown        # read-only by default; no paper mode mentioned
-confirm_step: tool-flow    # preview then place by ID, plus human approval via Discord or Signal bot
-auth: oauth                # Schwab Developer Portal browser OAuth
-asset_classes: [stocks, options]
-source_url: https://github.com/jkoelker/schwab-mcp
-last_verified: 2026-11-11
+server_type: remote + local
+trading_via: official      # agent.schwab.com/mcp; community servers also trade
+paper_mode: unknown
+confirm_step: unknown      # official: client "in-the-loop", mechanism undocumented
+auth: oauth
+asset_classes: []          # not enumerated for the official server; community: stocks, options
+source_url: https://natlawreview.com/press-releases/schwab-announces-platform-enhancements-including-mcp-server-connect-clients
+last_verified: 2026-12-12
+confidence: medium
 ---
 
 # Charles Schwab
 
 ## Overview
 
-Community server (`jkoelker/schwab-mcp`), self-hosted, not Schwab-provided. Actively
-developed: about 352 commits, 69 stars, last push 2026-11-11. **No official Schwab AI assistant with
-MCP exists** — Schwab has an assistant expected H2 2026 per earlier reporting, but
-nothing MCP-shaped from Schwab itself was found in this repo or elsewhere.
+**Schwab has announced an official hosted MCP server, in pilot.** Its 2026-11-12
+[press release](https://natlawreview.com/press-releases/schwab-announces-platform-enhancements-including-mcp-server-connect-clients)
+(Business Wire copy) says the Schwab MCP Server is "currently available in pilot to a select group of
+clients using Anthropic's Claude", with wider access and more AI platforms over the coming months.
+An earlier version of this page said no official server existed.
+
+The community server [`jkoelker/schwab-mcp`](https://github.com/jkoelker/schwab-mcp) remains the
+self-hosted option with documented approval controls (73 stars, last push 2026-12-10).
 
 ## How to connect
+
+**Official (pilot).** The release gives no URL or setup steps. `https://agent.schwab.com/mcp`
+answers an MCP request with `401` and OAuth metadata (probed 2026-12-12). Access is limited to
+pilot clients, and order features need a thinkorswim-enabled account.
+
+**Community (jkoelker):**
 
 ```
 schwab-mcp auth --client-id YOUR_KEY --client-secret YOUR_SECRET --callback-url https://127.0.0.1:8182
@@ -32,17 +43,30 @@ browser login; token saved locally to `~/.local/share/schwab-mcp/token.yaml`.
 
 ## Trading scope
 
-Equities, options, complex strategies (bracket orders, OCO).
+**Official:** the release says clients can access market data and research and, on
+thinkorswim-enabled accounts, "prepare, place, and manage trades, all with the client in-the-loop,
+through their own AI platform". Tool names and tradable asset classes are not published.
+
+**Community (jkoelker):** equities, options, complex strategies (bracket orders, OCO).
 
 ## Safety / guardrails
 
-**Read-only by default.** Trading requires explicit opt-in *plus* an approval backend: a Discord bot, or
+**Official:** the only stated guardrail is that the client is "in-the-loop". The release does not say
+whether approval happens in a Schwab screen or only in your AI client, so do not assume a
+Schwab-enforced gate. The OAuth metadata at `agent.schwab.com` advertises only `tos.quotes.read`
+and `tos.positions.read` scopes. Not tested with an account.
+
+**Community (jkoelker): read-only by default.** Trading requires explicit opt-in *plus* an approval backend: a Discord bot, or
 Signal via a local signal-cli REST daemon (one backend, not both). This is an
 approval workflow — an unusual extra layer versus every other server in this
 directory. Two-step order flow: preview first, then place by ID, specifically to
 prevent an LLM from hallucinating a different order than what was previewed. A
 bypass flag (`--jesus-take-the-wheel`) exists and is marked "DANGER" in the repo's
 own docs — skips the approval layer entirely.
+
+Changes merged 2026-11-13: the approval text is rendered from the exact order spec that will be
+sent, unknown tool arguments are refused, at most 3 approvals can be pending, and `cancel_order`
+goes through the same approval. A `--http` streamable-HTTP transport is documented.
 
 ## Caveats
 
@@ -54,7 +78,7 @@ own docs — skips the approval layer entirely.
 Not endorsed by Schwab; same credential-trust caveat as above. READMEs read 2026-11-11; stars and last push as of that date.
 
 - [`sudowealth/schwab-mcp`](https://github.com/sudowealth/schwab-mcp): TypeScript, Cloudflare Workers with Durable Objects, OAuth 2.0 with PKCE (87 stars, last push 2025-06-02, no license file, not archived). README calls itself unofficial and "may be incomplete or unstable". Covers accounts, orders, quotes, options chains, movers. Stale for 5 months.
-- [`itsmostafa/schwab-mcp`](https://github.com/itsmostafa/schwab-mcp): Go single-binary stdio server for the Trader API; README says it reads accounts, pulls market data and places trades (5 stars, last push 2026-09-16, MIT, not archived). Tool surface not enumerated here.
+- [`itsmostafa/schwab-mcp`](https://github.com/itsmostafa/schwab-mcp): Go single-binary stdio server for the Trader API; README says it reads accounts, pulls market data and places trades (5 stars, v0.2.4 on 2026-12-03, MIT, not archived). Order tools exist only with `SCHWAB_ALLOW_TRADING=true`; market and other uncapped order types need a second flag, and limit prices are checked against a live quote. Its README says nothing enforces confirmation.
 - `major/schwab-agent` and `major/schwab-agent-rs`: ARCHIVED agent-oriented Schwab CLI (last pushes 2026-05-18 and 2026-06-01), superseded by `major/schwab-rs`. Not read; listed so nobody builds on the archived repos.
 
 ## More community repos (checked 2026-11-11)
@@ -71,3 +95,9 @@ READMEs read 2026-11-11; stars and last push as of that date. All are unofficial
 - [`dcsoft4/schwab_cli`](https://github.com/dcsoft4/schwab_cli): Python scripts with quotes, buy/sell orders and breakout entry helpers. 3 stars, last push 2026-07-11, license NOASSERTION.
 - `major/schwab-agent` (Go CLI with 1 `SKILL.md`, 4 stars, MIT) is **archived**, last push 2026-05-18, and points to the also archived `schwab-agent-rs`. It had a `"i-also-like-to-live-dangerously": true` config flag and a 15-minute preview digest flow before order placement. Do not build on it.
 
+## Sources
+
+Checked 2026-12-12: the Business Wire release as republished, the `agent.schwab.com` OAuth
+metadata, the jkoelker README, merged PRs and order-tool source, and the itsmostafa README and
+release notes. Schwab's own product and press pages could not be re-verified. Other repos above
+carry their own 2026-11-11 dates.

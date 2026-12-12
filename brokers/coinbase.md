@@ -6,11 +6,11 @@ trading: true
 server_type: remote + local
 trading_via: official    # Coinbase for Agents
 paper_mode: unknown
-confirm_step: client-only   # orders_preview exists but is not forced
+confirm_step: client-only   # orders_preview not forced; the official ChatGPT plugin adds confirmation cards
 auth: oauth              # remote OAuth; local CLI uses a CDP API key
 asset_classes: [crypto, stocks, futures]   # spot crypto, eligible US equities, CFM dated futures
 source_url: https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # Coinbase
@@ -44,7 +44,7 @@ claude mcp add coinbase --transport http https://agents.coinbase.com/mcp
 then `/mcp` > coinbase > Authenticate and sign in with Coinbase. On Claude web/desktop,
 add a custom connector with that URL. No CDP API key is needed on the remote path. Coinbase
 **allowlists clients**: supported today are ChatGPT, Grok, Grok Bot, Muse, Perplexity
-Computer, Hermes, Claude, Claude Code and Codex CLI. Dynamic Client Registration and Client ID
+Computer, Hermes, Supertake, Claude, Claude Code and Codex CLI. Dynamic Client Registration and Client ID
 Metadata Documents are supported, but Coinbase still approves clients by allowlist, so a
 successful registration does not grant every account, scope or tool. On the approval screen you choose which
 portfolios the agent can touch. An unauthenticated POST to the endpoint returns 401.
@@ -64,6 +64,9 @@ install the CLI, walk through API key creation, and verify the connection. Claud
 **Coinbase for Agents** (per the Coinbase MCP docs and agent skill): spot crypto (900+
 pairs), eligible US equities (`TICKER-QUOTE` ids such as `AAPL-USD`), and US derivatives
 (CFM dated futures, needs account approval, default portfolio only; futures market orders take `base_size` in contracts).
+The docs now also list **Global Derivatives** for eligible non-US accounts: international
+perpetuals and Deribit dated futures can be traded (no order preview for these); Deribit options
+are discovery and position reads only.
 Isolated agent portfolios are spot crypto only. Orders execute
 through Coinbase Advanced Trade, so Advanced Trade fees and eligibility apply.
 Tool names carry a `coinbase_` prefix on the core server (for example `coinbase_portfolios_list`).
@@ -86,6 +89,13 @@ agent trading your Coinbase portfolio."
 
 **Coinbase for Agents** can place real orders. Controls Coinbase documents:
 
+- **Server-side order spend limits** (new since our last check): a maximum per order and per
+  rolling 24 hours, set at coinbase.com/settings/agents and checked on every new or edited order
+  (0 pauses agent orders). **They are optional: with none set, orders are not capped.** They do not
+  cover closing a position, attached take-profit/stop-loss exits, converts or transfers.
+- **Official ChatGPT plugin** (U.S. users): order placement, edits, cancellations and USD-USDC
+  conversions go through Coinbase confirmation cards. A custom MCP connection to the same server
+  adds no Coinbase card.
 - Portfolio scoping at OAuth approval or in the API key's Accounts scope. Coinbase's
   advice is a dedicated portfolio funded only with what you will risk.
 - Granular OAuth scopes advertised in the protected-resource metadata, including
@@ -96,8 +106,8 @@ agent trading your Coinbase portfolio."
 - API-key Transfer permission moves funds between your own portfolios only, no external
   withdrawals.
 - `orders_preview` and `client_order_id` idempotency exist but are **not forced**.
-  Equity previews can be unavailable. There is no documented draft-then-approve step or
-  per-order size cap. Confirmation behaviour is up to the client: Coinbase's own testing
+  Equity previews can be unavailable. Outside the ChatGPT plugin there is no documented
+  draft-then-approve step. Confirmation behaviour is up to the client: Coinbase's own testing
   notes say Claude previews and asks in chat, ChatGPT creates the order in one turn, and
   some hosted high-reasoning modes draft but do not execute.
 - x402 payments are irreversible; the 5 USDC per-payment cap is server-side, but any
@@ -144,6 +154,10 @@ READMEs read 2026-11-11; stars and pushes from the GitHub API the same day. Sour
 - **[jramkissoon/mcp-coinbase](https://github.com/jramkissoon/mcp-coinbase)** (community, local Go binary, stdio or HTTP; 0 stars, last push 2026-09-23, Apache-2.0, not archived). **Read-only public market data only:** 6 tools (spot price, candles, L2 order book, recent trades, product list, server time). README says no authentication is required and it queries Coinbase's public REST endpoints, so no credentials are involved and it cannot touch an account. README read 2026-11-11; source not read. Useful only as a data feed, and a brand-new zero-star repo.
 
 ## Sources
+
+Re-checked 2026-12-12: the `coinbase-mcp` and agent skill markdown, `cdp-cli/skill.md`, the
+`cdp-cli-mcp` page, the protected-resource metadata (order scopes unchanged). The endpoint was not
+re-probed. The community repo notes below were not re-read.
 
 Checked directly on 2026-11-11 (docs re-read; OAuth scope list and the 401 on unauthenticated POST re-confirmed unchanged):
 
