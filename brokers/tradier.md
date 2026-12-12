@@ -10,6 +10,7 @@ confirm_step: client-only   # orders execute directly from the tool call
 auth: api-key               # personal access token header
 asset_classes: [stocks, options]
 source_url: https://docs.tradier.com/docs/tradier-mcp
+context7_id: /websites/tradier  # official Tradier API docs; resolved 2026-12-09
 last_verified: 2026-11-11
 ---
 

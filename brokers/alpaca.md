@@ -10,6 +10,7 @@ confirm_step: client-only  # no per-order confirmation documented
 auth: api-key              # local server; hosted uses oauth
 asset_classes: [stocks, etfs, options, crypto]
 source_url: https://alpaca.markets/mcp-server
+context7_id: /websites/alpaca_markets_us  # official Alpaca docs; resolved 2026-12-09
 last_verified: 2026-11-11
 ---
 

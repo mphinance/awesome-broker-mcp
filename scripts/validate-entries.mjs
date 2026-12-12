@@ -6,7 +6,7 @@
 //
 //   node scripts/validate-entries.mjs     # exit 1 on any error
 
-import { loadEntries, ENUMS, ASSET_CLASSES, REQUIRED } from "./lib/entries.mjs";
+import { loadEntries, ENUMS, ASSET_CLASSES, REQUIRED, CONTEXT7_ID } from "./lib/entries.mjs";
 
 const errors = [];
 const entries = loadEntries();
@@ -35,6 +35,10 @@ for (const e of entries) {
   if (d.last_verified !== undefined && d.last_verified !== "pending") {
     const ok = /^\d{4}-\d{2}-\d{2}$/.test(d.last_verified) && !Number.isNaN(new Date(`${d.last_verified}T00:00:00Z`).getTime());
     if (!ok) err(`last_verified '${d.last_verified}' is not YYYY-MM-DD (or 'pending')`);
+  }
+
+  if (d.context7_id !== undefined && !CONTEXT7_ID.test(d.context7_id)) {
+    err(`context7_id '${d.context7_id}' is not a Context7 library ID like /org/project`);
   }
 
   // trading: false <=> trading_via: none <=> confirm_step: n/a

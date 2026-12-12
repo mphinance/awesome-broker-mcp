@@ -17,6 +17,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
 import {
   ROOT, loadEntries, toIndexRecord, ENUMS, ASSET_CLASSES, STALE_DAYS, DEFAULT_SITE_URL, daysSince,
+  parseFrontmatter, splitSections, pickSections, SECTION_ALIASES,
 } from "../scripts/lib/entries.mjs";
 
 const BASE = (process.env.BROKER_MCP_INDEX_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
@@ -134,7 +135,23 @@ const compact = (x) => ({
   last_verified: x.last_verified,
   days_since_verified: x.days_since_verified,
   stale: x.stale,
+  // Field-level nuance from the entry's frontmatter comments. Read these: a bare
+  // `paper_mode: default` can hide "local server only; the hosted URL is live".
+  notes: x.notes ?? {},
+  context7_id: x.context7_id ?? null,
 });
+
+// Parsed `## ` sections of an entry's markdown.
+async function getSections(rec) {
+  const md = await getEntryMarkdown(rec);
+  const body = parseFrontmatter(md)?.body ?? md;
+  return splitSections(body);
+}
+
+const renderSections = (list) => list.map((s) => `## ${s.heading}\n\n${s.text}`).join("\n\n");
+
+const notesLines = (rec) =>
+  Object.entries(rec.notes ?? {}).map(([k, v]) => `- ${k}: ${rec[k] === undefined ? "" : (Array.isArray(rec[k]) ? `[${rec[k].join(", ")}]` : rec[k]) + " — "}${v}`);
 
 // ---- server -----------------------------------------------------------------
 
@@ -188,7 +205,7 @@ server.registerTool(
       stale_hidden: staleHidden,
       data_source: source,
       index_generated_at: index.generated_at,
-      note: "Each result carries last_verified; stale=true means older than 90 days. Fields are summaries: call get_broker for caveats and setup before connecting real money. 'unknown' means the entry does not say.",
+      note: "Each result carries last_verified; stale=true means older than 90 days. Fields are summaries: 'notes' holds the per-field nuance (read it, a bare 'default' can apply to one route only). Call get_safety before connecting real money. 'unknown' means the entry does not say.",
       results: hits.map(compact),
     };
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };
@@ -200,18 +217,69 @@ server.registerTool(
   {
     title: "Get a broker entry",
     description:
-      "Return the full directory entry (markdown: overview, how to connect, trading scope, safety/guardrails, caveats) " +
-      "for one broker or aggregator by slug, prefixed with a freshness line. Unknown slugs return close matches.",
-    inputSchema: z.object({ slug: z.string().describe("Entry slug from search_brokers, e.g. 'interactive-brokers', 'alpaca'") }),
+      "Return a directory entry for one broker or aggregator by slug, prefixed with a freshness line. " +
+      "Pass section to get only part of it (cheaper): overview, connect, scope, safety, caveats, sources, or any heading text. " +
+      "Omit section for the full markdown. Unknown slugs return close matches; unknown sections list the entry's headings.",
+    inputSchema: z.object({
+      slug: z.string().describe("Entry slug from search_brokers, e.g. 'interactive-brokers', 'alpaca'"),
+      section: z.string().optional().describe(`One of ${Object.keys(SECTION_ALIASES).join(", ")}, or free text matched against the entry's ## headings`),
+    }),
+    annotations: RO,
+  },
+  async ({ slug, section }) => {
+    const { index } = await getIndex();
+    const rec = findEntry(index.entries, slug);
+    if (!rec) return fail(`No entry '${slug}'. Close matches: ${closeMatches(slug, index.entries).join(", ")}`);
+    let head = `> ${rec.name}: ${freshness(rec)}. Source of record: ${rec.entry_url}\n`;
+    if (rec.context7_id) head += `> API docs (Context7): ${rec.context7_id}\n`;
+    head += "\n";
+    if (!section) return text(head + (await getEntryMarkdown(rec)));
+    const sections = await getSections(rec);
+    const hits = pickSections(sections, section);
+    if (!hits.length) {
+      return fail(`'${rec.name}' has no section matching '${section}'. Its sections: ${sections.map((s) => s.heading).join(" | ")}`);
+    }
+    return text(head + renderSections(hits));
+  },
+);
+
+server.registerTool(
+  "get_safety",
+  {
+    title: "Get a broker's safety posture",
+    description:
+      "Before connecting an agent to a real account: the guardrail fields (trading, paper mode, confirm step, auth, route), " +
+      "their per-field notes, and the entry's Safety and Caveats sections. Where an entry has no dedicated Safety section, " +
+      "returns Trading scope and Caveats instead and says so. Read-only: never contacts a broker.",
+    inputSchema: z.object({ slug: z.string().describe("Entry slug, e.g. 'alpaca', 'kraken'") }),
     annotations: RO,
   },
   async ({ slug }) => {
     const { index } = await getIndex();
     const rec = findEntry(index.entries, slug);
     if (!rec) return fail(`No entry '${slug}'. Close matches: ${closeMatches(slug, index.entries).join(", ")}`);
-    const md = await getEntryMarkdown(rec);
-    const head = `> ${rec.name}: ${freshness(rec)}. Source of record: ${rec.entry_url}\n\n`;
-    return text(head + md);
+    const sections = await getSections(rec);
+    const safety = pickSections(sections, "safety");
+    const caveats = pickSections(sections, "caveats");
+    const fields = ["trading", "trading_via", "server_type", "paper_mode", "confirm_step", "auth"];
+    const out = [
+      `> ${rec.name}: ${freshness(rec)}. Source of record: ${rec.entry_url}`,
+      "",
+      "Guardrail fields:",
+      ...fields.map((f) => `- ${f}: ${rec[f]}${rec.notes?.[f] ? `  (${rec.notes[f]})` : ""}`),
+      "",
+    ];
+    let body;
+    if (safety.length) body = [...safety, ...caveats];
+    else {
+      out.push("This entry has no dedicated Safety section. Its guardrail details are in Trading scope and Caveats, below.", "");
+      body = [...pickSections(sections, "scope"), ...caveats];
+    }
+    out.push(renderSections(body));
+    if (rec.trading !== "false") {
+      out.push("", "This is a summary of a hand-checked entry, not a guarantee. Confirm paper vs live on the broker's own docs before the first order.");
+    }
+    return text(out.join("\n"));
   },
 );
 
@@ -219,7 +287,7 @@ server.registerTool(
   "compare_brokers",
   {
     title: "Compare brokers side by side",
-    description: "Side-by-side table of the directory fields (trading, route, paper mode, confirm step, auth, assets, verified date) for 2 to 10 entries.",
+    description: "Side-by-side table of the directory fields (trading, route, paper mode, confirm step, auth, assets, verified date) for 2 to 10 entries, plus each entry's per-field notes.",
     inputSchema: z.object({ slugs: z.array(z.string()).min(1).max(10).describe("Entry slugs, e.g. ['alpaca','tradier','public']") }),
     annotations: RO,
   },
@@ -232,7 +300,7 @@ server.registerTool(
       else missing.push(`'${s}' (close: ${closeMatches(s, index.entries, 3).join(", ")})`);
     }
     if (!found.length) return fail(`None of those slugs exist: ${missing.join("; ")}`);
-    const fields = ["status", "trading", "trading_via", "server_type", "paper_mode", "confirm_step", "auth", "asset_classes", "region", "last_verified"];
+    const fields = ["status", "trading", "trading_via", "server_type", "paper_mode", "confirm_step", "auth", "asset_classes", "region", "context7_id", "last_verified"];
     const cell = (v) => String(Array.isArray(v) ? v.join(", ") || "-" : v ?? "-").replace(/\|/g, "\\|");
     const lines = [
       `| field | ${found.map((r) => cell(r.name)).join(" | ")} |`,
@@ -241,6 +309,8 @@ server.registerTool(
     ];
     const notes = found.map((r) => `- ${r.name}: ${freshness(r)}. ${r.entry_url}`);
     let out = lines.join("\n") + "\n\nFreshness:\n" + notes.join("\n");
+    const fieldNotes = found.filter((r) => Object.keys(r.notes ?? {}).length).map((r) => `${r.name}:\n${notesLines(r).join("\n")}`);
+    if (fieldNotes.length) out += "\n\nField notes (nuance the table cannot show):\n" + fieldNotes.join("\n");
     if (missing.length) out += `\n\nNot found: ${missing.join("; ")}`;
     out += "\n\nThese are summaries. Read each entry's Safety and Caveats sections (get_broker) before connecting an account.";
     return text(out);

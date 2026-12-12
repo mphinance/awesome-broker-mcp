@@ -31,8 +31,13 @@ Needs Node 20 or newer. Nothing to host: it runs on your machine and reads the p
 | Tool | Arguments | Returns |
 |---|---|---|
 | `search_brokers` | `query`, `trades`, `trading_via`, `paper_mode`, `confirm_step`, `region`, `asset_class`, `official_only`, `include_stale` (all optional) | Compact list of matching entries, each with `last_verified`, `days_since_verified` and `stale`. Stale entries (over 90 days) are hidden unless `include_stale: true`; the response says how many were hidden. |
-| `get_broker` | `slug` | The full entry markdown (overview, how to connect, trading scope, safety, caveats), prefixed with a freshness line. An unknown slug returns an error with close matches. |
-| `compare_brokers` | `slugs` (1 to 10) | A side-by-side field table plus the verified date of each entry. |
+| `get_broker` | `slug`, `section` (optional) | The entry markdown, prefixed with a freshness line (and the Context7 docs ID when the entry has one). `section` returns just part of it: `overview`, `connect`, `scope`, `safety`, `caveats`, `sources`, or any heading text. An unknown slug returns close matches; an unknown section lists the entry's headings. |
+| `get_safety` | `slug` | The guardrail fields (trading, route, paper mode, confirm step, auth) with their per-field notes, plus the Safety and Caveats sections. Entries without a dedicated Safety section fall back to Trading scope and Caveats, and the answer says so. Call this before connecting real money. |
+| `compare_brokers` | `slugs` (1 to 10) | A side-by-side field table, the verified date of each entry, and each entry's per-field notes. |
+
+Every result from `search_brokers` also carries `notes`: the trailing `# comment` on each
+frontmatter field. Read them. A bare `paper_mode: default` can apply to one route only
+(Alpaca: local server; the hosted live URL is live), and the note is where that lives.
 
 Example questions it answers well:
 
