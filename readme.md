@@ -2,13 +2,13 @@
 
 <p align="center">
   <b>Which brokers can an AI actually trade through?</b><br>
-  <sub>95 brokers checked at the source. Including the ones with nothing.</sub>
+  <sub>96 brokers checked at the source. Including the ones with nothing.</sub>
 </p>
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat2.svg" alt="Awesome"></a>
-  <img src="https://img.shields.io/badge/entries-95-1f6feb" alt="95 entries">
-  <img src="https://img.shields.io/badge/official%20servers-64-3fb950" alt="64 official">
+  <img src="https://img.shields.io/badge/entries-96-1f6feb" alt="96 entries">
+  <img src="https://img.shields.io/badge/official%20servers-65-3fb950" alt="65 official">
   <img src="https://img.shields.io/badge/confirmed%20no%20route-12-f85149" alt="12 confirmed none">
   <img src="https://img.shields.io/badge/last%20verified-2026--11--11-3fb950" alt="Last verified 2026-11-11">
   <a href="license"><img src="https://img.shields.io/badge/license-CC0--1.0-8957e5" alt="CC0-1.0"></a>
@@ -188,6 +188,7 @@ First-party. Built or hosted by the broker themselves.
 | [Webull](brokers/webull.md)                                               | 🔀 Both       | Cloud MCP queues order instructions you confirm in the Webull app; `webull-openapi-mcp` (local) places orders directly. 🛡️ **Sandbox by default**                                                                                                                                                        | Remote + local                        |
 | [TradeStation](brokers/tradestation.md)                                   | ✅ Yes         | Equities + more. Needs a paid AI tier and a $10k balance                                                                                                                                                                                                                                                  | Remote                                |
 | [Public.com](brokers/public.md)                                           | ✅ Yes         | Stocks, ETFs, options, crypto, bonds; brokerage + IRA + business. Hosted OAuth server at `mcp.public.com/mcp`. The local server (v0.11.0) preflights and confirms every order and can also buy event contracts; whether the hosted one exposes that is unconfirmed. ⚠️ **No paper mode, all orders live** | Remote + local                        |
+| [Scalable Capital](brokers/scalable-capital.md)                           | 📝 Draft only | EU stocks, ETFs and savings plans. Agent prepares the order, and 🛡️ every one must be **confirmed in the Scalable app with 2FA**. Orders need "Full access"; payments never exposed                                                                                                                      | Remote                                |
 | [eToro](brokers/etoro.md)                                                 | ✅ Yes         | Official MCP opens and closes positions via two-step `prepare-*` / `place-*` tokens (about 2 min expiry), demo or real account chosen explicitly. Generic `execute-write` has no server-side confirm. Agent Portfolios is still **REST, not MCP**                                                         | Remote                                |
 | [Longbridge](brokers/longbridge.md)                                       | ✅ Yes         | US + HK equities, options, warrants. ~203 tools, OAuth 2.1. Since v0.18.0 every money-moving write (orders, multi-leg, DCA, alerts) needs confirmation: an elicitation form on capable clients, otherwise a dry-run code (a mistake guard, not human approval)                                            | Remote                                |
 | [Tiger Brokers](brokers/tiger-brokers.md)                                 | ✅ Yes         | Stocks, options, futures across US/HK/CN/SG. Only guardrail is the `TIGERMCP_READONLY` env var                                                                                                                                                                                                            | Local (`uvx`)                         |
