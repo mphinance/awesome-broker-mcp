@@ -27,7 +27,7 @@ import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { signalHash, pathsHash, contentChanged, alreadyDead, reportPush } from "./lib/upstream.mjs";
+import { signalHash, pathsHash, contentChanged, alreadyDead, reportPush, reportAppeared, reportGone } from "./lib/upstream.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SNAP = join(ROOT, "scripts", "upstream-snapshot.json");
@@ -309,8 +309,9 @@ for (const e of entries) {
     if (!prev) { if (present(r) && kind !== "page") note("baseline", e.slug, `${kind} present: ${target}`); continue; }
 
     if (present(r) && !present(o)) {
-      if (kind !== "page" && !blind(o) && !knownPresent.has(key)) note("appeared", e.slug, `NEW ${kind}: ${target}${r.version ? ` (v${r.version}, ${r.paths} paths)` : ""}`);
+      if (kind !== "page" && reportAppeared(o) && !blind(o) && !knownPresent.has(key)) note("appeared", e.slug, `NEW ${kind}: ${target}${r.version ? ` (v${r.version}, ${r.paths} paths)` : ""}`);
     } else if (absent(r) && present(o)) {
+      if (!reportGone(kind)) { quiet++; continue; }
       note("gone", e.slug, `${kind} disappeared: ${target} (${r.status ?? r.error})`);
     } else if (blind(r) && present(o)) {
       note("blind", e.slug, `${kind} unreadable this run (${r.status ?? r.error}), was readable before: ${target}`);
