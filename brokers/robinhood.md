@@ -6,11 +6,11 @@ trading: true
 server_type: remote
 trading_via: official
 paper_mode: unknown        # not stated; trades go to a real dedicated MCP account
-confirm_step: client-only  # in-app trade approvals exist but are off by default for MCP accounts and still rolling out
+confirm_step: client-only  # in-app trade approvals exist but are off by default for MCP accounts
 auth: oauth
-asset_classes: [stocks, options, crypto]   # no multi-leg options, no futures
+asset_classes: [stocks, options, crypto]   # no futures
 source_url: https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/
-last_verified: 2026-12-07
+last_verified: 2026-12-12
 ---
 
 # Robinhood
@@ -55,10 +55,12 @@ it for you.
 
 Per Robinhood's *Trading with your agent* article: **long equities, options and crypto
 orders**. Order types: market (share-based), market (dollar-based), limit, stop limit,
-stop market. The article states agents **cannot place multi-leg options orders** (do
-those manually in the app). The article's tool tables (re-read 2026-12-07) list
+stop market. An earlier version of the article said agents **cannot place multi-leg options
+orders**; that sentence was gone when we re-read it on 2026-12-12. Nothing we read says multi-leg
+orders are now supported, so treat that as unknown. The article's tool tables (re-read 2026-12-12) list
 **103 tools, 101 of them available to external agents** (`get_equity_news` and
-`get_earnings_transcript` are marked built-in-agent only), including four read-only banking
+`get_earnings_transcript` are marked built-in-agent only; the 13 Legend tools are marked
+external-agent only), including four read-only banking
 tools (`get_credit_card_account`, `get_credit_transactions`, `get_bank_accounts`,
 `get_banking_transactions`) and 13 Legend charting tools. The tools fall in these groups: account/portfolio, watchlist, market data,
 equities (`review_equity_order`, `place_equity_order`, `cancel_equity_order`), options
@@ -66,8 +68,7 @@ equities (`review_equity_order`, `place_equity_order`, `cancel_equity_order`), o
 (`preview_crypto_order`, `place_crypto_order`), scanner, alerts, advanced orders
 (`place_advanced_order`, `review_advanced_order`; the page does not say what an
 "advanced order" is) and Legend charting. Each table marks built-in vs external agent
-availability, and a few rows (equity news, earnings transcript, Legend tools) are
-marked for only one column; I could not tell which from the extracted text.
+availability.
 **Futures are not listed.** Crypto additionally requires a
 Robinhood Crypto account matching your MCP account and acceptance of the updated crypto
 agreement; the agent cannot open one.
@@ -79,19 +80,16 @@ order history.
 ## Safety / guardrails
 
 - **Trade approvals** (agent proposes, you place it in the app): **on by default for
-  built-in agents, off by default for MCP accounts.** The article now carries a note
-  that trade approvals are "still rolling out for MCP accounts" and "not all customers
-  have access." Tools `get_trade_approvals`, `decline_trade_approval` and
+  built-in agents, off by default for MCP accounts.** The "still rolling out for MCP accounts"
+  note we previously quoted was gone on 2026-12-12. Tools `get_trade_approvals`, `decline_trade_approval` and
   `get_trade_approval_setting` exist in the tool list. The marketing page says "on by
   default"; the support article says that applies to built-in agents only. For an
   external agent you must turn it on yourself: Agent Settings → Safety Controls.
   Even with it off, Robinhood says "certain trades may still require your approval."
 - Dedicated, separately funded MCP account
-- Disconnect anytime from the app (unverified: not stated on the agents page, onboarding or
-  trading articles re-read 2026-11-11; the onboarding article only describes disconnect and
-  reconnect as a troubleshooting step)
-- Notification on every trade (unverified: absent from all pages read 2026-11-11; orders do
-  appear in Activity and order history)
+- The [external agents page](https://robinhood.com/us/en/agents/external-agents) (read
+  2026-12-12) advertises notifications on each trade and the option to disconnect anytime from
+  the app. Orders also appear in Activity and order history.
 
 ## Caveats
 
@@ -108,10 +106,10 @@ order history.
   Not tested with a live account.
 - Crypto via agent is unavailable in some states including New York. Agents can trade
   crypto but cannot transfer, stake or lend it (same article).
-- Robinhood now publishes **`https://robinhood.com/llms.txt`** (200 on 2026-11-11; it
-  previously did not exist). It is a marketing index: its only "Agentic Products" entry
-  is the Agentic Credit Card page, with no mention of the Trading MCP. No `openapi.json`
-  was checked this round. Watch the support articles instead:
+- Robinhood now publishes **`https://robinhood.com/llms.txt`** (200; re-read
+  2026-12-12). It is a marketing index: "Agentic Products" lists only the Agentic Credit Card
+  page, and "More Pages" now links the external agents page. No `openapi.json`
+  was checked this round. The support articles carry the detail:
   [onboarding](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/),
   [trading with your agent](https://robinhood.com/us/en/support/articles/trading-with-your-agent/).
 

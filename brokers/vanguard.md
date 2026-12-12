@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: none                  # per connector listing, sign-in not required
 asset_classes: [funds]      # public model portfolio data
 source_url: https://advisors.vanguard.com/docs/vanguard-advisor-tools-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # Vanguard
@@ -51,8 +51,9 @@ For an individual Vanguard account, the only paths remain read-only aggregators:
 
 ## Caveats
 
+- Re-checked 2026-12-12: the [connector listing](https://claude.com/connectors/vanguard-advisor-tools) still gives `https://mcp.vanguard.com/advisors`, one tool (`get_model_portfolios`), sign-in not required and public US model data only; the plugin repo is unchanged; the probe still returns 302 to `notfound.htm` (404 on the bare host); the docs page still returns only its title.
 - Org identity: `Vanguard-oss` is not a GitHub-verified org and has no description or public members. Evidence it is Vanguard's: profile name "Vanguard", location Valley Forge, PA, plugin author "Vanguard", both commits authored with a `@vanguard.com` address, older repos under Apache-2.0, and the Claude listing credits Vanguard. Announced as part of Anthropic's Claude for Financial Advisors launch (2026-09-14, built with Schwab and Dynasty); InvestmentNews names Vanguard as a partner but gives no detail.
-- Repo license: none declared, so all rights reserved by default. 0 stars, created 2026-09-15, last push 2026-09-16.
+- Repo license: none declared, so all rights reserved by default. 1 star, created 2026-09-15, last push 2026-09-16.
 - Endpoint probe (unauthenticated `initialize` POST, default curl user agent): `https://mcp.vanguard.com/advisors` returned HTTP 302 to `www.vanguard.com/notfound.htm` (Akamai-fronted, no MCP response); `https://mcp.vanguard.com` returned 404 "no Route matched". Claude Code in our session reported ENDPOINT_NOT_FOUND. So we could not confirm the server answers from this machine; it may be gated by edge rules or client context. A web search snippet cited a different host, `mcp.advisors.vanguard.com/advisors`, which does not resolve in DNS here. Tool list and "no auth" are from the listing, not from a live handshake.
 - Vanguard's own docs page was not readable by our fetch. Not checked: Vanguard press release.
 - Eligibility: listing names no requirement, but it is aimed at advisors and Claude's advisor plugin is described as an Enterprise-license install.

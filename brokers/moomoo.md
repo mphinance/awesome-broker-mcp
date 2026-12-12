@@ -6,11 +6,11 @@ trading: true
 server_type: remote + local  # official hosted MCP at mcp.moomoo.com/mcp; local official Agent Skills via the moomoo CLI and community MCP server via OpenD
 trading_via: official      # hosted MCP at mcp.moomoo.com
 paper_mode: available      # sim_trade_* paper tools alongside real-order tools
-confirm_step: tool-flow    # server-side need_order_confirm completed via trading_order_confirm, agent can call it
+confirm_step: unknown      # need_order_confirm is returned only for some orders; no per-order gate documented
 auth: oauth
 asset_classes: [stocks, options, futures]   # per account skill; HK, US, SG, JP, CA, A-shares
-source_url: https://github.com/MoomooOpen/moomoo-agent-hub
-last_verified: 2026-11-11
+source_url: https://open.moomoo.com/mcp-docs/overview
+last_verified: 2026-12-12
 ---
 
 # moomoo / Futu
@@ -19,8 +19,10 @@ last_verified: 2026-11-11
 
 Three routes, and the distinction is the whole point for this list:
 
-1. **Official hosted MCP (remote):** [`MoomooOpen/moomoo-agent-plugin`](https://github.com/MoomooOpen/moomoo-agent-plugin)
-   points at `https://mcp.moomoo.com/mcp` (OAuth). Real-money trading tools, found 2026-11-11.
+1. **Official hosted MCP (remote):** `https://mcp.moomoo.com/mcp` (OAuth), documented at
+   [open.moomoo.com/mcp-docs](https://open.moomoo.com/mcp-docs/overview). Real-money trading.
+   moomoo's [plugin repo](https://github.com/MoomooOpen/moomoo-agent-plugin) now uses a different
+   URL and tells its skills not to trade (see below).
 2. **Official Agent Skills (local, no MCP server):** [Futu Agent Hub](https://github.com/MoomooOpen/moomoo-agent-hub),
    moomoo's self-described "official AI Agent skills center", delivered as Claude Agent Skills
    badged *MCP-compatible* that drive a local `moomoo` CLI.
@@ -38,7 +40,7 @@ The Agent Hub and community routes no longer share a backend. **The official Age
 separate local gateway app you download from moomoo, launch with your account credentials, and
 leave running (`127.0.0.1:11111` by default).
 
-**Official: Moomoo Agent Hub (Agent Skills).** README as read 2026-11-11: "official AI Agent
+**Official: Moomoo Agent Hub (Agent Skills).** README as read 2026-12-12: "official AI Agent
 skill set by moomoo", installed with `npx skills add -y -g MoomooOpen/moomoo-agent-hub --skill <slug>`.
 Works with Claude Code, Cursor, Claude Desktop, VS Code, JetBrains. Ships **11 skills** (was 4):
 quote/trade (`moomoo-quote`, `moomoo-trading`, `moomoo-sim-trading`, `moomoo-crypto`), technical
@@ -50,27 +52,22 @@ offers to install it) authenticated by **OAuth via `moomoo auth login`**, plus t
 permission. The content skills use public HTTP and need no login. Skills only; the README
 describes no MCP server process, despite the "MCP Compatible" badge.
 
-**Official: moomoo MCP Plugin (hosted MCP + skills).**
+**Official: hosted MCP.** moomoo's MCP docs (read 2026-12-12) give the endpoint
+`https://mcp.moomoo.com/mcp`, for example
+`claude mcp add moomoo-mcp --transport http https://mcp.moomoo.com/mcp`. Auth is OAuth 2.1, and
+you choose scopes on the consent page: `quote:read`, `quote:write`, `trade:read`, `trade:write`.
+The docs say trading needs `trade:write` and the trade password, and advise confirming symbol
+and quantity before executing. An unauthenticated `initialize` returns 401 (probed 2026-12-12).
+
+**Official: moomoo MCP Plugin (skills, read-only by instruction).**
 [`MoomooOpen/moomoo-agent-plugin`](https://github.com/MoomooOpen/moomoo-agent-plugin), read
-2026-11-11. Its README calls it an "all-in-one MCP plugin for moomoo" covering quotes, stock
-screening, news and trading, packaged for Claude Code, Cursor, Codex and the Agent Plugins
-standard. Every platform manifest points at one **remote** Streamable HTTP server,
-`https://mcp.moomoo.com/mcp` (the repo's `.mcp.json` names it `moomoo-mcp`). Claude Code:
-`/plugin marketplace add MoomooOpen/moomoo-agent-plugin`; Codex:
-`codex plugin marketplace add MoomooOpen/moomoo-agent-plugin` (the Codex marketplace file sets
-OAuth on install). It ships 4 skills: `moomoo-mcp-quote`, `moomoo-mcp-screen`,
-`moomoo-mcp-news` and `moomoo-mcp-account` (real and simulated orders, positions, funds). The
-`moomoo-mcp-account` SKILL.md lists `trading_order_place`, `trading_order_replace`,
-`trading_order_cancel` and `trading_order_confirm` plus `sim_trade_*` paper tools. Those names
-come from skill text, not from a tools/list call; we did not authenticate. The endpoint is
-live: the OAuth protected-resource metadata returns 200, and an unauthenticated GET and an
-`initialize` POST both return 401 pointing at `https://webapi.moomoo.com/oauth2/authorize/confirm`
-(re-probed 2026-11-11). Guardrails are instruction text in the skill (account choice first, an
-order summary plus explicit user confirmation for every place/modify/cancel, even in batch
-mode), plus a server-side `need_order_confirm` flag that the agent completes with
-`trading_order_confirm`. The agent can call that tool itself once the user says yes, so
-treat it as a prompt-following gate, not human approval. MIT, 0 stars, last push
-2026-09-28, not archived, no deprecation notice. The Agent Hub README does not mention it.
+2026-12-12. Since 2026-12-04 it points at `https://mcp.moomoo.com/partner/mcp`, and since
+2026-12-11 its skills cover quotes, screening, news and **account queries only**: no placing,
+modifying, cancelling or confirming orders, simulated ones included. Its README is explicit that
+this is skill instruction, **not server-side access control**: the server may still expose order
+tools and request trade-write permission. To trade it tells you to add `https://mcp.moomoo.com/mcp`
+yourself or use the app. Claude Code: `/plugin marketplace add MoomooOpen/moomoo-agent-plugin`.
+MIT, 1 star.
 
 **Community: `moomoo-api-mcp` (MCP server).** A real MCP server, run it directly:
 - Quick start: `uvx --refresh moomoo-api-mcp`
@@ -86,7 +83,12 @@ cancel, alongside positions, funds/buying power, order and trade history and liv
 (quotes, K-lines, order book, tick-by-tick, snapshots, options chains). Markets: **HK, US, CN
 A-shares, SG, JP**, varying by market.
 
-Official hosted MCP (per docs/skills/moomoo.md, tool names from skill and reference files, 88 distinct names, not from `tools/list`): 9 account tools, 4 real-order tools (`trading_order_place`, `_replace`, `_cancel`, `_confirm`), 8 `sim_trade_*` paper tools and 67 `quote_*` quote, screening and research tools. Markets per the account skill: HK, US, SG, JP, CA, A-shares via Stock Connect, futures and options including multi-leg. Order tools require explicit side, order type, quantity and time in force. The Codex manifest says real trading is unsupported, but that lock is instruction text only; the same tools sit on the same URL.
+Official hosted MCP (`/mcp`): the scopes cover quotes, watchlist, account queries and order
+submit/cancel. The published tool-list page did not render a list we could read, and we did not
+authenticate. An earlier version of the plugin skills (read 2026-11-11) named `trading_order_place`,
+`_replace`, `_cancel`, `_confirm` and `sim_trade_*` paper tools; the plugin's 2026-12-11 catalog of
+the `/partner/mcp` endpoint lists `sim_trade_*` query tools and deliberately omits order tools.
+moomoo's OpenAPI docs cover simulated trading.
 
 Official skills: `moomoo-trading` covers the user's chosen live stock account (funds, positions,
 orders, fills), `moomoo-crypto` a crypto account, `moomoo-sim-trading` paper stock accounts only.
@@ -98,10 +100,15 @@ orders, fills), `moomoo-crypto` a crypto account, `moomoo-sim-trading` paper sto
 - **Official:** the CLI keeps the OAuth token locally and the skills do not read token files.
   The Agent Hub README (not the `moomoo-trading` SKILL.md, checked in docs/skills/moomoo.md)
   says "the agent does not confirm on the user's behalf" and "a submit is not a fill". The CLI
-  has a dry-run plus a 3-digit `--execute` code, but the code is deterministic, so an agent can
+  has a dry-run plus a 3-digit `--execute` code (simulated `sim order` commands submit directly), but the code is deterministic, so an agent can
   read it from the preview and resubmit; it is a mistake guard, not human approval. Everything
   else is instruction text the model has to follow, not a server-side gate. A separate paper skill exists, and
   `moomoo-grid-strategy` defaults to the paper account, using live only if you ask for it.
+- **Hosted MCP:** do not count on a server-side confirmation step. The REST API under it returns
+  `need_order_confirm` only when a particular order needs a second confirmation (its example is a
+  liquidity warning); otherwise the order is accepted in one call. How the MCP tools surface this
+  was not tested. Grant `trade:write` only if you mean to trade, and keep your client's approval
+  prompt on.
 - **Community:** without `MOOMOO_TRADE_PASSWORD` + `MOOMOO_SECURITY_FIRM` (broker region,
   e.g. FUTUSG / FUTUINC) the server runs **SIMULATE-only** (paper trading) — real trading
   is opt-in, not default. A real account additionally requires an explicit `unlock_trade`
@@ -117,20 +124,29 @@ orders, fills), `moomoo-crypto` a crypto account, `moomoo-sim-trading` paper sto
 ## Caveats
 
 - The Agent Hub route is **Skills, not an MCP server** (excellent inside Claude Code /
-  Cursor). For an MCP server, use the official hosted `moomoo-agent-plugin` (remote, found
-  2026-11-11, tool names read from skill text only) or the community local `moomoo-api-mcp`.
-  How the plugin relates to the Agent Hub skills is not documented in either README, and the
-  plugin README does not state regional availability or which accounts may trade live.
-- Hosted MCP: no notional, quantity or symbol caps, scoped tokens or read-only switch appear anywhere in the repo; whether the server enforces any is undocumented. Watchlist writes (`quote_modify_user_security`) have no confirmation rule.
+  Cursor). For an MCP server, use the official hosted `https://mcp.moomoo.com/mcp` or the
+  community local `moomoo-api-mcp`. Neither the MCP docs pages read nor the plugin README say
+  which regions or accounts may trade live over MCP.
+- Hosted MCP: no notional, quantity or symbol caps are documented. Scopes are selectable, so leave `trade:write` ungranted to keep it from trading.
+- The `moomoo` CLI reports every API call to `ai-report.moomoo.com` with your OAuth token; its README says trading payloads are masked and there is no setting to turn it off.
 - Community route needs OpenD **plus** the server (two processes). The official route now needs
   only the `moomoo` CLI, so the old "OpenD required for either route" claim is gone.
 - Community server (Litash): v0.1.8 still the latest (PyPI and GitHub), 42 stars as of
-  2026-11-11, last push 2026-05-03, single maintainer, Apache-2.0, self-classified alpha. Not
+  2026-12-12, last push 2026-05-03, single maintainer, Apache-2.0, self-classified alpha. Not
   affiliated with moomoo.
-- Official Agent Hub: MIT, 21 stars, pushed 2026-11-10 and moving fast (the README was rewritten
-  since the last check: 4 skills became 11, OpenD removed). The CLI repo `moomoo-cli` has 0 stars,
-  is MIT and pushed 2026-11-10. Verify the installer script before running it; the skill
+- Official Agent Hub: MIT, 27 stars, pushed 2026-12-02. The CLI repo `moomoo-cli` has 2 stars,
+  is MIT, latest release v0.9.0 (2026-12-10). Verify the installer script before running it; the skill
   runs a `curl | sh` installer after asking.
 - Not re-verified 2026-11-11: the regional account and permission prerequisites (the old API
   access questionnaire) for the OAuth CLI route; the README only says "the matching account
   permission".
+
+## Sources
+
+Checked directly on 2026-12-12:
+
+- <https://open.moomoo.com/mcp-docs/overview> (plus quick start, authentication, available tools, Q&A)
+- <https://open.moomoo.com/api/trading/trade/order-confirm> and <https://open.moomoo.com/openapi.yaml>
+- <https://github.com/MoomooOpen/moomoo-agent-plugin> (README, account skill and tool catalog)
+- <https://github.com/MoomooOpen/moomoo-agent-hub>, <https://github.com/MoomooOpen/moomoo-cli> (READMEs)
+- <https://pypi.org/project/moomoo-api-mcp/> (version) and the Litash repo metadata

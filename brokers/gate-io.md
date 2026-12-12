@@ -4,13 +4,13 @@ region: Global
 status: official
 trading: true
 server_type: remote
-trading_via: official     # /mcp/exchange endpoint, returned 503 mcp_disabled at probe
+trading_via: official     # /mcp/exchange endpoint, returned HTTP 404 at probe on 2026-12-12
 paper_mode: available     # keyless /mcp endpoint offers simulation
 confirm_step: unknown     # OAuth scopes gate access, no confirm step described
 auth: oauth               # Gate OAuth2 with trade scopes
 asset_classes: [crypto, futures, options, cfds, stocks]  # spot, futures, options, delivery, CFD and stock domains
 source_url: https://github.com/gate/gate-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-Gate publishes an official, MIT-licensed MCP server (`gate/gate-mcp`, 45 stars, last push 2026-11-04) hosted at `api.gatemcp.ai`, split into several endpoints by function. It also ships an official CLI (`gate/gate-cli`) and a skills marketplace (`gate/gate-skills`). A local variant exists in `gate/gate-local-mcp`.
+Gate publishes an official, MIT-licensed MCP server (`gate/gate-mcp`, 46 stars, last push 2026-11-04) hosted at `api.gatemcp.ai`, split into several endpoints by function. It also ships an official CLI (`gate/gate-cli`) and a skills marketplace (`gate/gate-skills`). A local variant exists in `gate/gate-local-mcp`.
 
 ## How to connect
 
@@ -45,13 +45,14 @@ OAuth2 scopes gate access (`base`, `spot_trade`, `futures_trade`, `earn`, `cfd`,
 
 ## Caveats
 
-- Live probe, 2026-11-11 (unauthenticated initialize POST, default curl user agent): `/mcp` and `/mcp/exchange` returned HTTP 503 `{"error":"mcp_disabled","message":"MCP service is temporarily disabled"}`; `/mcp/info` returned HTTP 200 (server "Gate Info", read-only research data). So the trading endpoints were switched off at probe time, despite the README. Recheck before relying on them.
+- **Trading endpoints did not answer on 2026-12-12.** An unauthenticated `initialize` POST to `/mcp`, `/mcp/exchange` and `/mcp/dex` returned HTTP 404 with an empty body (tried with two user agents), while `/mcp/info`, `/mcp/news`, `/mcp/docs` and `/mcp/open/info` returned 200. The README (unchanged since 2026-11-04) still lists all of them, and the OAuth metadata at `api.gatemcp.ai/.well-known/oauth-protected-resource/mcp/exchange` is still served, so this could be an outage or gating rather than a removal; we found no announcement. Users report the same in the repo's issues: [#14](https://github.com/gate/gate-mcp/issues/14) (404 on `/mcp/exchange`, opened 2026-10-01) and [#16](https://github.com/gate/gate-mcp/issues/16) (503s from 2026-11-17).
+- Earlier probe, 2026-11-11 (unauthenticated initialize POST, default curl user agent): `/mcp` and `/mcp/exchange` returned HTTP 503 `{"error":"mcp_disabled","message":"MCP service is temporarily disabled"}`; `/mcp/info` returned HTTP 200 (server "Gate Info", read-only research data). So the trading endpoints were switched off at probe time, despite the README. Recheck before relying on them.
 - The README covers CEX, DEX, news and CFD; the DEX endpoint is on-chain and not the exchange account.
 - Skills (`gate/gate-skills`, 51 stars) drive the CLI for private reads and writes; no license file detected on that repo or on `gate-cli`.
 
 ## Sources
 
-Checked directly on 2026-11-11:
+Checked directly on 2026-12-12 (`gate-mcp` README, repo metadata, issues #14 and #16, endpoint probes). `gate-skills` and `gate-cli` descriptions date from 2026-11-11:
 
 - <https://github.com/gate/gate-mcp>
 - <https://github.com/gate/gate-skills>

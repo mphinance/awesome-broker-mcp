@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth                # bearer tokens also for Cursor/Claude Code/Cline
 asset_classes: [prediction-markets]   # read-only market search
 source_url: https://github.com/parlay-run/parlay-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -26,12 +26,14 @@ deliberately not exposed. Run by the parlay.run project; the legal operator is u
 ## How to connect
 
 Endpoint: `https://mcp.parlay.run/mcp` (Streamable HTTP). A POST `initialize` answered 200 on
-2026-11-11 (server v0.2.0, protocol 2025-11-25).
+2026-12-12 (server v0.2.0, protocol 2025-11-25).
 
 **Claude.ai**: Settings → Connectors → Add custom connector → paste the URL → OAuth.
 
 **Cursor / Claude Code / Cline**: add the URL with header `Authorization: Bearer <token>`;
-tokens come from parlay.run/settings/tokens.
+tokens come from parlay.run/settings/tokens. Claude Code needs `"type": "http"` in the JSON
+entry, or it skips the server (fixed in the repo's v0.1.3 config, 2026-12-02). The Gemini CLI
+extension signs in with OAuth since the same release.
 
 You never give it venue API keys.
 
@@ -52,14 +54,14 @@ non-recommendation disclaimer. Manifold is excluded from the real-money comparis
 - **Not a broker aggregator.** It informs prediction-market research and does not execute.
   To trade these venues use each venue's own tooling (see [Kalshi](../brokers/kalshi.md),
   [Polymarket](../brokers/polymarket.md)).
-- The GitHub repo is a connection bundle only (MIT, 6 stars, created 2026-05-08, last push
-  2026-05-26, about 4.5 months quiet). The server itself is closed source.
-- Metered per its README: Free 15 calls/month, Pro $29/month for 150 calls. May change.
+- The GitHub repo is a connection bundle only (MIT, 6 stars, created 2026-05-08, latest
+  release v0.1.3 on 2026-12-02, client config fixes only). The server itself is closed source.
+- Metered per its README: Free 15 calls/month (listed for `search_markets` and `market_brief`), Pro $29/month for 150 calls. May change.
 - Young project from one org with one public repo; operator identity unconfirmed.
 
 ## Sources
 
-Checked directly on 2026-10-09:
+Checked directly on 2026-12-12:
 
 - <https://github.com/parlay-run/parlay-mcp>
 - <https://mcp.parlay.run/mcp>

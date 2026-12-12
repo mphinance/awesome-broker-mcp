@@ -8,10 +8,10 @@ trading_via: official
 paper_mode: available      # production default, sandbox opt-in via TASTYTRADE_ENV=sandbox
 confirm_step: tool-flow    # single-use dry-run token bound to args, 60s expiry
 auth: api-key              # OAuth client id/secret + refresh token in env, no interactive login
-asset_classes: [options]   # option chains and order entry; other classes not stated for official server
+asset_classes: [stocks, options, futures, crypto]   # order tools' instrument_type enum: Equity, Equity Option, Future, Future Option, Cryptocurrency
 source_url: https://github.com/tastytrade/tastytrade-mcp
 context7_id: /websites/developer_tastytrade  # official tastytrade API docs; resolved 2026-12-09
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # tastytrade
@@ -19,11 +19,12 @@ last_verified: 2026-11-11
 ## Overview
 
 tastytrade now has a **first-party** server: [`tastytrade/tastytrade-mcp`](https://github.com/tastytrade/tastytrade-mcp)
-(GitHub org `tastytrade`, repo created 2026-08-14, last push 2026-11-11, 37 stars at
-2026-11-11). It wraps the tastytrade open API: quotes, option chains, balances, positions,
+(GitHub org `tastytrade`, repo created 2026-08-14, last push 2026-12-08, 46 stars at
+2026-12-12, MIT). Its first tagged releases, v1.1.0 and v1.1.1, shipped
+2026-12-08. It wraps the tastytrade open API: quotes, option chains, balances, positions,
 transactions, watchlists and order entry. A longer-running community server,
-[`ferdousbhai/tasty-agent`](https://github.com/ferdousbhai/tasty-agent) (v7.0.0, a TypeScript
-rewrite released 2026-10-03), predates it and is covered at the bottom.
+[`ferdousbhai/tasty-agent`](https://github.com/ferdousbhai/tasty-agent) (a TypeScript
+rewrite since v7.0.0, 2026-10-03), predates it and is covered at the bottom.
 
 ## How to connect
 
@@ -31,7 +32,7 @@ Clone and build; nothing is published to npm and there is no published container
 
 ```bash
 git clone https://github.com/tastytrade/tastytrade-mcp.git
-cd tastytrade-mcp && npm ci && npm run build
+cd tastytrade-mcp && npm ci --ignore-scripts && npm run build
 ```
 
 Needs Node 22+. stdio transport (a `Dockerfile` builds a local container; run it with
@@ -43,7 +44,9 @@ purpose.
 ## Trading scope
 
 Quotes, instruments, option chains, accounts, balances, positions, transactions,
-watchlists and order entry. Five order-submitting tools, each gated on its own dry-run;
+watchlists and order entry. 84 tools (70 read-only, 2 write, 12 destructive). Orders can be
+equities, equity options, futures, future options or cryptocurrency (the `instrument_type` enum
+in the source). Five order-submitting tools, each gated on its own dry-run;
 cancels are separate tools.
 
 ## Safety / guardrails
@@ -56,11 +59,13 @@ cancels are separate tools.
   **sandbox**, not production.
 - `TASTYTRADE_READ_ONLY=1` withholds every write and destructive tool; an unreadable value
   of that variable also enables read-only.
-- **Dry-run-first**: the order-submitting tools refuse to act without a token from their
-  own dry-run. The token is single-use, expires in 60 seconds, and is bound to the
+- **Dry-run-first**: the order-submitting tools refuse to act without a `confirmation_token`
+  from their own dry-run. The token is single-use, expires in 60 seconds, and is bound to the
   arguments and the endpoint the dry-run covered.
-- Pre-submit checks: per-leg quantity ceilings, a notional cap on buying-power impact,
-  refusal on frozen or closing-only accounts.
+- Pre-submit checks: per-leg quantity ceilings, a notional cap on buying-power impact
+  (`MAX_ORDER_NOTIONAL_USD`, default $50,000), refusal on frozen or closing-only accounts. Since
+  v1.1.0, an order that might open a position is also refused when the account checks cannot be
+  read, and calls with missing or undeclared order arguments are refused.
 - The environment is announced three ways: stderr banner, the MCP `instructions` the agent
   reads, and an `environment` field on every order result. Orders are tagged server-side
   with `source: tastytrade-mcp/<version>`.
@@ -75,11 +80,11 @@ cancels are separate tools.
 - No caller authentication; that is why there is no HTTP/SSE transport.
 - Sandbox resets every 24 hours and cannot quote. Production and sandbox credentials are
   separate OAuth applications and are not interchangeable.
-- Brand new (about two months old at check time). Not tested against a live account.
+- Young project (repo about four months old at check time). Not tested against a live account.
 
 ### Community server: `ferdousbhai/tasty-agent`
 
-TypeScript as of v7.0.0 (2026-10-03, a rewrite of the earlier Python 6.x): local over stdio
+TypeScript as of v7.0.0 (2026-10-03, a rewrite of the earlier Python 6.x; 7.1.1, 90 stars and last push 2026-12-11 at check time): local over stdio
 (`npx -y tasty-agent@7`) or as a remote server on Cloudflare Workers (bearer token via
 `MCP_BEARER_TOKEN`). The Python package, Modal deployment, local SSE/HTTP transports and
 `GTD` time-in-force are gone. OAuth with client secret plus personal-grant refresh token;
@@ -96,7 +101,7 @@ READMEs read 2026-11-11; stars and last push as of that date. None are endorsed 
 
 | Repo | What it is | Stars, last push, license | Trading and guardrails (per README) |
 |---|---|---|---|
-| [`tastyware/tastytrade-cli`](https://github.com/tastyware/tastytrade-cli) | Python CLI (`tt`), not an MCP server. Options chains, portfolio, charts, watchlists | 78, 2026-08-10, MIT | Buys and sells stocks, options, futures and crypto, and replaces or cancels orders. No agent guardrails documented; disclaimer says not affiliated with tastytrade |
+| [`tastyware/tastytrade-cli`](https://github.com/tastyware/tastytrade-cli) | Python CLI (`tt`), not an MCP server. Options chains, portfolio, charts, watchlists | 81, 2026-12-11 (v1.9.0; re-checked 2026-12-12), MIT | Buys and sells stocks, options, futures and crypto, and replaces or cancels orders. No agent guardrails documented; disclaimer says not affiliated with tastytrade |
 | [`cmike444/tastytrade-mcp`](https://github.com/cmike444/tastytrade-mcp) | TypeScript, 72 tools, stdio or Streamable HTTP with bearer token and OAuth 2.1 server. Ships 3 `SKILL.md` files | 2, 2026-05-10, no license file | `create_order`, `create_complex_order`, replace, edit, cancel, plus `order_dry_run`. Sandbox via `TASTYTRADE_SANDBOX=true`, default is production. No enforced dry-run found in README |
 | [`bostrovsky/tastytrade_MCP_Server`](https://github.com/bostrovsky/tastytrade_MCP_Server) | Python, pipx install, Claude Desktop and ChatGPT bridge | 5, 2025-10-09, MIT | Market, limit, stop and stop-limit orders across stocks, options, futures and crypto. README claims two-step confirmation and audit logging; the "Security: Audited" badge is self-asserted. About 13 months since last push |
 | [`walkerhughes/tastytrade-mcp`](https://github.com/walkerhughes/tastytrade-mcp) | Python, 12 curated tools | 1, 2026-08-30, no license file | `preview_order`, `place_order`, `cancel_order`. `place_order` needs `TT_ENABLE_TRADING=true` and `confirm=true` per call |

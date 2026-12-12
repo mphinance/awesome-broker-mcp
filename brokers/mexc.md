@@ -10,7 +10,7 @@ confirm_step: tool-flow    # confirmation_required then confirm=true when host h
 auth: api-key              # API profiles under ~/.mexc
 asset_classes: [crypto, futures]   # spot plus contract/futures
 source_url: https://github.com/mexcdevelop/mexc-cli
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-MEXC publishes an official CLI for terminals and AI agents (`mexcdevelop/mexc-cli`, MIT, npm `@mexc-ai/cli`, 5 stars, last push 2026-11-06, pre-1.0). The same operation registry generates Markdown skill documents and a local stdio MCP server. 309 operations across spot, contract, futures, earn and activity; 63 need no credentials.
+MEXC publishes an official CLI for terminals and AI agents (`mexcdevelop/mexc-cli`, MIT, npm `@mexc-ai/cli`, 5 stars, latest release v0.0.26 on 2026-11-23, pre-1.0). The same operation registry generates Markdown skill documents and a local stdio MCP server. 309 operations across spot, contract, futures, earn and activity. The README says 63 need no credentials; the v0.0.26 release notes say 67.
 
 ## How to connect
 
@@ -38,7 +38,8 @@ MCP tools per domain: spot 125, contract 117, financial-openapi 51, activity 8. 
 
 - `--read-only` removes write tools from the MCP server. The README's own MCP examples use it.
 - Without it, a host with a confirmation dialog shows one; a host without one gets `confirmation_required` and must call again with `confirm=true`.
-- CLI writes need confirmation; `--yes` skips it and agents are told not to add it unprompted. `--dry-run` loads no credentials and sends nothing.
+- CLI writes need confirmation; `--yes` skips it and agents are told not to add it unprompted. `--dry-run` loads no credentials and sends nothing. `MEXC_READ_ONLY=true` makes every command read-only.
+- Since v0.0.26 (breaking), cancelling every open spot order needs an explicit `--all` (`all: true` over MCP), and spot order price, quantity and amount are validated locally before sending.
 
 ## Caveats
 
@@ -48,6 +49,6 @@ MCP tools per domain: spot 125, contract 117, financial-openapi 51, activity 8. 
 
 ## Sources
 
-Checked directly on 2026-11-11:
+Checked directly on 2026-12-12:
 
-- <https://github.com/mexcdevelop/mexc-cli>
+- <https://github.com/mexcdevelop/mexc-cli> (README, v0.0.24 and v0.0.26 release notes)

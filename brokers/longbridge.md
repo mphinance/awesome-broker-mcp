@@ -10,7 +10,7 @@ confirm_step: tool-flow    # elicitation form or dry-run 3-digit confirmation_co
 auth: oauth                # OAuth 2.1; Agent Auth Code fallback
 asset_classes: [stocks, options, funds]   # US/HK equities, options/warrants, mutual funds
 source_url: https://open.longbridge.com/docs/mcp
-last_verified: 2026-12-07
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -22,23 +22,24 @@ Longbridge runs an official hosted MCP server at https://mcp.longbridge.com
 (mcp.longbridge.cn for mainland China), with the source published at
 github.com/longbridge/longbridge-mcp — a Rust implementation self-described as the
 'Official MCP server for the Longbridge brokerage'. It is the most complete broker MCP
-in this cluster: 203 tools per the repo README and the v0.19.0 release notes (read 2026-12-07; the 164 figure was a 20-category sum at v0.13.2 on 2026-10-12; latest release is v0.19.0, 2026-12-05), including a Trade category with 15 tools covering order submission,
+in this cluster: 203 tools per the repo README and the v0.19.0 release notes (read 2026-12-07; the 164 figure was a 20-category sum at v0.13.2 on 2026-10-12; latest release is v0.19.1, 2026-12-11, fixes only), including a Trade category with 16 tools covering order submission,
 cancellation, replacement and multi-leg option orders. Auth is OAuth 2.1 via browser, no
-manual key handling. It is also listed as an official connector in the Claude and ChatGPT
-directories.
+manual key handling. It is also listed in the Claude and ChatGPT directories, but
+those two connectors are read-only (see How to connect).
 
 Official companions from the same `longbridge` GitHub org (found 2026-11-11, READMEs read):
 
 - [`longbridge/skills`](https://github.com/longbridge/skills): 13 Agent Skills (foundation,
   market data, technical, derivatives, fundamentals, research, portfolio and account, quant,
   watchlist, content, intel, earnings, value investing) for HK, US, A-share and SG markets.
-  MIT, 71 stars, last push 2026-11-08, not archived. The repo's `.mcp.json` points at the hosted
+  MIT, 79 stars, last push 2026-12-10, not archived. The repo's `.mcp.json` points at the hosted
   server; the skills also use the Longbridge CLI. Upgrading from v1.x (127 skills) needs the
   repo's reinstall script, since `npx skills update` leaves the old ones behind.
 - [`longbridge/longbridge-terminal`](https://github.com/longbridge/longbridge-terminal): the
   `longbridge` CLI plus TUI, "AI-native", covering quotes, portfolio and orders, with
-  `--format json` and an agent skill doc (`longbridge agent --skill`). Apache-2.0, 1,045
-  stars, last push 2026-11-11. Order buy/sell/cancel/replace and grid writes are dry runs
+  `--format json` and an agent skill doc (`longbridge agent --skill`). Apache-2.0, 1,076
+  stars, latest release v0.34.0 (2026-12-05; v0.32.0 to v0.34.0 add risk-assessment and
+  Hong Kong account commands, and refuse signals for HK accounts). Order buy/sell/cancel/replace and grid writes are dry runs
   that print a three-digit confirmation code for `--execute`; the README tells agents to show
   the preview and only run the printed command after the user confirms.
 - [`longbridge/extras-skills`](https://github.com/longbridge/extras-skills): one prompt-only,
@@ -54,9 +55,9 @@ US accounts must use the global endpoint; per Longbridge's docs `.cn` has no rou
 US data center and serves AP (SG/HK) accounts only. For clients that cannot complete a
 browser OAuth flow, the docs describe an Agent Auth Code: generate a one-time code at
 open.longbridge.com/connect, connect to `https://mcp.longbridge.com/agent`, and redeem
-it via the `authenticate` tool. The Claude connector also works; the **ChatGPT app does
-not include order placement** (Longbridge cites ChatGPT platform policy), so trading
-needs Claude Code, Cursor or another MCP client.
+it via the `authenticate` tool. **The Claude directory connector and the ChatGPT app are
+read-only** (Longbridge's trading guide, read 2026-12-12), so trading needs a client
+connected directly to `https://mcp.longbridge.com`, such as Claude Code, Codex or Cursor.
 
 ## Trading scope
 
@@ -75,7 +76,9 @@ subscriptions, price alerts, screeners and portfolio analytics.
   paper environment, and `LONGBRIDGE_PAPERTRADING=true` does it deployment-wide
   (self-hosted). Upstream rejects a paper request made with a real-money token, so the
   header can only narrow what a token may do. A paper trading account is listed as a
-  prerequisite alternative in the docs.
+  prerequisite alternative in the docs. Paper accounts exist for HK and SG accounts only:
+  Longbridge US accounts have no paper environment and are live "whether or not paper
+  trading is requested" (trading guide, read 2026-12-12).
 - OAuth scopes limit tools; Longbridge advises approving only the scopes you need and
   telling the AI to ask for confirmation before any order.
 
@@ -112,7 +115,10 @@ subscriptions, price alerts, screeners and portfolio analytics.
 
 ## Sources
 
-Checked directly on 2026-10-12 (releases v0.17.0 to v0.19.0 and the README tool count re-read 2026-12-07):
+Checked directly on 2026-12-12: <https://open.longbridge.com/docs/mcp>,
+<https://open.longbridge.com/docs/mcp/trading>, the longbridge-mcp README and v0.18.0 to
+v0.19.1 release notes, longbridge-terminal v0.32.0 to v0.34.0 release notes, the OAuth
+metadata endpoint (200). Earlier checks (2026-10-12, 2026-11-11, 2026-12-07):
 
 - <https://open.longbridge.com/docs/mcp> (and the `.md` source)
 - <https://github.com/longbridge/longbridge-mcp> (2026-11-11: releases v0.14.0 to v0.16.4, PR #171, `src/tools/trade.rs`)

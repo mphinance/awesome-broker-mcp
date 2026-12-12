@@ -10,7 +10,7 @@ confirm_step: client-only  # hosted: preflight not enforced; local v0.11.0 adds 
 auth: oauth                # Meta Muse path uses an API key; local server uses a secret
 asset_classes: [stocks, etfs, options, crypto, bonds]   # event contracts buyable on local server, hosted not verified
 source_url: https://public.com/api/docs/templates/hosted-mcp
-last_verified: 2026-12-07
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -22,7 +22,8 @@ Official **hosted** MCP server at `https://mcp.public.com/mcp`, plus an Apache-2
 **local** server ([`publicdotcom-mcp-server`](https://github.com/PublicDotCom/publicdotcom-mcp-server),
 v0.11.0, 2026-11-17) for people who would rather run it themselves. The hosted server
 launched 2026-06-25 and is now the headline path: Public lists Claude, Claude Code,
-ChatGPT, Codex, Perplexity, Grok and Meta Muse as supported clients.
+ChatGPT, Codex, Perplexity, Grok, Meta Muse, Cursor and Gemini as supported clients (Cursor guide
+added 2026-11-23 per the API changelog).
 
 Notable for IRA support (most brokers here only cover taxable accounts) and for letting
 you open **separate brokerage accounts for AI agents** (multi-account support shipped
@@ -52,7 +53,7 @@ Re-probed 2026-11-11 (first verified 2026-10-12): the endpoint answers `401` wit
 pointing at OAuth protected-resource metadata, which advertises scopes `trading.read`,
 `trading.write`, `marketdata` and `openid`. Bearer tokens only, in the header.
 
-Per-client auth differs: ChatGPT/Codex, Claude, Perplexity and Grok use **OAuth**;
+Per-client auth differs: ChatGPT/Codex, Claude, Perplexity, Grok, Cursor and Gemini use **OAuth**;
 **Meta Muse uses a Public API key** as the Bearer token (and Grok has an alternate Agent
 Skill path that also takes a key). API keys are generated in Account Settings →
 Security → API (open to all members, no approval; not confirmed on the hosted pages re-read 2026-11-11, treat as unverified).
@@ -152,6 +153,10 @@ All under the `PublicDotCom` org, none archived. README read 2026-11-11; stars a
 - [`publicdotcom-perplexity-skill`](https://github.com/PublicDotCom/publicdotcom-perplexity-skill): same skill packaged for Perplexity Computer (7 stars, pushed 2026-05-22, 1 `SKILL.md`, no license file).
 
 ## Sources
+
+Re-checked 2026-12-12: the hosted-mcp overview page, API changelog (newest entry 2026-11-23),
+`llms.txt`, the protected-resource metadata, and the local server's releases (still v0.11.0) and
+README. The per-client setup subpages returned 403 to automated fetch and were not re-read.
 
 Re-checked 2026-11-11: the llms.txt, the hosted-mcp page, the API changelog (entries
 through 2026-11-11, including new Order Updates and Trades WebSocket streams on
