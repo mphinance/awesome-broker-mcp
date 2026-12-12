@@ -5,12 +5,12 @@ status: official
 trading: true
 server_type: remote  # endpoint not published
 trading_via: official      # MCP for Traders
-paper_mode: none           # live only, no demo mentioned
+paper_mode: available      # first-party blog: live or demo account
 confirm_step: tool-flow    # two-phase, trader approves in AI app; enforcement point unstated
 auth: api-key              # account-bound token, protocol not published
 asset_classes: [cfds]      # vendor serves CFD brokers and prop firms
-source_url: https://leverate.com/mcp
-last_verified: 2026-11-11
+source_url: https://leverate.com/blog/mcp-for-traders-trade-by-chat-with-an-ai-trading-assistant/
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-Broker-tech vendor with two MCP products. **MCP for Brokers** (July 2026) connects a firm's staff to its Leverate CRM, Broker Portal and trading platform data through Claude or ChatGPT, and is described as analytical, not for execution. **MCP for Traders** (announced 2026-09-16) connects one live account to an AI assistant and can place orders after trader approval. Retail traders cannot connect directly: the feature ships switched off and the broker enables it per brand in the Broker Portal.
+Broker-tech vendor with two MCP products. **MCP for Brokers** (July 2026) connects a firm's staff to its Leverate CRM, Broker Portal and trading platform data through Claude or ChatGPT, and is described as analytical, not for execution. **MCP for Traders** (announced 2026-09-16) connects one trading account to an AI assistant and can place orders after trader approval. Retail traders cannot connect directly: the feature ships switched off and the broker enables it per brand in the Broker Portal.
 
 ## How to connect
 
@@ -28,7 +28,7 @@ No endpoint or docs published. Brokers: request a demo (first-party Spanish page
 
 Brokers: leads, KYC, deposits, desk activity, trades, reports, flow and exposure. Not read-only by explicit statement on the Leverate page, which only describes analytical uses; the July press says it excludes execution.
 
-Traders: 15 tools, 10 for account and market data and 5 for trading functions. Live on Leverate's white-label platform, rolling out to the Client Portal. MT4 and MT5 versions "to follow". Live only; no demo mentioned.
+Traders: 15 tools, 10 for account and market data and 5 for trading functions. Live on Leverate's white-label platform and Client Portal. MT4 and MT5 versions "to follow". Works on a live or a demo account, per Leverate's own blog post (dated 2026-09-21); an earlier version of this page said live only.
 
 ## Safety / guardrails
 
@@ -39,11 +39,16 @@ Traders: 15 tools, 10 for account and market data and 5 for trading functions. L
 
 ## Caveats
 
-- The MCP for Traders details come from a paid Leverate press release (FinanceWire, 2026-09-16) and press coverage; the first-party Leverate page opened (Spanish) covers only MCP for Brokers.
+- MCP for Traders details come from Leverate's blog post, a paid Leverate press release (FinanceWire, 2026-09-16) and press coverage. The product page `leverate.com/mcp-server/` covers only MCP for Brokers (`leverate.com/mcp` now redirects to the Spanish page).
 - No tool names, endpoint or auth protocol published, so nothing was probed.
 - A later Leverate release adding "Benchmarks" to MCP for Brokers was seen in a search result and not opened.
 
 ## Sources
+
+Read directly on 2026-12-12:
+
+- <https://leverate.com/blog/mcp-for-traders-trade-by-chat-with-an-ai-trading-assistant/> (demo or live, 15 tools of which 5 trade, two-phase approval, off by default per brand)
+- <https://leverate.com/mcp-server/> (MCP for Brokers only)
 
 Read directly on 2026-11-11:
 

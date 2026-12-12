@@ -8,9 +8,9 @@ trading_via: official    # Axiory.ai beta, low confidence
 paper_mode: available    # demo with virtual funds, live flow undocumented
 confirm_step: unknown    # no confirmation step published
 auth: unknown            # no auth flow published
-asset_classes: []        # not listed
+asset_classes: [forex, stocks, etfs, cfds]   # announcement wording; stock and ETF exposure may be via CFDs
 source_url: https://axiory.com/who-we-are/company-news/it-s-not-impossible-axiory-ai-bridges-the-gap
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: low
 ---
 
@@ -26,7 +26,7 @@ No endpoint, install command or docs link is published. `axiory.ai` offers a nam
 
 ## Trading scope
 
-The Axiory page says users can test in demo then "execute real trades through your AI workflow". The `axiory.ai` footer says the platform does not execute trades or manage accounts without user authorization. Those two statements pull in different directions, hence `trading: true` with low confidence. Tools, asset classes and order types are not listed.
+The Axiory page says users can test in demo then "execute real trades through your AI workflow". The `axiory.ai` footer says the platform does not execute trades or manage accounts without user authorization. Those two statements pull in different directions, hence `trading: true` with low confidence. The announcement names "live FX, stock, and ETF markets" and "a wide range of CFDs". Tools and order types are not listed.
 
 ## Safety / guardrails
 
@@ -41,6 +41,8 @@ The Axiory page says users can test in demo then "execute real trades through yo
 - Axiory announcement dated 2026-03-23 (the ETF Express write-up 2026-03-18).
 
 ## Sources
+
+Re-read 2026-12-12: the Axiory announcement and `axiory.ai` (now says "Now Live" next to the Beta tag; still no endpoint, tool list or auth flow).
 
 Read directly on 2026-11-11:
 

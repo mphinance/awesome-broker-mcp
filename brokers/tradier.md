@@ -9,9 +9,9 @@ paper_mode: available       # PAPER_TRADING header with a paper token
 confirm_step: client-only   # orders execute directly from the tool call
 auth: api-key               # personal access token header
 asset_classes: [stocks, options]
-source_url: https://docs.tradier.com/docs/tradier-mcp
+source_url: https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp
 context7_id: /websites/tradier  # official Tradier API docs; resolved 2026-12-09
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 ---
 
 # Tradier
@@ -38,10 +38,15 @@ claude mcp add --transport http tradier https://mcp.tradier.com/mcp \
 Generate the API token at `https://web.tradier.com/user/api` (requires a Tradier
 Brokerage account). Set `PAPER_TRADING: true` with a paper token to simulate first.
 
+The current public docs no longer print the endpoint URL or the `API_KEY` header: the
+connect page sends you to the login-gated AI Agents page in your Tradier dashboard. Treat
+the command above as carried over from the old docs and check that page first.
+
 ## Trading scope
 
-21 tools, listed by the server itself (unauthenticated `tools/list`, 2026-11-11). **8 write,
-13 read.**
+21 tools, listed by the server itself (unauthenticated `tools/list`, 2026-12-12). **8 write,
+13 read.** The docs page counts 22, adding `search_tradier_docs` (built-in API
+documentation search), which the unauthenticated list does not include.
 
 - Write: `place_equity_order`, `place_option_order`, `place_multileg_option_order`,
   `place_oco_order`, `place_oto_order`, `place_otoco_order`, `cancel_order`,
@@ -61,29 +66,22 @@ something Tradier enforces server-side.
 
 ## Caveats
 
-- The cited docs page contains two voices: its opening line says Tradier "is building" a custom
-  MCP server, while the body describes it as launched with `place_*` order tools. The
-  endpoint itself answers a POST `initialize` with 200 (checked 2026-10-09), so "building"
-  looks like leftover intro text. Not tested with an account.
-
-- **Docs page gone (2026-11-11).** `https://docs.tradier.com/docs/tradier-mcp` redirects to a
-  Theneo "no project found" page (confirmed again in a real browser) and
-  `https://docs.tradier.com/llms.txt` returns 404 (it existed earlier). The docs portal looks
-  unpublished or moved, not retired. What is verified instead: `https://mcp.tradier.com/mcp`
-  answers an unauthenticated POST `initialize` with 200 (`serverInfo` name `tradier`, version
-  `0.0.1`), and `tools/list` returns the 21 tools above. The server does not advertise a
-  `search_tradier_docs` tool, so the old "22 tools" figure from a search snippet is stale.
-  The `PAPER_TRADING` header name still comes from the old docs and is untested here.
-  Nothing was called with a token.
-- Still readable and first-party (2026-11-11): the product page
+- **Docs are back (2026-12-12).** The old `/docs/tradier-mcp` URL now redirects to
+  <https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp>, and `llms.txt` is served
+  again (it was a 404 on 2026-11-11). The page's opening still calls the server "new" and
+  "custom"; it documents the tools and the `PAPER_TRADING` true/false switch.
+- The order tools' input schemas have no preview or confirm parameter. The REST API docs
+  advertise order preview, but the MCP tool list has no preview tool.
+- From the REST API overview (not MCP-specific): a personal token is full account access and
+  does not expire until you regenerate it, and order placement can return 200 even when a
+  downstream system rejects the order, so check order status.
+- Endpoint probe 2026-12-12: unauthenticated `initialize` to `https://mcp.tradier.com/mcp`
+  answers 200 (`serverInfo` name `tradier`, version `0.0.1`). Nothing was called with a token.
+- Earlier first-party pages, last read 2026-11-11: the product page
   <https://tradier.com/individuals/mcp-server> and the support article
-  <https://support.tradier.com/kb/guide/en/tradiers-mcp-server-eoA0tv3GlS/Steps/4946334>.
-  They confirm: fully hosted, Streamable HTTP, personal access token auth (revocable),
-  works with ChatGPT, Claude (Web, Desktop, Code), Cursor and Gemini CLI, can place,
-  modify and cancel orders and manage watchlists, paper trading included with every
-  account. The support article leaves controls to you ("Use order confirmations and
-  review processes for critical trades"), consistent with no server-side approval step.
-  Neither page states the endpoint URL.
+  <https://support.tradier.com/kb/guide/en/tradiers-mcp-server-eoA0tv3GlS/Steps/4946334>
+  (fully hosted, revocable personal access token, paper trading with every account, and
+  "Use order confirmations and review processes for critical trades").
 - Some LLM platforms require a paid tier to use custom MCP connectors at all — noted
   directly in Tradier's docs, not specific to Tradier.
 

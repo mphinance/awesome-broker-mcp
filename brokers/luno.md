@@ -10,7 +10,7 @@ confirm_step: client-only  # writes gated by ALLOW_WRITE_OPERATIONS, no per-orde
 auth: api-key              # API key id + secret
 asset_classes: [crypto]
 source_url: https://github.com/luno/luno-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-Luno publishes `luno/luno-mcp` under its own GitHub organization: an MIT-licensed Go MCP server for the Luno exchange API (created 2025-05-22, 29 stars, last push 2026-10-30), distributed as a Docker image, Homebrew tap and `go install`. Local stdio by default, optional SSE.
+Luno publishes `luno/luno-mcp` under its own GitHub organization: an MIT-licensed Go MCP server for the Luno exchange API (created 2025-05-22, 29 stars, last push 2026-12-11), distributed as a Docker image, Homebrew tap and `go install`. Local stdio by default, optional SSE or streamable HTTP.
 
 ## How to connect
 
@@ -44,6 +44,6 @@ Read-only by default: the three write tools are not exposed unless `ALLOW_WRITE_
 
 ## Sources
 
-Checked directly on 2026-11-11:
+Checked directly on 2026-11-11 and 2026-12-12:
 
 - <https://github.com/luno/luno-mcp>

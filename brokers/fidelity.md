@@ -10,7 +10,7 @@ confirm_step: tool-flow   # dry_run defaults true on order tools; model can pass
 auth: password            # drives your Fidelity web login and 2FA
 asset_classes: []         # entry does not name tradable asset classes
 source_url: https://github.com/tylerflar/claude-fidelity-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -45,7 +45,10 @@ from an API-backed server.
 **Read-only alternative:** [SnapTrade](../aggregators/snaptrade.md) or
 [Truthifi](../aggregators/truthifi.md). SnapTrade's own Fidelity page states: "No,
 SnapTrade's integration with Fidelity does not offer the ability to place trades."
-Truthifi is "read-only by architecture." If you only need visibility, take one of these
+Truthifi is "read-only by architecture." (SnapTrade's page moved; on 2026-12-12
+<https://snaptrade.com/brokerage-integrations/fidelity-api> reads "SnapTrade lists Fidelity as
+Read only: account data is available, but placing trades through SnapTrade isn't." The quote
+above is from the old URL, which now returns 404.) If you only need visibility, take one of these
 instead — they don't need your password.
 
 ## Safety / guardrails
@@ -86,8 +89,8 @@ you can set once that prevents it.
 - Small and young: MIT, TypeScript, created 2026-04-01, last push 2026-04-13, 4 stars,
   12 commits at the time of the copy (pre-deletion figures). Not battle-tested.
 - **Other community servers appeared (found 2026-10-12, not audited):**
-  `jaketuring999/fidelity-mcp` (created 2026-10-07, 1 star, last push 2026-10-14) is explicitly read-only: six
-  tools for accounts, balances, positions, tax lots, performance and balance history via your signed-in Chrome
+  `jaketuring999/fidelity-mcp` (created 2026-10-07, 1 star, last push 2026-12-04) is explicitly read-only: seven
+  tools for accounts, balances, positions, tax lots, performance, balance history and monthly funding via your signed-in Chrome
   session (the Chrome-extension transport was removed 2026-10-14 in favor of Chrome debugging); its README says it cannot place orders or make transfers. `koreyboone/fidelity-mcp`
   (0 stars, created 2026-04-21) drives the Fidelity Trader+ desktop app over WebView2 CDP
   and has chart order tools (`fidelity_chart_place_order`, `fidelity_trade_from_chart`); its
@@ -109,6 +112,6 @@ README read 2026-11-11, no clone. Fidelity has no public API, so these automate 
 Checked directly on 2026-07-16 (repo cloned, `src/index.ts` read); re-checked 2026-10-12 and 2026-11-11 (jaketuring999 README re-read; SnapTrade llms.txt lists Fidelity among integrations, trading claim not re-verified; original repo still 404, naelmohammad copy unchanged since 2026-04-13, GitHub search for other Fidelity MCPs, SnapTrade llms.txt re-fetched):
 
 - <https://github.com/tylerflar/claude-fidelity-mcp>
-- <https://snaptrade.com/brokerages/fidelity>
+- <https://snaptrade.com/brokerage-integrations/fidelity-api> (2026-12-12; replaces `/brokerages/fidelity`, now 404)
 - <https://github.com/jaketuring999/fidelity-mcp>
 - <https://github.com/koreyboone/fidelity-mcp>

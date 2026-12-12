@@ -10,7 +10,7 @@ confirm_step: unknown
 auth: oauth                 # Kite OAuth2 + TOTP; self-host also needs Kite Connect key + secret
 asset_classes: [stocks, options, futures, forex]   # equities, F&O, currency, commodities
 source_url: https://github.com/zerodha/kite-mcp-server
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -57,6 +57,9 @@ on a self-hosted instance; the official hosted endpoint excludes trading tools
 - **vatsalgohil14/kite-mcp** (community, Rust, 55 tools over Kite Connect v3, 0 stars, no license file, created 2026-11-01, last push 2026-11-01): local stdio server. Per its README, mutating tools return a preview plus a `confirm_token` and need `confirm_action` within 2 minutes (`require_confirmation` defaults to true). Unaudited and a young repo.
 
 ## Sources
+
+Re-read 2026-12-12: README (hosted endpoint still excludes destructive trading operations;
+EXCLUDED_TOOLS); no new default-branch commits since 2026-07-10.
 
 Re-read 2026-11-11: README claims unchanged (hosted endpoint excludes destructive trading
 operations; EXCLUDED_TOOLS). Repo has 330 stars; latest tags are v0.4.0-dev pre-releases; latest

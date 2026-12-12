@@ -10,7 +10,7 @@ confirm_step: tool-flow   # README claims mandatory manual confirmation on write
 auth: api-key             # HTX_API_KEY and HTX_SECRET_KEY
 asset_classes: [crypto, futures]  # spot and USDT-M futures
 source_url: https://github.com/htx-exchange/htx-skills-hub
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 

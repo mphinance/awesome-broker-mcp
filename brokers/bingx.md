@@ -10,7 +10,7 @@ confirm_step: client-only   # typed CONFIRM in prod-live is a skill instruction,
 auth: api-key            # BINGX_API_KEY plus secret
 asset_classes: [crypto, futures]   # spot, USDT-M perpetuals, coin-margined contracts
 source_url: https://github.com/BingX-API/api-ai-skills
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-BingX publishes an official skills library for AI assistants under its API GitHub organization: `BingX-API/api-ai-skills` (19 stars, created 2026-03-06, last push 2026-11-10). 29 skill modules for Claude Code, Cursor, OpenClaw and others. No MCP server; the skills teach the agent to build signed BingX API requests. No license file was detected.
+BingX publishes an official skills library for AI assistants under its API GitHub organization: `BingX-API/api-ai-skills` (21 stars, created 2026-03-06, last push 2026-11-16). 29 skill modules for Claude Code, Cursor, OpenClaw and others. No MCP server; the skills teach the agent to build signed BingX API requests. No license file was detected.
 
 ## How to connect
 
@@ -45,6 +45,8 @@ USDT-M perpetuals, spot, coin-margined contracts, copy trading, account and wall
 - BingX also offers CFDs; this entry covers the crypto exchange API only.
 
 ## Sources
+
+Re-read 2026-12-12: the repo README and file tree (29 skills, `prod-vst` and typed CONFIRM unchanged).
 
 Checked directly on 2026-11-11:
 

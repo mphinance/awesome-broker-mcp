@@ -6,11 +6,11 @@ trading: true
 server_type: remote + local  # official hosted (shared with NinjaTrader); community stdio Go binary or Node
 trading_via: official       # NinjaTrader-run hosted server
 paper_mode: available       # separate Demo and Live endpoints
-confirm_step: unknown       # per-tool permissions and destructive hints; details on NinjaTrader entry
+confirm_step: client-only   # destructive hints; approval depends on client settings
 auth: oauth                 # OAuth 2.1
 asset_classes: [futures, prediction-markets]   # futures and event contracts
 source_url: https://docs.ninjatrader.com/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -46,7 +46,8 @@ and position viewing.
 
 ## Caveats
 
-- Official server docs read 2026-11-11; not connected to or tested with orders. Guardrails: server-side per-tool permissions, destructive-action hints, separate Demo and Live endpoints (see the NinjaTrader entry).
+- Official server docs read 2026-12-12; not connected to or tested with orders. Guardrails: server-side per-tool permissions, pre-trade risk checks, destructive-action hints, separate Demo and Live endpoints (see the NinjaTrader entry). The docs warn that, depending on client settings, the agent may place trades without asking on each one.
+- The consent screen has four optional **connection risk limits** (off by default) that cap the agent's opening orders, checked server-side. Closing is always allowed. Set them.
 - 0xjmp/mcp-tradovate's latest release is v0.0.10 dated March 7 2025, roughly 20
   months stale as of November 2026. Verify it still works against the current Tradovate
   API before trusting it with orders.
@@ -56,10 +57,13 @@ and position viewing.
 
 ## Sources
 
-Checked directly on 2026-07-16; official docs re-read 2026-11-11:
+Checked directly on 2026-07-16; official docs re-read 2026-11-11 and 2026-12-12 (overview, connect, authentication, tools: 29 listed, safety):
 
 - <https://docs.ninjatrader.com/mcp>
 - <https://docs.ninjatrader.com/mcp/connect>
+- <https://docs.ninjatrader.com/mcp/authentication>
+- <https://docs.ninjatrader.com/mcp/tools>
+- <https://docs.ninjatrader.com/mcp/safety>
 - <https://github.com/0xjmp/mcp-tradovate>
 - <https://github.com/ozmnf4/tradovate-mcp>
 - <https://github.com/search?q=tradovate+mcp&type=repositories>

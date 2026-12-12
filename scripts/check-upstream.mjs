@@ -10,7 +10,9 @@
 //   source_url + MCP endpoints          the page we verified against, and whether the endpoint is alive
 //   github.com/<o>/<r>                  latest release tag + last push (needs `gh`)
 //
-// Each probe is hashed and compared to scripts/upstream-snapshot.json.
+// Each probe is compared to scripts/upstream-snapshot.json. Docs and pages are only reported
+// when a line about orders, MCP, confirmation, paper mode or auth changes (scripts/lib/upstream.mjs);
+// repos on a new release (or a push, if they never release); dead links only the first time.
 //
 //   node scripts/check-upstream.mjs                 # diff against snapshot, exit 0
 //   node scripts/check-upstream.mjs --update        # diff, then write the new snapshot
@@ -25,6 +27,7 @@ import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { signalHash, pathsHash, contentChanged, alreadyDead, reportPush } from "./lib/upstream.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SNAP = join(ROOT, "scripts", "upstream-snapshot.json");
@@ -163,7 +166,7 @@ async function probeOnce({ url, kind }) {
     if (status !== 200) return { status };
     if (kind === "llms") {
       if (looksHtml(body) || /text\/html/i.test(ct)) return { status: 404, soft404: true };
-      return { status, hash: sha(body), bytes: body.length };
+      return { status, hash: sha(body), sig: signalHash(body), bytes: body.length };
     }
     if (kind === "openapi") {
       try {
@@ -172,6 +175,7 @@ async function probeOnce({ url, kind }) {
         return {
           status,
           hash: sha(body),
+          sig: pathsHash(j),
           bytes: body.length,
           version: j.info?.version,
           title: j.info?.title,
@@ -182,7 +186,7 @@ async function probeOnce({ url, kind }) {
       }
     }
     const text = normalizePage(body).replace(/\d+/g, "#");
-    return { status, hash: sha(text), bytes: text.length };
+    return { status, hash: sha(text), sig: signalHash(body), bytes: text.length };
   } catch (e) {
     return { error: e.name === "AbortError" ? "timeout" : String(e.cause?.code || e.message).slice(0, 60) };
   } finally {
@@ -272,7 +276,7 @@ const absent = (r) => r && (r.soft404 || r.status === 404 || r.status === 410);
 const blind = (r) => r && !present(r) && !absent(r);
 const lines = [];
 const counts = { changed: 0, appeared: 0, gone: 0, dead: 0, blind: 0, baseline: 0 };
-let blocked = 0, probed = 0, okSurfaces = 0;
+let blocked = 0, probed = 0, okSurfaces = 0, quiet = 0;
 for (const e of entries) for (const [k, r] of Object.entries(now[e.slug].probes)) { if (k.startsWith("page:") || k.startsWith("mcp:")) continue; probed++; if (present(r)) okSurfaces++; else if (r.status === 403 || r.status === 429) blocked++; }
 
 function note(tag, slug, msg) {
@@ -291,12 +295,14 @@ for (const e of entries) {
     const target = key.slice(kind.length + 1);
 
     if (kind === "mcp") {
+      if (alreadyDead(o)) continue;
       if (!r.alive && r.status !== undefined) note("dead", e.slug, `MCP endpoint answers ${r.status}: ${target}`);
       else if (r.error) note("dead", e.slug, `MCP endpoint unreachable (${r.error}): ${target}`);
       continue;
     }
     if (kind === "page" && !present(r)) {
       // Cited pages 403/429 bots routinely; only a hard 404/410 or DNS failure is worth a line.
+      if (alreadyDead(o)) continue;
       if (r.status === 404 || r.status === 410 || /ENOTFOUND/.test(r.error || "")) note("dead", e.slug, `cited page ${r.status ?? r.error}: ${target}`);
       continue;
     }
@@ -308,8 +314,9 @@ for (const e of entries) {
       note("gone", e.slug, `${kind} disappeared: ${target} (${r.status ?? r.error})`);
     } else if (blind(r) && present(o)) {
       note("blind", e.slug, `${kind} unreadable this run (${r.status ?? r.error}), was readable before: ${target}`);
-    } else if (present(r) && present(o) && r.hash !== o.hash && !(kind === "page" && r.bytes === o.bytes)) {
-      // (page, same byte count, different hash) is ad/widget churn, not an edit: skipped on purpose.
+    } else if (present(r) && present(o) && r.hash !== o.hash) {
+      // GitHub's own page chrome changes constantly; repos are watched by release/push below.
+      if (/^page:https:\/\/github\.com\//.test(key) || !contentChanged(o, r)) { quiet++; continue; }
       let d = `${kind} CHANGED: ${target} (${o.bytes} -> ${r.bytes} bytes)`;
       if (kind === "openapi") d += ` version ${o.version} -> ${r.version}, paths ${o.paths} -> ${r.paths}`;
       note("changed", e.slug, d);
@@ -321,7 +328,7 @@ for (const e of entries) {
     if (r.error) continue;
     if (r.archived && !o?.archived) note("gone", e.slug, `repo ARCHIVED: ${repo}`);
     if (o && r.tag && r.tag !== o.tag) note("changed", e.slug, `repo ${repo} release ${o.tag ?? "none"} -> ${r.tag}`);
-    else if (o && r.pushed && r.pushed !== o.pushed) note("changed", e.slug, `repo ${repo} pushed ${o.pushed} -> ${r.pushed}`);
+    else if (o && reportPush(r, o)) note("changed", e.slug, `repo ${repo} pushed ${o.pushed} -> ${r.pushed}`);
   }
 }
 
@@ -337,6 +344,7 @@ else console.log(`Diff vs snapshot from ${prev.generated}\n`);
 for (const l of lines) console.log(`${LABEL[l.tag]}  ${l.slug.padEnd(22)} ${l.msg}`);
 console.log(`\n${counts.changed} changed, ${counts.appeared} new, ${counts.gone} gone, ${counts.dead} dead, ${counts.blind} blind` + (prev ? "" : `, ${counts.baseline} baseline surfaces`));
 console.log(`coverage: ${okSurfaces} llms/openapi surfaces readable, ${blocked} blocked by bot walls (403/429, cannot be monitored), ${probed - okSurfaces - blocked} absent`);
+if (quiet) console.log(`ignored: ${quiet} edits that touched nothing about orders, MCP, auth or paper mode`);
 if (!lines.length && prev) console.log("nothing changed.");
 
 if (UPDATE) {

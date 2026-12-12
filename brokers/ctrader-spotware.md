@@ -10,7 +10,7 @@ confirm_step: unknown    # confirmation optional in local server settings or AI 
 auth: api-key            # remote uses per-account bearer token; local uses active cTrader session
 asset_classes: [forex, cfds]   # FX, indices, commodities, crypto CFDs, broker-dependent
 source_url: https://help.ctrader.com/ctrader-ai-agent-connect/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -30,11 +30,17 @@ This is the strongest MCP route in the FX/CFD cluster.
 Copy the MCP config snippet generated in cTrader (Desktop: Settings → MCP Server → tick "Enable MCP server"; Web: the remote MCP setup page) and paste it into Claude Code — the agent will write your MCP config itself.
 ```
 
+**Agent plugin (ChatGPT and Codex).** A third route, separate from the two MCP servers: it
+connects one trading account **read-only** and creates links to cTrader order forms, so you
+confirm every order in cTrader yourself. It cannot place orders. Claude.ai and ChatGPT are
+also listed as remote MCP clients.
+
 ## Trading scope
 
 Whatever your cTrader broker offers (FX, indices, commodities, crypto CFDs): place
-orders, manage pending orders, modify and close positions, plus account data and
-market analysis. Local server adds chart/workspace control.
+market, limit, stop and stop-limit orders, manage pending orders, modify and close positions, plus account data and
+market analysis. Local server adds chart and workspace control, indicators, desktop plugins, news and price alerts.
+Its settings have separate **Allow trading via MCP** and **Require confirmation for trading operations** boxes.
 
 ## Caveats
 
@@ -64,11 +70,13 @@ market analysis. Local server adds chart/workspace control.
 
 ## Skills repo
 
-**[spotware/ctrader-skills](https://github.com/spotware/ctrader-skills)** is first-party (Spotware's org): agent skills that teach an AI agent to drive the cTrader MCP servers correctly (units and encoding, workflows, named patterns for multi-step operations, five stdlib Python helper scripts). It is not an MCP server. 11 stars, last push 2026-08-21, not archived, license shown by GitHub as `NOASSERTION` (a license file exists but is not a standard SPDX one; read it before reuse). 2 `SKILL.md` files (`ctrader-cli`, `ctrader-mcp-servers`). The README carries an "early development" warning. Install with `npx skills add spotware/ctrader-skills` or as a Claude Code plugin. README read 2026-11-11.
+**[spotware/ctrader-skills](https://github.com/spotware/ctrader-skills)** is first-party (Spotware's org): agent skills that teach an AI agent to drive the cTrader MCP servers correctly (units and encoding, workflows, named patterns for multi-step operations, five stdlib Python helper scripts). It is not an MCP server. 14 stars, last push 2026-11-30, not archived, license shown by GitHub as `NOASSERTION` (a license file exists but is not a standard SPDX one; read it before reuse). 2 `SKILL.md` files (`ctrader-cli`, `ctrader-mcp-servers`). Install with `npx skills add spotware/ctrader-skills` or as a Claude Code plugin. README read 2026-12-12.
 
 Community: **[nawesan12/ctrader-mcp](https://github.com/nawesan12/ctrader-mcp)** (README read 2026-11-11, in Spanish; 0 stars, last push 2026-10-22, **no license**). A remote HTTP MCP server over the cTrader Open API, aimed at a **demo** account. It places market and limit orders, amends and closes positions. Guardrails per the README: SL and TP are mandatory, every order needs a written thesis, order size is computed server-side from a risk engine, `preview_order` shows size and risk without sending anything, and an amend can never increase size or risk. The README says integration against a real demo account was still being verified. **Caution:** needs your cTrader Open API client secret and access and refresh tokens, and it is a zero-star, unlicensed, single-author repo. The first-party route above is the better choice.
 
 ## Sources
+
+Re-read on 2026-12-12: the section index, FAQ, `llms-full.txt` (agent plugin, local and remote setup, skills) and the `ctrader-skills` README and file tree.
 
 Re-read on 2026-11-11:
 

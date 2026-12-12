@@ -10,7 +10,7 @@ confirm_step: tool-flow    # confirm=True per call plus env gates
 auth: oauth                # Saxo OpenAPI OAuth 2.0
 asset_classes: [stocks, forex, cfds, futures, options]
 source_url: https://www.developer.saxo/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -57,7 +57,7 @@ jgalea/saxo-mcp is read-only by design.
 
 READMEs read 2026-11-11; stars and last push as of that date. Not affiliated with Saxo Bank, all hold Saxo OpenAPI tokens, all are tiny and unvetted. We read READMEs, not source, so the gates below are the repos' own claims. The GitHub org search surfaced only unofficial repos; Saxo has no first-party MCP, skills or agent repo that we found.
 
-- [`sigvardt/saxo-bank-mcp`](https://github.com/sigvardt/saxo-bank-mcp): Python FastMCP, stdio or HTTP. SIM first, LIVE read-only only when explicitly configured (`SAXO_MCP_ENABLE_LIVE_READS=1`, separate LIVE token cache), and LIVE writes disabled by default. LIVE tooling is a precheck (`saxo_precheck_live_order`) that cannot place, change or cancel an order and sends `ManualOrder=false`. Ships 9 `SKILL.md` files (saxo-trading, saxo-safety-recovery and others). 0 stars, last push 2026-10-08, no license file. No license means no granted right to reuse it.
+- [`sigvardt/saxo-bank-mcp`](https://github.com/sigvardt/saxo-bank-mcp): Python FastMCP, stdio or HTTP. SIM first, LIVE read-only only when explicitly configured (`SAXO_MCP_ENABLE_LIVE_READS=1`, separate LIVE token cache), and LIVE writes disabled by default. It **can place LIVE orders** when enabled: `SAXO_MCP_ENABLE_LIVE_WRITES=I_UNDERSTAND_REAL_MONEY_RISK` plus an account allowlist, quantity and notional limits, a kill switch and a preview token with an exact approval statement. The statement is passed as a tool argument, so the model could supply it itself. Ships 9 `SKILL.md` files (saxo-trading, saxo-safety-recovery and others). 0 stars, last push 2026-12-10, no license file. No license means no granted right to reuse it.
 - [`SirAdlerBD/saxo-mcp`](https://github.com/SirAdlerBD/saxo-mcp): read-only by default; trading tools are not registered and the HTTP client refuses writes unless `SAXO_TRADING=enabled`. `SAXO_ENV=sim` default, and `live` is refused unless `SAXO_ALLOW_LIVE=1` is also set. 0 stars, last push 2026-09-16, MIT.
 - [`sajneb/saxo_mcp`](https://github.com/sajneb/saxo_mcp): Python, accounts, quotes, charts, order precheck, place and cancel. SIM default, live "opt-in"; no confirmation gate documented. 0 stars, last push 2026-09-03, no license file.
 - [`forsmark/saxo-cli`](https://github.com/forsmark/saxo-cli): Node/TypeScript agent-friendly CLI (not MCP). SIM default; mutating orders need both `SAXO_ENABLE_TRADING=I_ACCEPT_ORDER_RISK` and `--confirm-trading`. 0 stars, last push 2026-06-11, no license file.
@@ -65,6 +65,8 @@ READMEs read 2026-11-11; stars and last push as of that date. Not affiliated wit
 
 
 ## Sources
+
+Re-checked 2026-12-12: developer.saxo home page (no MCP mention), chongkwongsheng, jgalea and sigvardt READMEs, plus sigvardt tool registration and safety config source.
 
 Checked directly on 2026-11-11: READMEs and repo metadata of the repos in the section above via the GitHub API, plus `gh search repos` for "saxo" with mcp, cli, agent and skills.
 

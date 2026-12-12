@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: unknown            # no server exists
 asset_classes: []
 source_url: none found
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -42,7 +42,11 @@ None.
   Action for Betterment'. It is not a working integration.
 - Not a viable DIY-wrapper candidate: unlike Questrade, there is no public Betterment
   API to wrap.
-- The only third-party data route is Open Banking / account aggregators (Plaid, Tink,
+- Truthifi, a read-only aggregator, says on its own page
+  (<https://truthifi.com/providermcps/betterment-mcp>, read 2026-12-12) that it can connect a
+  Betterment account over MCP through Plaid, Yodlee or ByAllAccounts, and that no official
+  Betterment server exists. Not tested.
+- Other third-party data route: Open Banking / account aggregators (Plaid, Tink,
   TrueLayer) or BankSync's generic MCP server, which would surface read-only balances
   and transactions for a connected account. That is an aggregator product, not a
   Betterment MCP server, and should not be listed as one.
@@ -50,6 +54,8 @@ None.
   broker.
 
 ## Sources
+
+Re-checked 2026-12-12: the viasocket page (still a placeholder), the Truthifi Betterment page, a GitHub repository search for "betterment mcp" (0 results) and an MCP registry search for "betterment" (no results).
 
 Checked directly on 2026-11-11 (viasocket page still a placeholder with "Request a new Action for Betterment"; viasocket llms.txt no longer lists it):
 

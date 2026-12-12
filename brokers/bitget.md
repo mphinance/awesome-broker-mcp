@@ -6,11 +6,11 @@ trading: true
 server_type: local
 trading_via: official
 paper_mode: available    # --paper-trading flag; live is the default
-confirm_step: tool-flow  # high-risk ops require confirm: true; dryRun preview optional
+confirm_step: client-only  # ordinary orders execute immediately; only high-risk ops need confirm: true
 auth: api-key            # API key, secret and passphrase
 asset_classes: [crypto, futures]   # spot and futures; tokenized US stocks per Agent Hub README
 source_url: https://github.com/Bitget-AI/agent-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -18,7 +18,7 @@ confidence: high
 
 ## Overview
 
-Bitget publishes an official MCP server, `@bitget-ai/bitget-agent-mcp`, in the Bitget-AI GitHub organization (MIT, repo created 2026-05-29, last push 2026-09-01). It runs as a local stdio process on the Bitget Unified Trading Account (UTA v3) API: 89 operations exposed through 14 tools (12 intent verbs plus `discover` and `raw`) rather than one tool per endpoint. It is part of Bitget Agent Hub, which also ships a `bgc` CLI, an SDK and Markdown skills.
+Bitget publishes an official MCP server, `@bitget-ai/bitget-agent-mcp`, in the Bitget-AI GitHub organization (MIT, repo created 2026-05-29, last push 2026-09-01). It runs as a local stdio process on the Bitget Unified Trading Account (UTA v3) API: 89 operations exposed through 14 tools (12 intent verbs plus `discover` and `raw`) rather than one tool per endpoint (`--surface full` additionally emits one tool per endpoint). It is part of Bitget Agent Hub, which also ships a `bgc` CLI, an SDK and Markdown skills.
 
 ## How to connect
 
@@ -36,16 +36,18 @@ Spot, futures, account and funds management (including internal transfers), sub-
 
 - `--read-only` rejects every write (orders, transfers, cancels, withdrawals) before it reaches Bitget.
 - `--paper-trading` routes signed requests to Bitget Demo Trading with a separate demo API key. Mutually exclusive with `--read-only`.
-- High-risk operations require `confirm: true`; any write accepts `dryRun: true` for a no-network preview.
+- **Ordinary writes, including placing an order, execute immediately** (README). Only high-risk or irreversible operations (for example `cancelAll`, `withdraw`) require `confirm: true`. Any write accepts `dryRun: true` for a no-network preview, but nothing forces it.
 - Live trading is the default when neither flag is passed.
 
 ## Caveats
 
 - Not run or tool-listed by us; tool count is from the README. No hosted endpoint, so nothing to probe.
-- Terminal agents can use the sibling `Bitget-AI/agent-cli` (`bgc`) plus `Bitget-AI/agent-skill` (both MIT) instead of MCP. The hub repo `Bitget-AI/agent_hub` has 234 stars; the MCP repo itself had 1.
+- Terminal agents can use the sibling `Bitget-AI/agent-cli` (`bgc`) plus `Bitget-AI/agent-skill` (both MIT) instead of MCP. The hub repo `Bitget-AI/agent_hub` has 234 stars; the MCP repo itself had 2 (2026-12-12).
 - The MCP registry lists the server as `io.github.Bitget-AI/bitget-agent-mcp`. Community keyless price-only servers also exist; ignore them for trading.
 
 ## Sources
+
+Re-read 2026-12-12: the `agent-mcp` README (89 operations, 14 tools, flags, write-safety text) and the MCP registry entry.
 
 Checked directly on 2026-11-11:
 

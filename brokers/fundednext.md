@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth               # bearer OAuth flow, optional dashboard token
 asset_classes: []         # account data only, covered products not stated
 source_url: https://fundednext.com/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -22,7 +22,7 @@ FundedNext's own hosted MCP server for its prop-firm customers, documented on a 
 
 ## How to connect
 
-Page steps for Claude Desktop: Settings, Connectors (or MCP Servers on older versions), add the server URL `https://mcp.fundednext.com`, then click Allow when prompted. The page also lists Claude, ChatGPT, Cursor, Open Claw and "Others". Step 2 says to generate a one-time token under FundedNext dashboard, Connect with AI, "if required".
+Page steps for Claude Desktop: Settings, Connectors (or MCP Servers on older versions), add the server URL `https://mcp.fundednext.com`, then click Allow when prompted. The page also lists Claude, ChatGPT, Gemini (as of 2026-12-12), Cursor, Open Claw and "Others". Step 2 says to generate a one-time token under FundedNext dashboard, Connect with AI, "if required".
 
 Endpoint probe, 2026-11-11: unauthenticated JSON-RPC `initialize` to `https://mcp.fundednext.com` returns `401` with `www-authenticate: Bearer ... resource_metadata=".../.well-known/oauth-protected-resource"`. Live and gated.
 
@@ -46,3 +46,4 @@ None. The page: "The FundedNext connector can read your account information, but
 ## Sources
 
 Read directly on 2026-11-11: <https://fundednext.com/mcp>; endpoint probe of `https://mcp.fundednext.com`.
+Re-read and re-probed (401) 2026-12-12.

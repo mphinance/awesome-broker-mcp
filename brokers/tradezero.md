@@ -10,7 +10,7 @@ confirm_step: client-only   # no server-side preview token found
 auth: oauth
 asset_classes: [stocks, options]   # equity, option and multi-leg orders
 source_url: https://developer.tradezero.com/docs/documentation/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -93,7 +93,7 @@ charts, so you supply limit prices.
 
 ## Sources
 
-Checked directly on 2026-11-11:
+Checked directly on 2026-11-11 and 2026-12-12 (MCP page, changelog, endpoint 401 probe):
 
 - <https://developer.tradezero.com/docs/documentation/mcp> (tool list, setup, guardrails)
 - <https://developer.tradezero.com/docs/changelog> (MCP launch 2026-08-08)

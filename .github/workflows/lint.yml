@@ -48,6 +48,8 @@ jobs:
         # Badge/header counts are derived from entry frontmatter; this fails if they drift.
         # Fix locally with: node scripts/check-readme-stats.mjs --fix
         run: node scripts/check-readme-stats.mjs
+      - name: Upstream-watch noise filter tests
+        run: node --test scripts/test-upstream-signal.mjs
 
   chart:
     runs-on: ubuntu-latest

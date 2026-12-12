@@ -10,7 +10,7 @@ confirm_step: tool-flow   # live orders may need a security-session one-time cod
 auth: api-key             # API key and secret as HMAC headers
 asset_classes: []         # asset classes per tool not read
 source_url: https://github.com/tradernet-api/tradernet-mcp-claude
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -34,6 +34,7 @@ README says about 61 tools: quotes, portfolio, orders, news, alerts, watchlists,
 
 - README warns that every call runs against a real Tradernet account and recommends a dedicated test account.
 - README says Claude Desktop has no write-guard hook and tells the assistant to confirm with you before mutating tools. That is a prompt-level rule, not enforced by the server.
+- The server's own `initialize` instructions (2026-12-12) state: "No money-movement tools exist: there is no cash withdrawal/payout and no internal or account-to-account transfer". Order tools are still there.
 - Live orders "may also need" `orders_open_security_session` and `orders_confirm_security_session` (one-time code) before `orders_put`.
 
 ## Caveats
@@ -43,5 +44,7 @@ README says about 61 tools: quotes, portfolio, orders, news, alerts, watchlists,
 - Tool schemas and the unauthenticated behaviour of tool calls were not tested.
 
 ## Sources
+
+Re-checked 2026-12-12: README re-read (repo unchanged since 2026-08-05), unauthenticated `initialize` probe returned `200`.
 
 Read directly on 2026-11-11: <https://github.com/tradernet-api/tradernet-mcp-claude>, <https://tradernet.com/tradernet-api/mcp> (title and index only), GitHub org `tradernet-api`; initialize probe of `https://tradernet.com/mcp/tn`.

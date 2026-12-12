@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: unknown              # no MCP server, no public API
 asset_classes: []
 source_url: none found
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -51,9 +51,9 @@ None.
 
 ## Sources
 
-Checked directly on 2026-07-16 and re-checked 2026-11-11:
+Checked directly on 2026-07-16, re-checked 2026-11-11 and 2026-12-12 (stash.com/llms.txt, alash3al README, GitHub search):
 
-- <https://github.com/alash3al/stash> (GitHub API 2026-11-11: still a different product, an agent memory layer, Apache-2.0, last push 2026-06-14)
+- <https://github.com/alash3al/stash> (GitHub API 2026-11-11: still a different product, an agent memory layer, Apache-2.0, last push 2026-11-28; its README now promotes a hosted `usestash.io/mcp`, also unrelated to the broker)
 - <https://www.stash.com/llms.txt> (read 2026-11-11: lists Invest, Bank, Retire, pricing and security pages; no developer API and no MCP mention)
 
 The other collision repos listed in Caveats were not re-read this session.

@@ -10,7 +10,7 @@ confirm_step: tool-flow  # preview then separate confirm, 2 min expiry
 auth: api-key            # API key plus custom API password
 asset_classes: [cfds, forex, crypto]   # CFD broker; forex, crypto, commodities, indices
 source_url: https://github.com/capital-com-sv/capital-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -35,19 +35,22 @@ The product page states 38 tools in 7 categories plus 7 guided workflows (market
 ## Safety / guardrails
 
 - Two-phase execution: preview, then separate confirm. Previews expire after two minutes. Market orders execute on confirm; limit and stop working orders fill automatically later with no second confirmation.
+- The `confirm=true` requirement on execute can be switched off: `CAP_REQUIRE_EXPLICIT_CONFIRM` defaults to `true` (README). `CAP_DRY_RUN=true` blocks all executions.
 - Config controls: `CAP_ALLOW_TRADING` (README says trading is on by default), market allowlist (`CAP_ALLOWED_EPICS`), size limits, daily order caps. These do not change the API key's permissions.
 - Switching to live means changing the environment setting and restarting.
 - Execution-only; Capital.com disclaims liability for third-party AI behaviour.
 
 ## Caveats
 
-- Repo: 9 stars, last push 2026-10-02, not archived. Tools not enumerated from source; the count is the vendor's claim.
+- Repo: 10 stars (2026-12-12), last push 2026-10-02, not archived. Tools not enumerated from source; the count is the vendor's claim.
 - The 2-phase confirm is implemented in the server per the README, but trade enablement defaults to on, so check your config before going live.
 - Several unrelated PyPI packages are named `capital-com-mcp-server`; they are not official. Use only the repo above.
 - Region and eligibility are not defined on the product page. The press release (Capital Com MENA Securities Trading LLC) covers UAE and MENA clients.
 - Minimum live deposit per the product page: 10 USD, EUR or GBP by card.
 
 ## Sources
+
+Re-read on 2026-12-12: the repo README and the product page (38 tools; the page says 7 categories, the README 6). The MENA press release was not re-read.
 
 Read directly on 2026-11-11:
 

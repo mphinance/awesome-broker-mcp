@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth                # Dashboard server
 asset_classes: []          # diagnostics and analytics only
 source_url: https://plaid.com/docs/resources/mcp/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -49,8 +49,8 @@ None.
 - A community server (mcp-server-plaid on PyPI, arjabbar/plaidmcp) also appeared in
   results and is distinct from the official ones. I did not verify it; do not conflate
   it with Plaid's first-party offering.
-- The toolkit repo (github.com/plaid/ai-coding-toolkit, MIT, 31 stars, last push
-  2026-10-15) was fetched on 2026-11-11: its `/sandbox` directory holds the local MCP
+- The toolkit repo (github.com/plaid/ai-coding-toolkit, MIT, 35 stars, latest main
+  commit 2026-10-15) was re-read on 2026-12-12: its `/sandbox` directory holds the local MCP
   server (mock data, Sandbox access tokens, webhook simulation). Its README also links
   a Plaid CLI for reading your own financial data from a terminal; that CLI was not
   checked here and is not an MCP server.
@@ -60,6 +60,8 @@ None.
   involved is read-only.
 
 ## Sources
+
+Re-checked 2026-12-12 (docs page, llms.txt MCP entries, toolkit README): still two servers, the same five Dashboard tools, nothing that moves money.
 
 Checked directly on 2026-11-11 (docs page re-read: Dashboard server still Streamable HTTP, token endpoint production.plaid.com/oauth/token, client_credentials grant, access tokens expire after 15 minutes, Production-only; earlier note follows: docs page re-read: still exactly two servers, Dashboard tools unchanged at the five listed, scope `mcp:dashboard`; plaid.com/llms.txt scanned for MCP/agent entries, nothing new that is an MCP server):
 

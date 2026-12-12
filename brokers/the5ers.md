@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: unknown               # signed-in trader; sign-in flow not exercised
 asset_classes: []           # prop-account data; asset classes not named
 source_url: https://the5ers.com/the5ers-mcp/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -24,7 +24,7 @@ The5ers' own hosted, read-only MCP server for its prop-trading customers, docume
 
 Claude: Settings, Customize, Connectors, Add, Add Custom Connector. Name `the5ers-mcp`, URL `https://mcp.the5ers.com/mcp`. The page also covers ChatGPT, VS Code, Cursor and other tools, and says some AI tools need a paid plan. It recommends "Always Allow" on the read-only tools.
 
-Endpoint probe, 2026-11-11: an unauthenticated JSON-RPC `initialize` to `https://mcp.the5ers.com/mcp` returned `200` with server name `mcp-gw` and instructions beginning "Read-only access to the signed-in trader's own prop-trading accounts." The handshake is open; data calls are for a signed-in trader (sign-in flow not exercised).
+Endpoint probe, 2026-12-12: an unauthenticated JSON-RPC `initialize` to `https://mcp.the5ers.com/mcp` returned `200` with server name `mcp-gw` and instructions beginning "Read-only access to the signed-in trader's own The5ers prop-trading accounts." The handshake is open; data calls are for a signed-in trader (sign-in flow not exercised).
 
 ## Trading scope
 
@@ -42,5 +42,7 @@ None. Documented read areas: accounts and health, account overview and balance/e
 - Accounts are prop-firm evaluation or funded accounts; this is not a route to place orders at any broker.
 
 ## Sources
+
+Re-checked 2026-12-12: the page and an initialize probe.
 
 Read directly on 2026-11-11: <https://the5ers.com/the5ers-mcp/>; initialize probe of `https://mcp.the5ers.com/mcp`.

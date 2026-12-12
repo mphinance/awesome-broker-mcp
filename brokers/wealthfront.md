@@ -1,58 +1,67 @@
 ---
 name: Wealthfront
 region: US
-status: none
-trading: false
-server_type: n/a
+status: official
+trading: false             # see Caveats: an allocation-proposal tool is unverified
+server_type: remote
 trading_via: none
 paper_mode: unknown
 confirm_step: n/a
-auth: unknown               # no MCP server exists
-asset_classes: []
-source_url: none found
-last_verified: 2026-11-11
-confidence: high
+auth: oauth                 # you generate your own OAuth client ID on Wealthfront's setup page
+asset_classes: []           # cash and investing accounts; holdings classes not enumerated
+source_url: https://eng.wealthfront.com/2026/11/02/learnings-from-building-our-public-mcp-server/
+last_verified: 2026-12-12
+confidence: medium
 ---
 
 # Wealthfront
 
 ## Overview
 
-No MCP server exists for Wealthfront. A GitHub search for 'wealthfront mcp' returns 0
-results, and Wealthfront has no public API (API trackers list 0 public APIs; its REST
-API is internal, consumed only by its own iOS/Android apps). As a robo-advisor
-Wealthfront is also a structurally poor fit for agent-driven trading — the product
-manages allocation itself. Read-only balance/holdings data is reachable via generic
-aggregator MCP servers only.
+Wealthfront now has its **own public MCP server**, described on its engineering blog
+(2026-11-02). Clients connect Wealthfront accounts to a compatible AI application to ask
+about cash and investing accounts (balances, holdings, tax lots). Earlier versions of this
+page said no MCP server exists; that is out of date.
 
 ## How to connect
 
-Nothing to connect. See Overview — no MCP route was found.
+Remote, Streamable HTTP (protocol 2025-11-25). Log in to Wealthfront, use its setup page to
+generate an OAuth client ID for a supported AI platform, then complete the OAuth login
+(username, password, MFA). No Dynamic Client Registration or Client ID Metadata Documents at
+launch. The blog does not print the endpoint URL or list the supported platforms; follow
+Wealthfront's
+[help center article](https://support.wealthfront.com/hc/en-us/articles/53444466225940-How-can-I-use-Wealthfront-s-MCP-server-with-an-AI-app).
 
 ## Trading scope
 
-None.
+No order tool found. The blog shows a truncated tool list (`get_accounts`,
+`finance_account_details`), both annotated read-only, and says tool calls have per-tool
+scope enforcement.
 
 ## Caveats
 
-- GitHub search for 'wealthfront mcp' returned an explicit 0 results.
-- No public API — not a viable DIY-wrapper candidate.
-- FALSE POSITIVE TO AVOID: viasocket publishes a page titled 'MCP Server for
-  Wealthfront' that ranks in search. On inspection it is an auto-generated placeholder
-  — no actions or triggers listed, no API key or auth documented, and a 'Request a new
-  Action for Wealthfront' button indicating nothing has been built. It is not a
-  working integration and should not be listed as one.
-- AGGREGATOR ROUTE (read-only, cannot trade): Truthifi's MCP server explicitly lists
-  Wealthfront among supported providers via Plaid/Yodlee-class aggregation, connected
-  through Claude Settings → Connectors → Add MCP Server with OAuth. It is read-only by
-  architecture — no trade execution.
-- Robo-advisor model means even a hypothetical API would be unlikely to expose
-  discretionary order placement.
+- **Possibly more than read-only.** A second help center article is titled "How do I adjust
+  my Wealthfront Portfolio's target weights using Wealthfront's MCP?"
+  ([link](https://support.wealthfront.com/hc/en-us/articles/53444547143316-How-do-I-adjust-my-Wealthfront-Portfolio-s-target-weights-using-Wealthfront-s-MCP)).
+  The help center returned 403 to our automated fetch, so we have **not read it**. If the
+  server drafts allocation changes that you approve in Wealthfront, this entry should become
+  `trading: draft-only`. Open it in a browser before relying on the `false` above.
+- The full tool list was not published in what we read, and we did not connect to the server.
+- Wealthfront's disclosure: once data is shared with a third-party AI platform, that
+  platform's terms govern it, and Wealthfront is not responsible for losses from AI-generated
+  decisions.
+- No public trading API was found in the earlier check; not a DIY-wrapper candidate.
+- The [viasocket "MCP Server for Wealthfront"](https://viasocket.com/mcp/wealthfront) page is
+  a third-party placeholder ("Request a new Action for Wealthfront"), not Wealthfront's server.
+- Aggregator route (read-only): Truthifi lists Wealthfront among supported providers
+  (checked 2026-11-11).
 
 ## Sources
 
-Checked directly on 2026-11-11 (viasocket page still a placeholder with "Request a new Action for Wealthfront"; Truthifi hub still lists Wealthfront):
+Read directly on 2026-12-12:
 
-- <https://github.com/search?q=wealthfront+mcp&type=repositories>
+- <https://eng.wealthfront.com/2026/11/02/learnings-from-building-our-public-mcp-server/>
 - <https://viasocket.com/mcp/wealthfront>
-- <https://truthifi.com/connect-hubs/claude-finance>
+
+Not readable (403): the two help center articles linked above. Read 2026-11-11:
+<https://truthifi.com/connect-hubs/claude-finance>.

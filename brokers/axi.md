@@ -10,7 +10,7 @@ confirm_step: unknown    # page says user approval required, server vs client en
 auth: oauth              # Axi browser sign-in; API key for Claude Desktop via onboarding team
 asset_classes: [forex, cfds]   # MT5 accounts, forex and CFD broker
 source_url: https://www.axi.com/int/trading-platforms/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -49,6 +49,8 @@ MT5 accounts only. Tools described on the page (names not published): account ov
 - No tool names or tool count published; the tool list above is the page's prose.
 
 ## Sources
+
+Re-read 2026-12-12: the product page (same URL, tool descriptions, approval wording and demo/live support). Unauthenticated `initialize` on `https://mcp.axi.com/mcp` still returns 401.
 
 Read directly on 2026-11-11:
 

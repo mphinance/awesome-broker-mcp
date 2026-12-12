@@ -10,7 +10,7 @@ confirm_step: client-only   # no confirmation step documented
 auth: api-key
 asset_classes: [forex, crypto, stocks]   # also metals, indices, energies on MT5
 source_url: https://github.com/xbtfx/xbtfx-mcp-server
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -30,20 +30,22 @@ Auth: an account-bound API key from `console.xbtfx.com`. The README says the API
 
 ## Trading scope
 
-Tools listed in the README: `get_auth_status`, `get_account`, `get_positions`, `get_orders`, `get_history`, `get_symbols` (400+), `get_symbol`, `get_quote` (max 20 symbols); and trading tools `trade`, `close_position`, `modify_position`, `close_by`, `reverse_position`, `close_all`, `close_symbol`. Tool list is from the README, not from the source's tool registration.
+Tools listed in the README: `get_auth_status`, `get_account`, `get_positions`, `get_orders`, `get_history`, `get_symbols` (400+), `get_symbol`, `get_quote` (max 20 symbols); and ten trading tools: `trade` (market order), `place_order`, `modify_order`, `cancel_order` (pending limit and stop orders), `close_position`, `modify_position`, `close_by`, `reverse_position`, `close_all`, `close_symbol`. That is 18 tools, read from the `server.tool` registrations in `src/index.ts` on 2026-12-12. The README and the docs.xbtfx.com MCP page still omit the three pending-order tools, which were added in the 2026-06-19 commit (package 1.2.0, the latest on npm).
 
 ## Safety / guardrails
 
-- No confirmation step documented in the README; `close_all` and `reverse_position` are single calls.
-- `get_auth_status` reports key permissions, which suggests scoped keys, but the scopes are not documented in the README.
+- No server-side confirmation step in the source. Some tool descriptions (`trade`, `place_order`, `close_all`, `close_symbol`) ask the model to confirm with the user first, which nothing enforces; `close_all` and `reverse_position` are single calls.
+- `get_auth_status` reports key permissions; the Trading API authentication page shows an example with `trade` and `read`. How to create a read-only key was not checked.
 - Press coverage says the company advises testing read functions first and using limited exposure.
 
 ## Caveats
 
-- Repo: 0 stars, last push 2026-09-25, MIT. Tool registration not verified against source.
+- Repo: 0 stars, last push 2026-09-25, MIT.
 - Live key example in docs; start with small size.
 - Press detail (no API fee, Skills Hub) comes from promotional releases, not opened here.
 
 ## Sources
 
 Read directly on 2026-11-11: <https://github.com/xbtfx/xbtfx-mcp-server> (README and org metadata via the GitHub API)
+
+Re-read 2026-12-12: the same repo (README, `src/index.ts`), <https://docs.xbtfx.com/ai/mcp-server/>, <https://docs.xbtfx.com/trading-api/authentication/>, <https://registry.npmjs.org/@xbtfx/mcp-trading>.

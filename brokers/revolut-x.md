@@ -10,7 +10,7 @@ confirm_step: client-only  # skill text asks for confirmation, not enforced
 auth: api-key              # API key with Ed25519 request signing
 asset_classes: [crypto]
 source_url: https://github.com/revolut-engineering/revolut-agent-skills
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-Revolut publishes official agent skills for Revolut X, its crypto exchange, in `revolut-engineering/revolut-agent-skills` (9 stars, created 2026-03-27, last push 2026-05-15). The README calls it a technical preview. There is no MCP server: seven `SKILL.md` skills teach an agent to call the Revolut X API. No license file was detected.
+Revolut publishes official agent skills for Revolut X, its crypto exchange, in `revolut-engineering/revolut-agent-skills` (10 stars, created 2026-03-27, last push 2026-05-15). The README calls it a technical preview. There is no MCP server: seven `SKILL.md` skills teach an agent to call the Revolut X API. No license file was detected.
 
 ## How to connect
 
@@ -39,10 +39,12 @@ The orders skill instructs the agent never to place or cancel without explicit u
 ## Caveats
 
 - Skills only; nothing hosted to probe.
-- Technical preview, last pushed 2026-05-15. No paper mode found.
+- Technical preview, last pushed 2026-05-15. No paper mode found: the README recommends testing in the "Revolut Sandbox environment", but the auth skill gives only the production base URL (`https://revx.revolut.com/api/1.0`) and no Revolut X sandbox is described there.
 - Revolut also has a Revolut Business API; community MCP servers for that are a separate, non-trading-venue product.
 
 ## Sources
+
+Re-checked 2026-12-12: README, repo metadata, auth and orders `SKILL.md`.
 
 Checked directly on 2026-11-11:
 

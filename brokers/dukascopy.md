@@ -9,8 +9,8 @@ paper_mode: default      # JForex demo only, live not yet published
 confirm_step: unknown    # no confirmation behaviour documented
 auth: oauth              # Dukascopy login window
 asset_classes: []        # not stated; JForex accounts
-source_url: https://ai.dukascopy.com/
-last_verified: 2026-11-11
+source_url: https://ai.dukascopy.com/mcp
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -18,7 +18,7 @@ confidence: medium
 
 ## Overview
 
-Dukascopy Bank's hosted MCP server for JForex accounts, on Dukascopy's own `ai.dukascopy.com` site. Today it supports JForex **demo** accounts only. Live trading is listed as "summer-autumn 2026" and no live endpoint is published. Dukascopy calls it "an experimental prototype".
+Dukascopy Bank's hosted MCP server for JForex accounts, on Dukascopy's own `ai.dukascopy.com` site. Today it supports JForex **demo** accounts only. Live trading is listed as "coming soon" (the earlier "summer-autumn 2026" date is gone) and no live endpoint is published. The front page at `ai.dukascopy.com` now leads with a built-in JForex AI assistant for building strategies, which is not MCP. Dukascopy calls it "an experimental prototype".
 
 ## How to connect
 
@@ -46,4 +46,4 @@ Described capabilities (tool names not published): account balance and exposure,
 
 ## Sources
 
-Read directly on 2026-11-11: <https://ai.dukascopy.com/>
+Read directly on 2026-12-12: <https://ai.dukascopy.com/mcp>, <https://ai.dukascopy.com/>; `demo-mcp.dukascopy.com/mcp` still returns 401.
