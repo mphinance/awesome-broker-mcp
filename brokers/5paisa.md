@@ -10,7 +10,7 @@ confirm_step: unknown      # no confirmation step described
 auth: api-key              # XStream API credentials + TOTP
 asset_classes: [stocks]
 source_url: https://5paisa.com/technology/mcp-ai-trading-assistant
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: low
 ---
 
@@ -40,6 +40,8 @@ Credentials stay local, API calls are encrypted, and the page says actions (orde
 - The product page has only a 2026 copyright year; the 2025-06-17 date is from the forum announcement.
 
 ## Sources
+
+Re-read 2026-12-12: the product page (no change to the claims above; setup guides not opened, the forum announcement not re-read).
 
 Checked directly on 2026-11-11:
 

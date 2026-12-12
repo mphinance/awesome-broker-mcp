@@ -22,6 +22,7 @@
     "llms:https://alpaca.markets/llms.txt": {
      "status": 200,
      "hash": "e47ea5b229d8de96",
+     "sig": "8930f592bbf9c811",
      "bytes": 8144
     },
     "llms:https://alpaca.markets/llms-full.txt": {
@@ -51,6 +52,7 @@
     "llms:https://docs.alpaca.markets/llms.txt": {
      "status": 200,
      "hash": "fecff78ac31f2276",
+     "sig": "9b5aee4d58a0ed7b",
      "bytes": 195837
     },
     "llms:https://docs.alpaca.markets/llms-full.txt": {
@@ -64,6 +66,7 @@
     "page:https://alpaca.markets/mcp-server": {
      "status": 200,
      "hash": "066177ad36e538e3",
+     "sig": "5ea224788cbaa555",
      "bytes": 5560
     }
    },
@@ -123,12 +126,14 @@
    "probes": {
     "page:https://www.angelone.in/news/market-updates/what-s-changing-in-angel-one-s-smartapi-access-from-april-1-2026": {
      "status": 200,
-     "hash": "e5a4db33572d5bf0",
-     "bytes": 16814
+     "hash": "853e7be1a5b981cf",
+     "sig": "51eaf4cb536f9667",
+     "bytes": 16956
     },
     "llms:https://www.angelone.in/llms.txt": {
      "status": 200,
      "hash": "37de0d70d7a53dbf",
+     "sig": "7c5336e33d494927",
      "bytes": 15793
     },
     "llms:https://www.angelone.in/llms-full.txt": {
@@ -139,8 +144,9 @@
     },
     "page:https://github.com/bhavesh0009/angel-one-mcp-server": {
      "status": 200,
-     "hash": "160fb807bd4b6646",
-     "bytes": 6320
+     "hash": "20c5280eec80f092",
+     "sig": "994aa2296c6cb678",
+     "bytes": 6338
     }
    },
    "repos": {
@@ -159,8 +165,9 @@
     },
     "llms:https://viasocket.com/llms.txt": {
      "status": 200,
-     "hash": "ad26ca35fbd0375f",
-     "bytes": 6361
+     "hash": "45a5f2eef6c297da",
+     "sig": "17d3ca97587d5bd1",
+     "bytes": 6921
     },
     "llms:https://viasocket.com/llms-full.txt": {
      "status": 404
@@ -178,8 +185,9 @@
    "probes": {
     "page:https://github.com/TermiX-official/binance-mcp": {
      "status": 200,
-     "hash": "3b2f0142b2c3c15a",
-     "bytes": 10279
+     "hash": "9b95b34c5fc8e251",
+     "sig": "3dc6f026893b1d0d",
+     "bytes": 10297
     }
    },
    "repos": {
@@ -189,12 +197,12 @@
      "tag": null
     },
     "binance/binance-skills-hub": {
-     "pushed": "2026-10-26",
+     "pushed": "2026-12-04",
      "archived": false,
      "tag": null
     },
     "binance/binance-cli": {
-     "pushed": "2026-11-06",
+     "pushed": "2026-11-18",
      "archived": false,
      "tag": "v2.3.0"
     }
@@ -218,6 +226,7 @@
     "page:https://github.com/bybit-exchange/trading-mcp": {
      "status": 200,
      "hash": "8369f4d536dc93d2",
+     "sig": "fc0e276d6d369dad",
      "bytes": 25021
     }
    },
@@ -262,11 +271,13 @@
     "page:https://docs.cdp.coinbase.com/cdp-cli/skill.md": {
      "status": 200,
      "hash": "e0db21cf43113e49",
+     "sig": "62bbaf8b46a74f2f",
      "bytes": 4757
     },
     "page:https://docs.cdp.coinbase.com/coinbase-for-agents/skill.md": {
      "status": 200,
      "hash": "d6b3db4cb85e5b08",
+     "sig": "176868a8038c001b",
      "bytes": 50807
     },
     "mcp:https://docs.cdp.coinbase.com/get-started/tools/cdp-cli-mcp": {
@@ -276,21 +287,25 @@
     "page:https://docs.cdp.coinbase.com/llms.txt": {
      "status": 200,
      "hash": "46390d5d92dbf530",
+     "sig": "58869d281953a63c",
      "bytes": 59695
     },
     "page:https://agents.coinbase.com/.well-known/oauth-protected-resource": {
      "status": 200,
      "hash": "1a7b4cb651dc8e0c",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 595
     },
     "llms:https://docs.cdp.coinbase.com/llms.txt": {
      "status": 200,
      "hash": "f681079011bf2fa0",
+     "sig": "58869d281953a63c",
      "bytes": 59954
     },
     "llms:https://docs.cdp.coinbase.com/llms-full.txt": {
      "status": 200,
      "hash": "1a331a2810101000",
+     "sig": "df0e688c5ed0e403",
      "bytes": 11760476
     },
     "openapi:https://docs.cdp.coinbase.com/openapi.json": {
@@ -308,6 +323,7 @@
     "page:https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp": {
      "status": 200,
      "hash": "edb2fafadc484203",
+     "sig": "d8c1fe6a386e4b16",
      "bytes": 432375
     }
    },
@@ -360,6 +376,7 @@
     "llms:https://crypto.com/llms.txt": {
      "status": 200,
      "hash": "08f83a9ae234103f",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 2610
     },
     "llms:https://crypto.com/llms-full.txt": {
@@ -371,6 +388,7 @@
     "page:https://mcp.crypto.com/docs/getting-started": {
      "status": 200,
      "hash": "df05f0d32adf6b8c",
+     "sig": "70b8cae950b8ff0c",
      "bytes": 3298
     }
    },
@@ -391,23 +409,27 @@
    "probes": {
     "page:https://help.ctrader.com/ctrader-ai-agent-connect/": {
      "status": 200,
-     "hash": "fc698e541153154c",
-     "bytes": 4021
+     "hash": "8f20df3f681f38da",
+     "sig": "7a6a034e80bc797e",
+     "bytes": 4173
     },
     "page:https://help.ctrader.com/llms.txt": {
      "status": 200,
      "hash": "3d267838a3346731",
+     "sig": "3fecd34f3f4ef0fc",
      "bytes": 5231
     },
     "page:https://help.ctrader.com/ctrader-ai-agent-connect/llms-full.txt": {
      "status": 200,
-     "hash": "905430392ca854f9",
-     "bytes": 93140
+     "hash": "6ca6b0ac80ac95d7",
+     "sig": "c77ea95ecae88d88",
+     "bytes": 106112
     },
     "page:https://help.ctrader.com/ctrader-ai-agent-connect/faq/": {
      "status": 200,
-     "hash": "349a25d06d6fe196",
-     "bytes": 5236
+     "hash": "3e96b812d81c9650",
+     "sig": "a15fb7e66dedf5d0",
+     "bytes": 6674
     },
     "mcp:https://help.ctrader.com/ctrader-ai-agent-connect/remote-mcp/": {
      "status": 200,
@@ -428,12 +450,14 @@
     "llms:https://help.ctrader.com/llms.txt": {
      "status": 200,
      "hash": "7cf590c526532baa",
+     "sig": "3fecd34f3f4ef0fc",
      "bytes": 5244
     },
     "llms:https://help.ctrader.com/llms-full.txt": {
      "status": 200,
-     "hash": "eb6276378554dfe7",
-     "bytes": 4120
+     "hash": "9225bf8bc4762953",
+     "sig": "ca28f678a3fa8452",
+     "bytes": 4122
     },
     "openapi:https://help.ctrader.com/openapi.json": {
      "status": 404
@@ -441,6 +465,7 @@
     "llms:https://ctrader.com/llms.txt": {
      "status": 200,
      "hash": "88444f6b1a5708e9",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 166
     },
     "llms:https://ctrader.com/llms-full.txt": {
@@ -452,6 +477,7 @@
     "llms:https://mcp.spotware.com/llms.txt": {
      "status": 200,
      "hash": "83b9d59318a98610",
+     "sig": "0c70154f949e744f",
      "bytes": 464
     },
     "llms:https://mcp.spotware.com/llms-full.txt": {
@@ -474,9 +500,9 @@
    },
    "repos": {
     "spotware/ctrader-skills": {
-     "pushed": "2026-08-21",
+     "pushed": "2026-11-30",
      "archived": false,
-     "tag": "v0.1.1"
+     "tag": null
     },
     "nawesan12/ctrader-mcp": {
      "pushed": "2026-10-22",
@@ -489,8 +515,9 @@
    "probes": {
     "page:https://github.com/jaenster/degiro-mcp": {
      "status": 200,
-     "hash": "321b4991e4d496a6",
-     "bytes": 6811
+     "hash": "ddd83e4a8c3a3a42",
+     "sig": "f81853ee1e47aa3d",
+     "bytes": 6829
     }
    },
    "repos": {
@@ -514,12 +541,14 @@
     },
     "page:https://fxnewsgroup.com/forex-news/retail-forex/deriv-launches-tradersview-ai-based-market-intelligence-platform/": {
      "status": 200,
-     "hash": "6cf39c307eacac10",
-     "bytes": 7695
+     "hash": "8c1181acedb6c9f3",
+     "sig": "3c658aa42b13285a",
+     "bytes": 7765
     },
     "llms:https://tradersview.deriv.com/llms.txt": {
      "status": 200,
      "hash": "07565564fd3cd934",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 8306
     },
     "llms:https://tradersview.deriv.com/llms-full.txt": {
@@ -548,13 +577,14 @@
     },
     "page:https://tradersview.deriv.com/": {
      "status": 200,
-     "hash": "b233f918ad420969",
-     "bytes": 5134
+     "hash": "6d833982e1f8070f",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 5020
     }
    },
    "repos": {
     "deriv-com/deriv-api-plugin": {
-     "pushed": "2026-11-06",
+     "pushed": "2026-12-10",
      "archived": false,
      "tag": "v1.0.14"
     },
@@ -580,31 +610,37 @@
     "page:https://builders.etoro.com/openapi.json": {
      "status": 200,
      "hash": "3ccdbfc14bf26ab9",
+     "sig": "ef4be79b6c821b65",
      "bytes": 1145953
     },
     "page:https://builders.etoro.com/products/agent-portfolios": {
      "status": 200,
-     "hash": "295c8763a0092db8",
-     "bytes": 8325
+     "hash": "daea54394e3c19a7",
+     "sig": "4ff1932c4ac74f45",
+     "bytes": 8366
     },
     "page:https://www.etoro.com/news-and-analysis/etoro-updates/agent-portfolios-let-your-ai-agent-trade-for-you/": {
      "status": 200,
-     "hash": "68fc2a4851357791",
-     "bytes": 10876
+     "hash": "f427d44a88c61e6b",
+     "sig": "18a22b7af0b98460",
+     "bytes": 10867
     },
     "llms:https://builders.etoro.com/llms.txt": {
      "status": 200,
-     "hash": "434827d938d159c5",
+     "hash": "8af90d4821af9195",
+     "sig": "17edc4f8cdbe9be1",
      "bytes": 9604
     },
     "llms:https://builders.etoro.com/llms-full.txt": {
      "status": 200,
-     "hash": "4981083031c7eefb",
+     "hash": "6fb179beb81a4442",
+     "sig": "f7b1df4521a9ceff",
      "bytes": 110470
     },
     "openapi:https://builders.etoro.com/openapi.json": {
      "status": 200,
      "hash": "549e77e8f37dc167",
+     "sig": "ff2f839a4b58d26b",
      "bytes": 1832832,
      "version": "v1.400.0",
      "title": "etoro Api",
@@ -630,8 +666,9 @@
     },
     "page:https://builders.etoro.com/tools/mcp": {
      "status": 200,
-     "hash": "c5f8476b809b352f",
-     "bytes": 9500
+     "hash": "bd2de42bedeb7d07",
+     "sig": "3919f96391e7f3eb",
+     "bytes": 9319
     }
    },
    "repos": {
@@ -661,8 +698,9 @@
    "probes": {
     "page:https://github.com/davdunc/mcp_etrade": {
      "status": 200,
-     "hash": "1da538d17521195d",
-     "bytes": 7867
+     "hash": "82f1dac39858b182",
+     "sig": "8ed139866338eec8",
+     "bytes": 7885
     }
    },
    "repos": {
@@ -677,12 +715,12 @@
      "tag": null
     },
     "sblattj/etrade-mcp": {
-     "pushed": "2026-11-11",
+     "pushed": "2026-11-29",
      "archived": false,
      "tag": "v1.0.2"
     },
     "chrisguidry/etrade-mcp": {
-     "pushed": "2026-11-06",
+     "pushed": "2026-12-12",
      "archived": false,
      "tag": null
     }
@@ -695,13 +733,15 @@
     },
     "llms:https://snaptrade.com/llms.txt": {
      "status": 200,
-     "hash": "d660baf740185aa7",
-     "bytes": 21934
+     "hash": "43e9bbf7f3049df4",
+     "sig": "3b5de9f50e291f7d",
+     "bytes": 23425
     },
     "llms:https://snaptrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "b8d6c64932c6778f",
-     "bytes": 27123
+     "hash": "b01ac71845ad3205",
+     "sig": "ada6d306b3981376",
+     "bytes": 30813
     },
     "openapi:https://snaptrade.com/openapi.json": {
      "status": 404
@@ -720,7 +760,7 @@
      "tag": null
     },
     "jaketuring999/fidelity-mcp": {
-     "pushed": "2026-10-14",
+     "pushed": "2026-12-04",
      "archived": false,
      "tag": "v0.0.1"
     },
@@ -735,8 +775,9 @@
    "probes": {
     "page:https://github.com/morettimarco/fineco-mcp": {
      "status": 200,
-     "hash": "e256db365c283110",
-     "bytes": 6819
+     "hash": "6106eb1b7aad9d77",
+     "sig": "a58f0cc2c75a5165",
+     "bytes": 6837
     }
    },
    "repos": {
@@ -746,7 +787,7 @@
      "tag": null
     },
     "rock3r/fineco-helper": {
-     "pushed": "2026-10-15",
+     "pushed": "2026-12-01",
      "archived": false,
      "tag": null
     }
@@ -771,6 +812,7 @@
     "page:https://developer.gemini.com/agentic/agentic": {
      "status": 200,
      "hash": "e3b0c44298fc1c14",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 0
     },
     "mcp:https://api.gemini.com/mcp": {
@@ -788,16 +830,19 @@
     "page:https://www.gemini.com/blog/introducing-agentic-trading-on-gemini-the-future-of-crypto-is-autonomous": {
      "status": 200,
      "hash": "23208f557b879504",
+     "sig": "8da9ca66014cb335",
      "bytes": 5558
     },
     "llms:https://developer.gemini.com/llms.txt": {
      "status": 200,
      "hash": "b9ff6ae1788ef234",
+     "sig": "e226a69d120e9d70",
      "bytes": 74405
     },
     "llms:https://developer.gemini.com/llms-full.txt": {
      "status": 200,
      "hash": "64633ab2c0290a66",
+     "sig": "06f77d966d270d2e",
      "bytes": 1771946
     },
     "openapi:https://developer.gemini.com/openapi.json": {
@@ -844,11 +889,13 @@
     "page:https://www.hl.co.uk/llms.txt": {
      "status": 200,
      "hash": "308ff187f402560d",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 14200
     },
     "llms:https://www.hl.co.uk/llms.txt": {
      "status": 200,
      "hash": "5429f327c43e5e99",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 14386
     },
     "llms:https://www.hl.co.uk/llms-full.txt": {
@@ -867,8 +914,9 @@
    "probes": {
     "page:https://github.com/Impa-Ventures/hyperliquid-mcp": {
      "status": 200,
-     "hash": "0798969a01e88aad",
-     "bytes": 9455
+     "hash": "f588d594d12d4cca",
+     "sig": "2eccafb0ad1f0514",
+     "bytes": 9473
     }
    },
    "repos": {
@@ -893,7 +941,7 @@
      "tag": null
     },
     "dwellir-public/hyperliquid-skills": {
-     "pushed": "2026-10-20",
+     "pushed": "2026-12-07",
      "archived": false,
      "tag": null
     }
@@ -903,8 +951,9 @@
    "probes": {
     "page:https://www.ig.com/au/trading-platforms/ai-assistant": {
      "status": 200,
-     "hash": "d01d4bf0f4043945",
-     "bytes": 15268
+     "hash": "c9a421f0ca22e879",
+     "sig": "08df112a1b023c46",
+     "bytes": 15250
     },
     "mcp:https://www.financemagnates.com/forex/ig-australia-launches-mcp-server-opens-its-trading-platform-to-chatgpt/": {
      "status": 200,
@@ -913,6 +962,7 @@
     "llms:https://www.ig.com/llms.txt": {
      "status": 200,
      "hash": "93338f4c0211b1a0",
+     "sig": "37ff5be4906be14c",
      "bytes": 14737
     },
     "llms:https://www.ig.com/llms-full.txt": {
@@ -956,8 +1006,9 @@
     },
     "page:https://claude.com/connectors/interactive-brokers": {
      "status": 200,
-     "hash": "925b7baeeffbb0ce",
-     "bytes": 6423
+     "hash": "a75e7a0b23257aac",
+     "sig": "82acf0bb795a93b8",
+     "bytes": 6964
     }
    },
    "repos": {
@@ -1001,11 +1052,13 @@
     "llms:https://docs.kalshi.com/llms.txt": {
      "status": 200,
      "hash": "ff61e9f12813789c",
+     "sig": "ee94dbe13aeea12b",
      "bytes": 82623
     },
     "llms:https://docs.kalshi.com/llms-full.txt": {
      "status": 200,
      "hash": "5b55e956b5b37c90",
+     "sig": "91af3aa3f29f2bdc",
      "bytes": 907432
     },
     "openapi:https://docs.kalshi.com/openapi.json": {
@@ -1023,6 +1076,7 @@
     "page:https://docs.kalshi.com/getting_started/mcp": {
      "status": 200,
      "hash": "766858dbcb2c2dbe",
+     "sig": "52a634d2c864bd64",
      "bytes": 51447
     }
    },
@@ -1058,11 +1112,13 @@
     "llms:https://docs.kraken.com/llms.txt": {
      "status": 200,
      "hash": "3e5f76081074e820",
+     "sig": "ccbe5b296962844f",
      "bytes": 6201
     },
     "llms:https://docs.kraken.com/llms-full.txt": {
      "status": 200,
      "hash": "c601ca24e6a2eb57",
+     "sig": "6cf64864c277fb93",
      "bytes": 1502343
     },
     "openapi:https://docs.kraken.com/openapi.json": {
@@ -1071,6 +1127,7 @@
     "page:https://docs.kraken.com/home/mcp": {
      "status": 200,
      "hash": "6cd570e88807e900",
+     "sig": "67f04bcbb35efc34",
      "bytes": 71136
     }
    },
@@ -1086,13 +1143,15 @@
    "probes": {
     "page:https://lightspeed.com/trading/api-trading": {
      "status": 200,
-     "hash": "92b80d901fb07e51",
-     "bytes": 10776
+     "hash": "c33ef240a4058d7e",
+     "sig": "0c6d30500afc6675",
+     "bytes": 10812
     },
     "page:https://connecttrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "5fc1d581564eafa4",
-     "bytes": 59689
+     "hash": "cc6571750e3fe723",
+     "sig": "e910ee9c6a4a4129",
+     "bytes": 72391
     },
     "llms:https://lightspeed.com/llms.txt": {
      "status": 404,
@@ -1108,17 +1167,20 @@
     },
     "llms:https://connecttrade.com/llms.txt": {
      "status": 200,
-     "hash": "f337506ee23e311a",
-     "bytes": 10980
+     "hash": "405eea8bc9dcebd0",
+     "sig": "d1e39ada4ffe25de",
+     "bytes": 14647
     },
     "llms:https://connecttrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "edfc740b2cef7011",
-     "bytes": 61496
+     "hash": "bf35384e576096e6",
+     "sig": "e910ee9c6a4a4129",
+     "bytes": 74244
     },
     "openapi:https://connecttrade.com/openapi.json": {
      "status": 200,
      "hash": "4bb47eedbe246c94",
+     "sig": "473b5e95918c175a",
      "bytes": 243115,
      "version": "1.0",
      "title": "Connect Trade API",
@@ -1156,11 +1218,13 @@
     "llms:https://open.longbridge.com/llms.txt": {
      "status": 200,
      "hash": "d02da3d97d96ecf1",
+     "sig": "4b3a1f2ae67b89ad",
      "bytes": 45691
     },
     "llms:https://open.longbridge.com/llms-full.txt": {
      "status": 200,
      "hash": "c8b1c12198688eac",
+     "sig": "abe3f782de51b7f0",
      "bytes": 2366741
     },
     "openapi:https://open.longbridge.com/openapi.json": {
@@ -1187,6 +1251,7 @@
     "page:https://open.longbridge.com/docs/mcp": {
      "status": 200,
      "hash": "0cb2a2e898e57fba",
+     "sig": "f20b4dd0f8ac32f1",
      "bytes": 2355
     }
    },
@@ -1217,21 +1282,27 @@
    "probes": {
     "page:https://banksync.io/agent/m1-finance-with-cline": {
      "status": 200,
-     "hash": "81704371e18aba54",
-     "bytes": 4838
+     "hash": "5ba67aec6dcd2e3f",
+     "sig": "1d0b69cd8d0b0fe9",
+     "bytes": 6201
     },
     "page:https://truthifi.com/connect-hubs/claude-finance": {
      "status": 200,
-     "hash": "ca6684d96f9ec3d3",
-     "bytes": 33746
+     "hash": "589db19c6e1a4333",
+     "sig": "c5b0e8bf9ff08230",
+     "bytes": 35182
     },
     "llms:https://banksync.io/llms.txt": {
      "status": 200,
-     "hash": "885aa803defc1257",
-     "bytes": 16659
+     "hash": "1ff31d58bdf0ee2f",
+     "sig": "b7035d2ff730892e",
+     "bytes": 40360
     },
     "llms:https://banksync.io/llms-full.txt": {
-     "status": 404
+     "status": 200,
+     "hash": "11537521fea4c3a8",
+     "sig": "07da35a02c0d649a",
+     "bytes": 373269
     },
     "openapi:https://banksync.io/openapi.json": {
      "status": 406
@@ -1239,6 +1310,7 @@
     "llms:https://truthifi.com/llms.txt": {
      "status": 200,
      "hash": "d9beeb64bfa43e39",
+     "sig": "6abe09510dbb50f6",
      "bytes": 2582
     },
     "llms:https://truthifi.com/llms-full.txt": {
@@ -1270,16 +1342,19 @@
     "page:https://open.moomoo.com/api/trading/trade/order-confirm": {
      "status": 200,
      "hash": "d203cd5784178167",
+     "sig": "8bf84c8c597af2c1",
      "bytes": 10313
     },
     "page:https://open.moomoo.com/openapi.yaml": {
      "status": 200,
      "hash": "6c844160018db796",
+     "sig": "352b00ede95ece50",
      "bytes": 1021278
     },
     "llms:https://open.moomoo.com/llms.txt": {
      "status": 200,
      "hash": "952a1f137d200878",
+     "sig": "1918dd6b4715ed58",
      "bytes": 36071
     },
     "llms:https://open.moomoo.com/llms-full.txt": {
@@ -1301,6 +1376,7 @@
     "page:https://open.moomoo.com/mcp-docs/overview": {
      "status": 200,
      "hash": "9264343f3bb5e668",
+     "sig": "6a6bd89f63bea3eb",
      "bytes": 1146
     }
    },
@@ -1352,8 +1428,9 @@
     },
     "page:https://crosstrade.io/llms.txt": {
      "status": 200,
-     "hash": "b96bd1a7a5c0e043",
-     "bytes": 9816
+     "hash": "abe777af52906b91",
+     "sig": "2f4677cbedf77a55",
+     "bytes": 9850
     },
     "mcp:https://crosstrade.io/mcp-trading/ninjatrader-mcp-setup": {
      "status": 200,
@@ -1365,13 +1442,15 @@
     },
     "llms:https://docs.ninjatrader.com/llms.txt": {
      "status": 200,
-     "hash": "32b2d56bd85779e9",
-     "bytes": 5860
+     "hash": "67815629087455ed",
+     "sig": "dacec2e1c6de07e8",
+     "bytes": 5807
     },
     "llms:https://docs.ninjatrader.com/llms-full.txt": {
      "status": 200,
-     "hash": "32b2d56bd85779e9",
-     "bytes": 5860
+     "hash": "67815629087455ed",
+     "sig": "dacec2e1c6de07e8",
+     "bytes": 5807
     },
     "openapi:https://docs.ninjatrader.com/openapi.json": {
      "status": 404,
@@ -1390,38 +1469,55 @@
      "soft404": true
     },
     "llms:https://mcp-demo.tradovateapi.com/llms.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://mcp-demo.tradovateapi.com/llms-full.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "openapi:https://mcp-demo.tradovateapi.com/openapi.json": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://mcp-live.tradovateapi.com/llms.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://mcp-live.tradovateapi.com/llms-full.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "openapi:https://mcp-live.tradovateapi.com/openapi.json": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://crosstrade.io/llms.txt": {
      "status": 200,
-     "hash": "3c48f569bbaeea13",
-     "bytes": 9867
+     "hash": "debc24b066116a9f",
+     "sig": "2f4677cbedf77a55",
+     "bytes": 9896
     },
     "llms:https://crosstrade.io/llms-full.txt": {
      "status": 200,
-     "hash": "d9040d77a55858bc",
-     "bytes": 92722
+     "hash": "377b541df17f837e",
+     "sig": "f7a0399998774997",
+     "bytes": 94733
     },
     "openapi:https://crosstrade.io/openapi.json": {
      "status": 404
     },
     "llms:https://discourse.ninjatrader.com/llms.txt": {
-     "status": 404
+     "status": 200,
+     "hash": "a06834526acbf410",
+     "sig": "ad4c657b439a5c3a",
+     "bytes": 1943
     },
     "llms:https://discourse.ninjatrader.com/llms-full.txt": {
      "status": 404
@@ -1432,12 +1528,13 @@
     "page:https://docs.ninjatrader.com/mcp": {
      "status": 200,
      "hash": "aa59a515f3c2d932",
+     "sig": "59091d622c53fb2e",
      "bytes": 6473
     }
    },
    "repos": {
     "NT-NinjaTrader/mcp-skills": {
-     "pushed": "2026-11-06",
+     "pushed": "2026-12-12",
      "archived": false,
      "tag": null
     },
@@ -1462,6 +1559,7 @@
     "page:https://developer.oanda.com/": {
      "status": 200,
      "hash": "d4b871e957a09d1f",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 7152
     }
    },
@@ -1480,11 +1578,6 @@
      "pushed": "2026-07-24",
      "archived": false,
      "tag": "v0.2.1"
-    },
-    "BJLG-92/oanda-mcp-server": {
-     "pushed": "2025-05-31",
-     "archived": false,
-     "tag": null
     }
    }
   },
@@ -1506,6 +1599,7 @@
     "page:https://github.com/okx/agent-trade-kit": {
      "status": 200,
      "hash": "8e5dd06b82857545",
+     "sig": "4c5a5e2de55cc34c",
      "bytes": 10890
     }
    },
@@ -1537,6 +1631,7 @@
     "page:https://github.com/BrainDAO/mcp-polymarket": {
      "status": 200,
      "hash": "6fcf6528dbc14e13",
+     "sig": "58024e2bd94a7ab1",
      "bytes": 14589
     }
    },
@@ -1591,6 +1686,7 @@
     "page:https://public.com/llms.txt": {
      "status": 200,
      "hash": "b74045fd4b7bf63f",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 2027
     },
     "mcp:https://public.com/mcp-trading": {
@@ -1600,16 +1696,19 @@
     "page:https://public.com/api/docs/changelog": {
      "status": 200,
      "hash": "d443e5b3078a4cdc",
+     "sig": "edd7896825aed97a",
      "bytes": 12977
     },
     "page:https://public.com/learn/trade-stocks-options-crypto-using-claude": {
      "status": 200,
      "hash": "eae3c9ad48e8f9c4",
+     "sig": "93d28a44199458e0",
      "bytes": 34268
     },
     "page:https://public.com/learn/how-to-trade-stocks-options-crypto-using-meta-muse": {
      "status": 200,
      "hash": "912c570bac137457",
+     "sig": "764f2387da54a57d",
      "bytes": 31020
     },
     "mcp:https://mcp.public.com/.well-known/oauth-protected-resource": {
@@ -1619,6 +1718,7 @@
     "llms:https://public.com/llms.txt": {
      "status": 200,
      "hash": "5e7c3576f14f0c10",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 2046
     },
     "llms:https://public.com/llms-full.txt": {
@@ -1639,6 +1739,7 @@
     "page:https://public.com/api/docs/templates/hosted-mcp": {
      "status": 200,
      "hash": "7f24de4d7bb95294",
+     "sig": "49cae24e4c06d2a1",
      "bytes": 2596
     }
    },
@@ -1674,8 +1775,9 @@
    "probes": {
     "page:https://github.com/zachmelin/QuestradeMCP": {
      "status": 200,
-     "hash": "07836a0357355165",
-     "bytes": 9634
+     "hash": "c87855a626afb19a",
+     "sig": "d3e9f2b1bda0b95a",
+     "bytes": 9652
     }
    },
    "repos": {
@@ -1690,7 +1792,7 @@
      "tag": null
     },
     "DrWheelicus/questrade-mcp-server": {
-     "pushed": "2026-10-25",
+     "pushed": "2026-12-10",
      "archived": false,
      "tag": "v0.3.2"
     },
@@ -1721,11 +1823,13 @@
     "page:https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/": {
      "status": 200,
      "hash": "15111a6ea4ed5d2e",
+     "sig": "a2b090c5ebc2a5e0",
      "bytes": 17650
     },
     "page:https://robinhood.com/us/en/agents/": {
      "status": 200,
      "hash": "f41adf6babe11802",
+     "sig": "2df19be0488ae081",
      "bytes": 7719
     },
     "mcp:https://agent.robinhood.com/mcp/trading": {
@@ -1735,16 +1839,19 @@
     "page:https://robinhood.com/us/en/agents/external-agents": {
      "status": 200,
      "hash": "3112d557c9091820",
+     "sig": "f0e9bafd46553fc9",
      "bytes": 7604
     },
     "page:https://robinhood.com/llms.txt": {
      "status": 200,
      "hash": "40e3e580ac12f953",
+     "sig": "90ecfbd70cb0fd3f",
      "bytes": 9940
     },
     "page:https://robinhood.com/us/en/support/articles/trading-with-your-agent/": {
      "status": 200,
      "hash": "4d26d44509a30886",
+     "sig": "549881222d27d5a1",
      "bytes": 25393
     },
     "mcp:https://banking-agent.robinhood.com/mcp/banking": {
@@ -1754,16 +1861,19 @@
     "page:https://robinhood.com/us/en/support/articles/agentic-credit-card": {
      "status": 200,
      "hash": "af184cfbea5223ba",
+     "sig": "7d53e02286663afe",
      "bytes": 16282
     },
     "page:https://robinhood.com/us/en/agentic-credit-card": {
      "status": 200,
      "hash": "094aa350be76c0f1",
+     "sig": "38ec82e2700368fa",
      "bytes": 4598
     },
     "llms:https://robinhood.com/llms.txt": {
      "status": 200,
      "hash": "53a2238d74a1205b",
+     "sig": "90ecfbd70cb0fd3f",
      "bytes": 10130
     },
     "llms:https://robinhood.com/llms-full.txt": {
@@ -1835,8 +1945,9 @@
     },
     "page:https://www.developer.saxo/": {
      "status": 200,
-     "hash": "69554584069025c0",
-     "bytes": 3197
+     "hash": "ad549aaa787699ed",
+     "sig": "8969fc5f4a877d54",
+     "bytes": 3028
     }
    },
    "repos": {
@@ -1851,7 +1962,7 @@
      "tag": null
     },
     "sigvardt/saxo-bank-mcp": {
-     "pushed": "2026-10-08",
+     "pushed": "2026-12-10",
      "archived": false,
      "tag": null
     },
@@ -1903,6 +2014,7 @@
     "page:https://natlawreview.com/press-releases/schwab-announces-platform-enhancements-including-mcp-server-connect-clients": {
      "status": 200,
      "hash": "a7ea2f356516e034",
+     "sig": "93438db802980775",
      "bytes": 15933
     }
    },
@@ -1964,18 +2076,20 @@
     "page:https://www.stash.com/llms.txt": {
      "status": 200,
      "hash": "a364dea1c29d88a7",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 1226
     },
     "llms:https://www.stash.com/llms.txt": {
      "status": 200,
      "hash": "95b97e61c0033f27",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 1230
     },
     "llms:https://www.stash.com/llms-full.txt": {
      "status": 404
     },
     "openapi:https://www.stash.com/openapi.json": {
-     "status": 404
+     "status": 403
     },
     "page:none found": {
      "error": "ERR_INVALID_URL"
@@ -1983,7 +2097,7 @@
    },
    "repos": {
     "alash3al/stash": {
-     "pushed": "2026-06-14",
+     "pushed": "2026-11-28",
      "archived": false,
      "tag": "v0.2.11"
     }
@@ -1998,11 +2112,13 @@
     "llms:https://spicy.trade/llms.txt": {
      "status": 200,
      "hash": "d4dbe4b7d0db76ae",
+     "sig": "43a908a4fcf3fa3d",
      "bytes": 3427
     },
     "llms:https://spicy.trade/llms-full.txt": {
      "status": 200,
      "hash": "6494d7c800456e41",
+     "sig": "a85013cb933cf3bd",
      "bytes": 6775
     },
     "openapi:https://spicy.trade/openapi.json": {
@@ -2011,6 +2127,7 @@
     "page:https://github.com/tastytrade/tastytrade-mcp": {
      "status": 200,
      "hash": "63b88763f0cd45e0",
+     "sig": "2c9434ffdc94107b",
      "bytes": 33101
     }
    },
@@ -2101,8 +2218,9 @@
     },
     "page:https://www.universenewsnetwork.com/2026/06/02/thinkmarkets-pairs-chelseaai-with-claude-to-bring-cfd-trading-to-ai-chats/": {
      "status": 200,
-     "hash": "79d08a947dbdb444",
-     "bytes": 5704
+     "hash": "7100d44bf1462225",
+     "sig": "28583383dace5af4",
+     "bytes": 5714
     },
     "llms:https://www.thinkmarkets.com/llms.txt": {
      "status": 404,
@@ -2169,6 +2287,7 @@
     "llms:https://docs.itigerup.com/llms.txt": {
      "status": 200,
      "hash": "3382a34ccfaa31b6",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 15604
     },
     "llms:https://docs.itigerup.com/llms-full.txt": {
@@ -2189,6 +2308,7 @@
     "page:https://docs.itigerup.com/docs/mcp": {
      "status": 200,
      "hash": "728ea974898f14ed",
+     "sig": "52984153f301dbdc",
      "bytes": 4189
     }
    },
@@ -2224,8 +2344,9 @@
    "probes": {
     "page:https://github.com/visusnet/trade-republic-mcp-server": {
      "status": 200,
-     "hash": "623e0c5771f2caae",
-     "bytes": 8289
+     "hash": "d45a9f3fd25dda2d",
+     "sig": "b2b9e0ba9052b175",
+     "bytes": 8307
     }
    },
    "repos": {
@@ -2243,7 +2364,7 @@
      "error": "not found / no access"
     },
     "mattiad19/trade-republic-mcp": {
-     "pushed": "2026-11-01",
+     "pushed": "2026-12-11",
      "archived": false,
      "tag": "v1.0.0"
     },
@@ -2267,6 +2388,7 @@
     "llms:https://traderevolution.com/llms.txt": {
      "status": 200,
      "hash": "1ca7c38214357cfe",
+     "sig": "66cdd9c18cc1554f",
      "bytes": 25063
     },
     "llms:https://traderevolution.com/llms-full.txt": {
@@ -2278,6 +2400,7 @@
     "page:https://traderevolution.com/platform/mcp-server/": {
      "status": 200,
      "hash": "affc4e86ed41c2d2",
+     "sig": "10ed3ddf9b7f5f96",
      "bytes": 3504
     }
    },
@@ -2302,21 +2425,25 @@
     "page:https://www.tradestation.com/llms.txt": {
      "status": 200,
      "hash": "7b152d470997ea23",
+     "sig": "7b0c06353d9c7b90",
      "bytes": 7711
     },
     "page:https://developer.tradestation.com/llms.txt": {
      "status": 200,
      "hash": "dc59bd0b3774bdca",
+     "sig": "7f6cb8c960753eb3",
      "bytes": 2491
     },
     "llms:https://www.tradestation.com/llms.txt": {
      "status": 200,
      "hash": "5fcbd3275609e523",
+     "sig": "7b0c06353d9c7b90",
      "bytes": 7734
     },
     "llms:https://www.tradestation.com/llms-full.txt": {
      "status": 200,
      "hash": "778809ca79ba927c",
+     "sig": "4381bc9bc760727b",
      "bytes": 19707
     },
     "openapi:https://www.tradestation.com/openapi.json": {
@@ -2334,11 +2461,13 @@
     "llms:https://developer.tradestation.com/llms.txt": {
      "status": 200,
      "hash": "27acd76323055ad9",
+     "sig": "7f6cb8c960753eb3",
      "bytes": 2500
     },
     "llms:https://developer.tradestation.com/llms-full.txt": {
      "status": 200,
      "hash": "6f6a9c8e955b464b",
+     "sig": "cc3f75fbcc2db241",
      "bytes": 20485
     },
     "openapi:https://developer.tradestation.com/openapi.json": {
@@ -2346,8 +2475,9 @@
     },
     "page:https://www.tradestation.com/platforms-and-tools/mcp/": {
      "status": 200,
-     "hash": "49f7dde1e7f38a09",
-     "bytes": 9172
+     "hash": "46c2c33f8eace96a",
+     "sig": "398642e8806f33c3",
+     "bytes": 9186
     }
    },
    "repos": {
@@ -2385,27 +2515,32 @@
     },
     "page:https://developer.tradezero.com/docs/changelog": {
      "status": 200,
-     "hash": "59dbb04ffbdd81a7",
-     "bytes": 9333
+     "hash": "5c82b468b4ce5bfa",
+     "sig": "f983c935cdf51221",
+     "bytes": 9879
     },
     "page:https://developer.tradezero.com/llms.txt": {
      "status": 200,
      "hash": "02ac09d60a19d9b4",
+     "sig": "848c5cdad742239e",
      "bytes": 33795
     },
     "page:https://developer.tradezero.com/docs/documentation": {
      "status": 200,
-     "hash": "cc03d6181473e987",
-     "bytes": 9366
+     "hash": "97cd52ccd99e03e1",
+     "sig": "33d4b2da8b5e5a2a",
+     "bytes": 9457
     },
     "page:https://connecttrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "5fc1d581564eafa4",
-     "bytes": 59689
+     "hash": "cc6571750e3fe723",
+     "sig": "e910ee9c6a4a4129",
+     "bytes": 72391
     },
     "llms:https://developer.tradezero.com/llms.txt": {
      "status": 200,
      "hash": "8d048c5ca194b597",
+     "sig": "848c5cdad742239e",
      "bytes": 33920
     },
     "llms:https://developer.tradezero.com/llms-full.txt": {
@@ -2425,17 +2560,20 @@
     },
     "llms:https://connecttrade.com/llms.txt": {
      "status": 200,
-     "hash": "f337506ee23e311a",
-     "bytes": 10980
+     "hash": "405eea8bc9dcebd0",
+     "sig": "d1e39ada4ffe25de",
+     "bytes": 14647
     },
     "llms:https://connecttrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "edfc740b2cef7011",
-     "bytes": 61496
+     "hash": "bf35384e576096e6",
+     "sig": "e910ee9c6a4a4129",
+     "bytes": 74244
     },
     "openapi:https://connecttrade.com/openapi.json": {
      "status": 200,
      "hash": "4bb47eedbe246c94",
+     "sig": "473b5e95918c175a",
      "bytes": 243115,
      "version": "1.0",
      "title": "Connect Trade API",
@@ -2443,8 +2581,9 @@
     },
     "page:https://developer.tradezero.com/docs/documentation/mcp": {
      "status": 200,
-     "hash": "39e50e5a1679a9ca",
-     "bytes": 11657
+     "hash": "1102cf5e89dbd791",
+     "sig": "69316f24597fe770",
+     "bytes": 11691
     }
    },
    "repos": {
@@ -2468,10 +2607,14 @@
     "page:https://web.tradier.com/user/api": {
      "status": 200,
      "hash": "cfbacb603605e247",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 11
     },
     "page:https://docs.tradier.com/llms.txt": {
-     "status": 404
+     "status": 200,
+     "hash": "c83234cf69a8eba7",
+     "sig": "5b5db21588d2c585",
+     "bytes": 136868
     },
     "mcp:https://tradier.com/individuals/mcp-server": {
      "status": 200,
@@ -2482,7 +2625,10 @@
      "alive": true
     },
     "llms:https://docs.tradier.com/llms.txt": {
-     "status": 404
+     "status": 200,
+     "hash": "24b0a808db37774f",
+     "sig": "5b5db21588d2c585",
+     "bytes": 158535
     },
     "llms:https://docs.tradier.com/llms-full.txt": {
      "status": 404
@@ -2522,12 +2668,10 @@
      "status": 404
     },
     "llms:https://support.tradier.com/llms.txt": {
-     "status": 404,
-     "soft404": true
+     "status": 404
     },
     "llms:https://support.tradier.com/llms-full.txt": {
-     "status": 404,
-     "soft404": true
+     "status": 404
     },
     "openapi:https://support.tradier.com/openapi.json": {
      "status": 404,
@@ -2535,8 +2679,9 @@
     },
     "page:https://docs.tradier.com/docs/tradier-mcp": {
      "status": 200,
-     "hash": "5002b8bdc7705301",
-     "bytes": 151
+     "hash": "09d57d47a72fdefe",
+     "sig": "14a6c0a7e385699d",
+     "bytes": 10591
     }
    },
    "repos": {
@@ -2579,6 +2724,7 @@
     "page:https://docs.trading212.com/api": {
      "status": 200,
      "hash": "76890dbb296c3696",
+     "sig": "def0b2d83635c346",
      "bytes": 8570
     },
     "llms:https://demo.trading212.com/llms.txt": {
@@ -2626,11 +2772,13 @@
     "llms:https://docs.snaptrade.com/llms.txt": {
      "status": 200,
      "hash": "9636a9ff8d0779cf",
+     "sig": "96add2373e07bf9c",
      "bytes": 19428
     },
     "llms:https://docs.snaptrade.com/llms-full.txt": {
      "status": 200,
      "hash": "f53529ad7c59090a",
+     "sig": "8f265d47d3a53b89",
      "bytes": 23985
     },
     "openapi:https://docs.snaptrade.com/openapi.json": {
@@ -2639,6 +2787,7 @@
     "llms:https://docs.trading212.com/llms.txt": {
      "status": 200,
      "hash": "ea8db5aae71d7dd0",
+     "sig": "28ccb5b2b14b2445",
      "bytes": 9050
     },
     "llms:https://docs.trading212.com/llms-full.txt": {
@@ -2650,6 +2799,7 @@
     "page:https://github.com/RohanAnandPandit/trading212-mcp-server": {
      "status": 200,
      "hash": "ece8f8323e8bd23f",
+     "sig": "d67e7c31970b936a",
      "bytes": 18503
     }
    },
@@ -2704,39 +2854,54 @@
     },
     "llms:https://docs.ninjatrader.com/llms.txt": {
      "status": 200,
-     "hash": "32b2d56bd85779e9",
-     "bytes": 5860
+     "hash": "67815629087455ed",
+     "sig": "dacec2e1c6de07e8",
+     "bytes": 5807
     },
     "llms:https://docs.ninjatrader.com/llms-full.txt": {
      "status": 200,
-     "hash": "32b2d56bd85779e9",
-     "bytes": 5860
+     "hash": "67815629087455ed",
+     "sig": "dacec2e1c6de07e8",
+     "bytes": 5807
     },
     "openapi:https://docs.ninjatrader.com/openapi.json": {
      "status": 404,
      "soft404": true
     },
     "llms:https://mcp-demo.tradovateapi.com/llms.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://mcp-demo.tradovateapi.com/llms-full.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "openapi:https://mcp-demo.tradovateapi.com/openapi.json": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://mcp-live.tradovateapi.com/llms.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://mcp-live.tradovateapi.com/llms-full.txt": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "openapi:https://mcp-live.tradovateapi.com/openapi.json": {
-     "status": 404
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "page:https://docs.ninjatrader.com/mcp": {
      "status": 200,
      "hash": "aa59a515f3c2d932",
+     "sig": "59091d622c53fb2e",
      "bytes": 6473
     }
    },
@@ -2765,8 +2930,9 @@
     },
     "llms:https://upstox.com/llms.txt": {
      "status": 200,
-     "hash": "bc25fc63321747e9",
-     "bytes": 18004
+     "hash": "a977183cf08fdffc",
+     "sig": "8df7f5432103e6aa",
+     "bytes": 17813
     },
     "llms:https://upstox.com/llms-full.txt": {
      "status": 404,
@@ -2787,13 +2953,14 @@
     },
     "page:https://upstox.com/developer/api-documentation/mcp-integration/": {
      "status": 200,
-     "hash": "3fcdd90c40210719",
-     "bytes": 20909
+     "hash": "10fcd28b470a58c5",
+     "sig": "554b8698ddce74ec",
+     "bytes": 21197
     }
    },
    "repos": {
     "upstox/mcp-server-upstox-api": {
-     "pushed": "2026-08-19",
+     "pushed": "2026-12-09",
      "archived": false,
      "tag": null
     },
@@ -2874,6 +3041,7 @@
     "page:https://advisors.vanguard.com/docs/vanguard-advisor-tools-mcp": {
      "status": 200,
      "hash": "bf86a8e6b01274b5",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 32
     }
    },
@@ -2893,13 +3061,15 @@
     },
     "page:https://truthifi.com/connect-hubs/claude-finance": {
      "status": 200,
-     "hash": "ca6684d96f9ec3d3",
-     "bytes": 33746
+     "hash": "589db19c6e1a4333",
+     "sig": "c5b0e8bf9ff08230",
+     "bytes": 35182
     },
     "llms:https://viasocket.com/llms.txt": {
      "status": 200,
-     "hash": "ad26ca35fbd0375f",
-     "bytes": 6361
+     "hash": "45a5f2eef6c297da",
+     "sig": "17d3ca97587d5bd1",
+     "bytes": 6921
     },
     "llms:https://viasocket.com/llms-full.txt": {
      "status": 404
@@ -2910,6 +3080,7 @@
     "llms:https://truthifi.com/llms.txt": {
      "status": 200,
      "hash": "d9beeb64bfa43e39",
+     "sig": "6abe09510dbb50f6",
      "bytes": 2582
     },
     "llms:https://truthifi.com/llms-full.txt": {
@@ -2928,8 +3099,9 @@
    "probes": {
     "page:https://github.com/lwsinclair/wealthsimple-mcp-server": {
      "status": 200,
-     "hash": "4e9a4a84d4f96809",
-     "bytes": 4996
+     "hash": "50d5c3510ff5f1c9",
+     "sig": "3ee2d57053bdc86e",
+     "bytes": 5014
     }
    },
    "repos": {
@@ -2939,7 +3111,10 @@
      "tag": null
     },
     "addu390/ws": {
-     "pushed": "2026-10-03",
+     "error": "not found / no access"
+    },
+    "noahchalifour/ws": {
+     "pushed": "2026-11-14",
      "archived": false,
      "tag": null
     },
@@ -2979,6 +3154,7 @@
     "page:https://github.com/webull-inc": {
      "status": 200,
      "hash": "53b40786a8544802",
+     "sig": "7a2f6d89e2830447",
      "bytes": 6033
     }
    },
@@ -3017,8 +3193,9 @@
     },
     "page:https://github.com/mcp-research/sharplygroup__xtb-mcp-server": {
      "status": 200,
-     "hash": "234117a7bf439c87",
-     "bytes": 7287
+     "hash": "7ca3f6ce029fa2bf",
+     "sig": "12a35340aa18eda3",
+     "bytes": 7305
     }
    },
    "repos": {
@@ -3049,13 +3226,14 @@
     },
     "page:https://github.com/zerodha/kite-mcp-server": {
      "status": 200,
-     "hash": "9eaa46763d5ff8de",
-     "bytes": 11209
+     "hash": "929c55c84a195105",
+     "sig": "c0b710bd0cef0b19",
+     "bytes": 11227
     }
    },
    "repos": {
     "zerodha/kite-mcp-server": {
-     "pushed": "2026-11-11",
+     "pushed": "2026-11-23",
      "archived": false,
      "tag": "v0.3.2"
     }
@@ -3076,37 +3254,44 @@
     },
     "page:https://connecttrade.com/llms.txt": {
      "status": 200,
-     "hash": "95cb6e13db9614be",
-     "bytes": 10923
+     "hash": "bf2b661e741a94b1",
+     "sig": "d1e39ada4ffe25de",
+     "bytes": 14564
     },
     "page:https://connecttrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "5fc1d581564eafa4",
-     "bytes": 59689
+     "hash": "cc6571750e3fe723",
+     "sig": "e910ee9c6a4a4129",
+     "bytes": 72391
     },
     "page:https://connecttrade.com/faq": {
      "status": 200,
-     "hash": "f85c07059be71b03",
-     "bytes": 12235
+     "hash": "6c2efcf0506641d3",
+     "sig": "dc9d1ecea7396547",
+     "bytes": 16118
     },
     "page:https://connecttrade.com/openapi.json": {
      "status": 200,
      "hash": "b3d720beb0be0b6c",
+     "sig": "795784fe41c9db18",
      "bytes": 166386
     },
     "llms:https://connecttrade.com/llms.txt": {
      "status": 200,
-     "hash": "f337506ee23e311a",
-     "bytes": 10980
+     "hash": "405eea8bc9dcebd0",
+     "sig": "d1e39ada4ffe25de",
+     "bytes": 14647
     },
     "llms:https://connecttrade.com/llms-full.txt": {
      "status": 200,
-     "hash": "edfc740b2cef7011",
-     "bytes": 61496
+     "hash": "bf35384e576096e6",
+     "sig": "e910ee9c6a4a4129",
+     "bytes": 74244
     },
     "openapi:https://connecttrade.com/openapi.json": {
      "status": 200,
      "hash": "4bb47eedbe246c94",
+     "sig": "473b5e95918c175a",
      "bytes": 243115,
      "version": "1.0",
      "title": "Connect Trade API",
@@ -3138,8 +3323,9 @@
     },
     "page:https://connecttrade.com/docs/mcp": {
      "status": 200,
-     "hash": "f79a3c73f4ebb499",
-     "bytes": 6141
+     "hash": "cbd1c5b164f0836c",
+     "sig": "eadf8a37cb17b284",
+     "bytes": 6151
     }
    },
    "repos": {}
@@ -3152,13 +3338,15 @@
     },
     "llms:https://docs.mx.com/llms.txt": {
      "status": 200,
-     "hash": "1054f3ff0560ada3",
-     "bytes": 21857
+     "hash": "f015018d238d7b29",
+     "sig": "f9ae1b8dc03f6fcb",
+     "bytes": 21205
     },
     "llms:https://docs.mx.com/llms-full.txt": {
      "status": 200,
-     "hash": "bdd5db2b987fece9",
-     "bytes": 1913935
+     "hash": "d1d890444ee0c915",
+     "sig": "fa5434f62ad8cd66",
+     "bytes": 1936489
     },
     "openapi:https://docs.mx.com/openapi.json": {
      "status": 404
@@ -3181,13 +3369,15 @@
     },
     "page:https://plaid.com/llms.txt": {
      "status": 200,
-     "hash": "45bc91e22909c524",
-     "bytes": 367805
+     "hash": "7116b5aee6d9d4cc",
+     "sig": "5c0acdf1d16b11fa",
+     "bytes": 361623
     },
     "llms:https://plaid.com/llms.txt": {
      "status": 200,
-     "hash": "f01848792a64e458",
-     "bytes": 370835
+     "hash": "02e350f3a5de7422",
+     "sig": "5c0acdf1d16b11fa",
+     "bytes": 364220
     },
     "llms:https://plaid.com/llms-full.txt": {
      "status": 404
@@ -3206,13 +3396,14 @@
     },
     "page:https://plaid.com/docs/resources/mcp/": {
      "status": 200,
-     "hash": "19ec4f74f8718ac4",
-     "bytes": 8643
+     "hash": "50eecef8b4b0cbe1",
+     "sig": "6ddba87d61068271",
+     "bytes": 8706
     }
    },
    "repos": {
     "plaid/ai-coding-toolkit": {
-     "pushed": "2026-10-15",
+     "pushed": "2026-11-20",
      "archived": false,
      "tag": null
     }
@@ -3239,16 +3430,19 @@
     "page:https://docs.snaptrade.com/llms.txt": {
      "status": 200,
      "hash": "9a4ca2d3d4993e40",
+     "sig": "96add2373e07bf9c",
      "bytes": 19378
     },
     "llms:https://docs.snaptrade.com/llms.txt": {
      "status": 200,
      "hash": "9636a9ff8d0779cf",
+     "sig": "96add2373e07bf9c",
      "bytes": 19428
     },
     "llms:https://docs.snaptrade.com/llms-full.txt": {
      "status": 200,
      "hash": "f53529ad7c59090a",
+     "sig": "8f265d47d3a53b89",
      "bytes": 23985
     },
     "openapi:https://docs.snaptrade.com/openapi.json": {
@@ -3275,6 +3469,7 @@
     "page:https://docs.snaptrade.com/docs/mcp-server": {
      "status": 200,
      "hash": "8fd71ebd718c8f5f",
+     "sig": "eed6c368d9e735df",
      "bytes": 14605
     }
    },
@@ -3290,8 +3485,9 @@
    "probes": {
     "page:https://github.com/elcukro/bank-mcp": {
      "status": 200,
-     "hash": "912ad0f2c374907e",
-     "bytes": 19491
+     "hash": "9bc5eedfcb807261",
+     "sig": "23e6116d72d59ac3",
+     "bytes": 19509
     }
    },
    "repos": {
@@ -3315,16 +3511,19 @@
     "page:https://docs.tradeit.app/llms.txt": {
      "status": 200,
      "hash": "af97cfe06612c18c",
+     "sig": "f84eaecd3ecada94",
      "bytes": 3582
     },
     "llms:https://docs.tradeit.app/llms.txt": {
      "status": 200,
      "hash": "78e573d690dc9e81",
+     "sig": "f84eaecd3ecada94",
      "bytes": 3664
     },
     "llms:https://docs.tradeit.app/llms-full.txt": {
      "status": 200,
      "hash": "e4d19e44ae0c37ce",
+     "sig": "ebe2d8967dbd8509",
      "bytes": 216735
     },
     "openapi:https://docs.tradeit.app/openapi.json": {
@@ -3342,6 +3541,7 @@
     "page:https://docs.tradeit.app/mcp": {
      "status": 200,
      "hash": "8782068ad0606abf",
+     "sig": "502ac3dad8acd82b",
      "bytes": 7384
     }
    },
@@ -3370,6 +3570,7 @@
     "llms:https://truthifi.com/llms.txt": {
      "status": 200,
      "hash": "d9beeb64bfa43e39",
+     "sig": "6abe09510dbb50f6",
      "bytes": 2582
     },
     "llms:https://truthifi.com/llms-full.txt": {
@@ -3390,6 +3591,7 @@
     "page:https://truthifi.com/mcp-tools": {
      "status": 200,
      "hash": "6c189052a0d965e3",
+     "sig": "8e2e21479ddaa11e",
      "bytes": 19186
     }
    },
@@ -3419,6 +3621,7 @@
     "llms:https://parlay.run/llms.txt": {
      "status": 200,
      "hash": "9371d42c6fdf04ae",
+     "sig": "9c46e944d33f3ad6",
      "bytes": 915
     },
     "llms:https://parlay.run/llms-full.txt": {
@@ -3430,6 +3633,7 @@
     "page:https://github.com/parlay-run/parlay-mcp": {
      "status": 200,
      "hash": "d99833b37bdf7bbf",
+     "sig": "7756dc7bb7da1173",
      "bytes": 9291
     }
    },
@@ -3444,36 +3648,35 @@
   "korea-investment": {
    "probes": {
     "page:https://apiportal.koreainvestment.com/intro": {
-     "status": 200,
-     "hash": "9b4e6436c8dbfb21",
-     "bytes": 2199
+     "status": 403
     },
     "page:https://docs.astral.sh/uv/": {
      "status": 200,
      "hash": "23fc7b82522aceb7",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 6804
     },
     "page:https://apiportal.koreainvestment.com/about-howto": {
-     "status": 200,
-     "hash": "073785d039b6d27f",
-     "bytes": 1318
+     "status": 403
     },
     "mcp:https://registry.npmjs.org/@koreainvestment/kis-trading-mcp": {
      "status": 200,
      "alive": true
     },
     "llms:https://apiportal.koreainvestment.com/llms.txt": {
-     "status": 200,
-     "hash": "cec0e53eedb0b183",
-     "bytes": 4373
+     "status": 404,
+     "soft404": true,
+     "canary": true
     },
     "llms:https://apiportal.koreainvestment.com/llms-full.txt": {
      "status": 404,
-     "soft404": true
+     "soft404": true,
+     "canary": true
     },
     "openapi:https://apiportal.koreainvestment.com/openapi.json": {
      "status": 404,
-     "soft404": true
+     "soft404": true,
+     "canary": true
     },
     "llms:https://docs.astral.sh/llms.txt": {
      "status": 404
@@ -3495,13 +3698,14 @@
     },
     "page:https://github.com/koreainvestment/open-trading-api/tree/main/MCP/Kis%20Trading%20MCP": {
      "status": 200,
-     "hash": "67c482afe4982e77",
-     "bytes": 14017
+     "hash": "31161cd75cdd1a7a",
+     "sig": "030b02167c0ec033",
+     "bytes": 14035
     }
    },
    "repos": {
     "koreainvestment/open-trading-api": {
-     "pushed": "2026-10-27",
+     "pushed": "2026-11-30",
      "archived": false,
      "tag": null
     }
@@ -3529,6 +3733,7 @@
     "llms:https://tradebetter.5paisa.com/llms.txt": {
      "status": 200,
      "hash": "d8f77df253943498",
+     "sig": "ad4c657b439a5c3a",
      "bytes": 1873
     },
     "llms:https://tradebetter.5paisa.com/llms-full.txt": {
@@ -3539,8 +3744,9 @@
     },
     "page:https://5paisa.com/technology/mcp-ai-trading-assistant": {
      "status": 200,
-     "hash": "7e44b401650205f7",
-     "bytes": 25120
+     "hash": "7e976e91405b6f60",
+     "sig": "8129aa783992d7d8",
+     "bytes": 25131
     }
    },
    "repos": {}
@@ -3579,8 +3785,9 @@
     },
     "page:https://www.axi.com/int/trading-platforms/mcp": {
      "status": 200,
-     "hash": "464c1a82f444a16b",
-     "bytes": 10715
+     "hash": "2afd62e33fdf7c27",
+     "sig": "23012843775cbebd",
+     "bytes": 11218
     }
    },
    "repos": {}
@@ -3588,21 +3795,25 @@
   "axiory": {
    "probes": {
     "page:https://axiory.com/who-we-are/company-news/it-s-not-impossible-axiory-ai-bridges-the-gap": {
-     "error": "fetch failed"
+     "status": 200,
+     "hash": "472c9c98844ba908",
+     "sig": "7cc8e2b8f7d3098a",
+     "bytes": 13171
     },
     "page:https://etfexpress.com/2026/03/18/axiory-unveils-platform-built-for-ai-agents-to-trade-global-markets/": {
      "status": 200,
-     "hash": "1e7d8e50666c5b02",
-     "bytes": 9212
+     "hash": "ed77c4d2e3f6a1cf",
+     "sig": "035a956194297128",
+     "bytes": 9374
     },
     "llms:https://axiory.com/llms.txt": {
-     "error": "fetch failed"
+     "status": 404
     },
     "llms:https://axiory.com/llms-full.txt": {
-     "error": "fetch failed"
+     "status": 404
     },
     "openapi:https://axiory.com/openapi.json": {
-     "error": "fetch failed"
+     "status": 404
     },
     "llms:https://axiory.ai/llms.txt": {
      "status": 404,
@@ -3632,13 +3843,14 @@
    "probes": {
     "page:https://github.com/BingX-API/api-ai-skills": {
      "status": 200,
-     "hash": "e7fd4d9b482d5fd2",
-     "bytes": 13156
+     "hash": "27950679abd1295a",
+     "sig": "65eb51d7d444b9f3",
+     "bytes": 13174
     }
    },
    "repos": {
     "BingX-API/api-ai-skills": {
-     "pushed": "2026-11-10",
+     "pushed": "2026-11-16",
      "archived": false,
      "tag": null
     }
@@ -3654,16 +3866,18 @@
     },
     "openapi:https://registry.modelcontextprotocol.io/openapi.json": {
      "status": 200,
-     "hash": "9a5d1abbbfc4645b",
-     "bytes": 50271,
+     "hash": "84131f72c397f613",
+     "sig": "c64b6508983265ff",
+     "bytes": 69355,
      "version": "1.0.0",
      "title": "Official MCP Registry",
-     "paths": 30
+     "paths": 44
     },
     "page:https://github.com/Bitget-AI/agent-mcp": {
      "status": 200,
-     "hash": "ed5786b1d12b3aff",
-     "bytes": 21062
+     "hash": "560f42f5efc5f6ef",
+     "sig": "c46cd92d9cd3c527",
+     "bytes": 21082
     }
    },
    "repos": {
@@ -3683,8 +3897,9 @@
    "probes": {
     "page:https://capital.com/en-int/trading-platforms/ai-integration": {
      "status": 200,
-     "hash": "872d90bf981a32cd",
-     "bytes": 20661
+     "hash": "a8ca99baeb32c4f7",
+     "sig": "0f480333116289b8",
+     "bytes": 20662
     },
     "mcp:https://capital.com/en-ae/press/we-enable-mcp-server-plugin-giving-traders-real-time-account-access-from-within-their-ai-research-environments": {
      "status": 200,
@@ -3704,8 +3919,9 @@
     },
     "page:https://github.com/capital-com-sv/capital-mcp": {
      "status": 200,
-     "hash": "c04f8745cf2732c4",
-     "bytes": 20307
+     "hash": "9db629daca18a9ce",
+     "sig": "575ea07ca54df405",
+     "bytes": 20325
     }
    },
    "repos": {
@@ -3737,12 +3953,15 @@
     },
     "llms:https://docs.dhanhq.co/llms.txt": {
      "status": 200,
-     "hash": "91ec294b475683b0",
-     "bytes": 2764
+     "hash": "ab9944be3b338ccf",
+     "sig": "e6e42de9bf8ded2d",
+     "bytes": 39765
     },
     "llms:https://docs.dhanhq.co/llms-full.txt": {
-     "status": 404,
-     "soft404": true
+     "status": 200,
+     "hash": "399f4137ab360691",
+     "sig": "4765a68d21032482",
+     "bytes": 522543
     },
     "openapi:https://docs.dhanhq.co/openapi.json": {
      "status": 404,
@@ -3780,8 +3999,9 @@
     },
     "page:https://ai.dukascopy.com/": {
      "status": 200,
-     "hash": "b212aef18f387756",
-     "bytes": 6424
+     "hash": "21f8c759ad2b3786",
+     "sig": "d5db455355f620a7",
+     "bytes": 8435
     }
    },
    "repos": {}
@@ -3807,8 +4027,9 @@
     },
     "page:https://github.com/tradernet-api/tradernet-mcp-claude": {
      "status": 200,
-     "hash": "7ef7eedeb7a2472c",
-     "bytes": 11315
+     "hash": "dbd31f8850e68ef5",
+     "sig": "751c93a7718a5e11",
+     "bytes": 11333
     }
    },
    "repos": {
@@ -3832,6 +4053,7 @@
     "llms:https://fundednext.com/llms.txt": {
      "status": 200,
      "hash": "a43b4b1d7fefe92e",
+     "sig": "4069614bc0a84fa8",
      "bytes": 150006
     },
     "llms:https://fundednext.com/llms-full.txt": {
@@ -3851,8 +4073,9 @@
     },
     "page:https://fundednext.com/mcp": {
      "status": 200,
-     "hash": "797f93debaeef3a2",
-     "bytes": 7017
+     "hash": "e9253be17c7ea2e4",
+     "sig": "30e7487e2b187d74",
+     "bytes": 7270
     }
    },
    "repos": {}
@@ -3864,7 +4087,7 @@
      "alive": true
     },
     "mcp:https://mcp.fyers.in/mcp": {
-     "status": 200,
+     "status": 401,
      "alive": true
     },
     "llms:https://support.fyers.in/llms.txt": {
@@ -3888,6 +4111,7 @@
     "page:https://support.fyers.in/portal/en/kb/articles/what-connections-are-available-with-fyers-mcp": {
      "status": 200,
      "hash": "e3b0c44298fc1c14",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 0
     }
    },
@@ -3923,6 +4147,7 @@
     "page:https://github.com/gate/gate-mcp": {
      "status": 200,
      "hash": "a659af6427c0c99e",
+     "sig": "00c42bc19fd8d923",
      "bytes": 22320
     }
    },
@@ -3946,22 +4171,9 @@
   },
   "groww": {
    "probes": {
-    "mcp:https://groww.in/updates/groww-mcp": {
-     "status": 200,
-     "alive": true
-    },
     "mcp:https://mcp.groww.in/mcp": {
      "status": 401,
      "alive": true
-    },
-    "llms:https://groww.in/llms.txt": {
-     "status": 404
-    },
-    "llms:https://groww.in/llms-full.txt": {
-     "status": 404
-    },
-    "openapi:https://groww.in/openapi.json": {
-     "status": 404
     },
     "llms:https://mcp.groww.in/llms.txt": {
      "status": 404
@@ -3972,10 +4184,8 @@
     "openapi:https://mcp.groww.in/openapi.json": {
      "status": 404
     },
-    "page:https://groww.in/updates/groww-mcp": {
-     "status": 200,
-     "hash": "921d410a4fee144e",
-     "bytes": 13733
+    "page:https://mcp.groww.in/mcp": {
+     "status": 401
     }
    },
    "repos": {}
@@ -3984,8 +4194,9 @@
    "probes": {
     "page:https://github.com/htx-exchange/htx-skills-hub": {
      "status": 200,
-     "hash": "9e2859b39de6d411",
-     "bytes": 7144
+     "hash": "96a410da93d4e83a",
+     "sig": "377b938f0630fe30",
+     "bytes": 7162
     }
    },
    "repos": {
@@ -4009,11 +4220,13 @@
     "llms:https://www.kotakneo.com/llms.txt": {
      "status": 200,
      "hash": "452771f91e1ccd4b",
+     "sig": "8eb19b10e0a59819",
      "bytes": 19031
     },
     "llms:https://www.kotakneo.com/llms-full.txt": {
      "status": 200,
      "hash": "35f34d93b6a47e54",
+     "sig": "e717d7a5311d2943",
      "bytes": 364987
     },
     "openapi:https://www.kotakneo.com/openapi.json": {
@@ -4033,8 +4246,9 @@
     },
     "page:https://www.kotakneo.com/platform/kotak-neo-mcp/": {
      "status": 200,
-     "hash": "4c9ebd2c3472012a",
-     "bytes": 20393
+     "hash": "a5177d5d627c44e8",
+     "sig": "31ebf2e950bae102",
+     "bytes": 20511
     }
    },
    "repos": {}
@@ -4043,13 +4257,14 @@
    "probes": {
     "page:https://github.com/luno/luno-mcp": {
      "status": 200,
-     "hash": "8117d361048b5ada",
-     "bytes": 14360
+     "hash": "0011b74a97b9fbf5",
+     "sig": "60e72c3e4f413701",
+     "bytes": 14378
     }
    },
    "repos": {
     "luno/luno-mcp": {
-     "pushed": "2026-10-30",
+     "pushed": "2026-12-11",
      "archived": false,
      "tag": "v0.6.3"
     }
@@ -4060,6 +4275,7 @@
     "page:https://github.com/mexcdevelop/mexc-cli": {
      "status": 200,
      "hash": "3571369a7a929d00",
+     "sig": "413efe8840299c5a",
      "bytes": 12893
     }
    },
@@ -4075,8 +4291,9 @@
    "probes": {
     "page:https://github.com/revolut-engineering/revolut-agent-skills": {
      "status": 200,
-     "hash": "cc4689b86cba688c",
-     "bytes": 6865
+     "hash": "56000410d1f39669",
+     "sig": "daf0b873dba66b32",
+     "bytes": 6881
     }
    },
    "repos": {
@@ -4117,8 +4334,9 @@
     },
     "page:https://the5ers.com/the5ers-mcp/": {
      "status": 200,
-     "hash": "e90bf52e83abde96",
-     "bytes": 8814
+     "hash": "858e96889291f6a7",
+     "sig": "eeaece4c4783160c",
+     "bytes": 8861
     }
    },
    "repos": {}
@@ -4157,8 +4375,9 @@
     },
     "page:https://www.woodstock.club/ja/mcp": {
      "status": 200,
-     "hash": "f7c00e04007ebbd9",
-     "bytes": 3498
+     "hash": "594302f14d11b943",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 3475
     }
    },
    "repos": {}
@@ -4167,8 +4386,9 @@
    "probes": {
     "llms:https://xbtfx.com/llms.txt": {
      "status": 200,
-     "hash": "6d936e5fde0f03a4",
-     "bytes": 13885
+     "hash": "dc7d20281a151b47",
+     "sig": "3f521532ea10d1a0",
+     "bytes": 14805
     },
     "llms:https://xbtfx.com/llms-full.txt": {
      "status": 404
@@ -4178,8 +4398,9 @@
     },
     "page:https://github.com/xbtfx/xbtfx-mcp-server": {
      "status": 200,
-     "hash": "fa2b761b7287b171",
-     "bytes": 6000
+     "hash": "ee7aeb5a41271cba",
+     "sig": "3eefb7c5a71b77c9",
+     "bytes": 6018
     }
    },
    "repos": {
@@ -4194,8 +4415,9 @@
    "probes": {
     "page:https://docs.b2broker.com/b2trader/terminal/connect-your-ai-agent/overview": {
      "status": 200,
-     "hash": "56d97cc6e05ac993",
-     "bytes": 5882
+     "hash": "f0148090b64f5cea",
+     "sig": "970324c6441a0aa9",
+     "bytes": 5849
     },
     "mcp:https://docs.b2broker.com/api/mcp": {
      "status": 200,
@@ -4203,18 +4425,21 @@
     },
     "page:https://docs.b2broker.com/b2trader/terminal/connect-your-ai-agent/": {
      "status": 200,
-     "hash": "56d97cc6e05ac993",
-     "bytes": 5882
+     "hash": "f0148090b64f5cea",
+     "sig": "970324c6441a0aa9",
+     "bytes": 5849
     },
     "llms:https://docs.b2broker.com/llms.txt": {
      "status": 200,
-     "hash": "32a9e9983ce5065e",
-     "bytes": 1817900
+     "hash": "47063ae294cad792",
+     "sig": "b8176bf87fd18f70",
+     "bytes": 1939310
     },
     "llms:https://docs.b2broker.com/llms-full.txt": {
      "status": 200,
-     "hash": "c234f874dcd78372",
-     "bytes": 16619091
+     "hash": "04bc5c9604444833",
+     "sig": "f33f218c5569cea0",
+     "bytes": 14817917
     },
     "openapi:https://docs.b2broker.com/openapi.json": {
      "status": 404,
@@ -4228,11 +4453,13 @@
     "page:https://fortex.com/en/news/agentic-ai-trading-workflows-for-brokerages/": {
      "status": 200,
      "hash": "b89731065680381e",
+     "sig": "f6c16391bdea1c2a",
      "bytes": 2727
     },
     "page:https://fortex.com/en/news/fortex-7-ai-integration-for-brokerages/": {
      "status": 200,
      "hash": "ce34d901f5cf6147",
+     "sig": "b28ceaf8c32d8f9a",
      "bytes": 2625
     },
     "llms:https://fortex.com/llms.txt": {
@@ -4262,18 +4489,21 @@
     },
     "page:https://www.financemagnates.com/forex/technology/leverate-lets-brokers-clients-place-trades-by-chatting-with-chatgpt-or-claude/": {
      "status": 200,
-     "hash": "778dae39319f88cb",
-     "bytes": 57123
+     "hash": "a4ef13f271a75ede",
+     "sig": "926f07c8b975d3c0",
+     "bytes": 51669
     },
     "llms:https://leverate.com/llms.txt": {
      "status": 200,
-     "hash": "7fe15af5e9efe6fa",
-     "bytes": 20063
+     "hash": "a10ac07bb649c86b",
+     "sig": "40bbd8d27804a16c",
+     "bytes": 22321
     },
     "llms:https://leverate.com/llms-full.txt": {
      "status": 200,
-     "hash": "1c95dccde63a7ede",
-     "bytes": 1997009
+     "hash": "fb6eac7df97c5474",
+     "sig": "e2a5b81662822556",
+     "bytes": 2075062
     },
     "openapi:https://leverate.com/openapi.json": {
      "status": 404
@@ -4298,8 +4528,9 @@
     },
     "page:https://leverate.com/mcp": {
      "status": 200,
-     "hash": "7b63e45d892e6806",
-     "bytes": 14688
+     "hash": "8c43371449a42c36",
+     "sig": "00050fb502947a50",
+     "bytes": 15093
     }
    },
    "repos": {}
@@ -4320,8 +4551,9 @@
     },
     "page:https://match-trader.com/match-trader-brings-ai-assistants-directly-to-broker-data-via-model-context-protocol/": {
      "status": 200,
-     "hash": "139bd5224ecf8100",
-     "bytes": 12817
+     "hash": "0bfe8f4f26d83842",
+     "sig": "fbd8f7162d9b3532",
+     "bytes": 13169
     },
     "mcp:https://www.financemagnates.com/forex/match-trade-adds-retail-traders-to-mcp-after-brokers-and-prop-firms/": {
      "status": 200,
@@ -4343,7 +4575,7 @@
      "status": 404
     },
     "openapi:https://mcp.match-trader.com/openapi.json": {
-     "status": 403
+     "status": 404
     },
     "llms:https://www.financemagnates.com/llms.txt": {
      "status": 404
@@ -4356,8 +4588,9 @@
     },
     "page:https://match-trader.com/mcp-for-traders/": {
      "status": 200,
-     "hash": "fda441c664dbf27d",
-     "bytes": 20800
+     "hash": "2d9a96b5b10082c8",
+     "sig": "62f99e87ede5a190",
+     "bytes": 21152
     }
    },
    "repos": {}
@@ -4370,13 +4603,15 @@
     },
     "page:https://www.metatrader5.com/en/releasenotes/terminal/2470": {
      "status": 200,
-     "hash": "b7cbd6910ad82293",
-     "bytes": 4963
+     "hash": "b340d0722959f7c5",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 4977
     },
     "page:https://www.mql5.com/en/articles/21905": {
      "status": 200,
-     "hash": "535101f83a03abc1",
-     "bytes": 40492
+     "hash": "bb391af1cb22f8ae",
+     "sig": "6519af00f6cd4681",
+     "bytes": 40800
     },
     "mcp:https://www.financemagnates.com/forex/metatrader-5-beta-adds-native-ai-agents-and-mcp-support-identity-and-broker-tools-also-get-an-overhaul/": {
      "status": 200,
@@ -4385,6 +4620,7 @@
     "llms:https://www.metatrader5.com/llms.txt": {
      "status": 200,
      "hash": "1e35772c33529bdf",
+     "sig": "e3b0c44298fc1c14",
      "bytes": 3605
     },
     "llms:https://www.metatrader5.com/llms-full.txt": {
@@ -4396,6 +4632,7 @@
     "llms:https://www.mql5.com/llms.txt": {
      "status": 200,
      "hash": "427b10cf81331b74",
+     "sig": "b38582637b3e9aab",
      "bytes": 1870
     },
     "llms:https://www.mql5.com/llms-full.txt": {
@@ -4415,8 +4652,9 @@
     },
     "page:https://www.metatrader5.com/en/terminal/help/mcp_and_ai": {
      "status": 200,
-     "hash": "c6f07437511a3de0",
-     "bytes": 6857
+     "hash": "27e2051feaf0c8c3",
+     "sig": "28069af54e9fdb9f",
+     "bytes": 6871
     }
    },
    "repos": {}
@@ -4425,8 +4663,9 @@
    "probes": {
     "page:https://github.com/yourbourse/trade-server-mcp": {
      "status": 200,
-     "hash": "17287d38703fae67",
-     "bytes": 16965
+     "hash": "ee64d314529f803c",
+     "sig": "a5d948fa181979a7",
+     "bytes": 17007
     }
    },
    "repos": {
@@ -4442,6 +4681,7 @@
     "page:https://de.scalable.capital/en/agentic-investing": {
      "status": 200,
      "hash": "73831d5077ccf919",
+     "sig": "1dbbbdb6eb17af84",
      "bytes": 7027
     },
     "mcp:https://mcp.scalable.capital/mcp": {
@@ -4455,11 +4695,13 @@
     "page:https://help.scalable.capital/en/agentic-investing-aac939f8/how-are-orders-approved-and-protected-when-using-scalabl-d16595b5": {
      "status": 200,
      "hash": "a3660d0cafab8964",
+     "sig": "3d643863a8bdee8c",
      "bytes": 3582
     },
     "llms:https://de.scalable.capital/llms.txt": {
      "status": 200,
      "hash": "4b540b4233abb94c",
+     "sig": "77c8bb0414ef784f",
      "bytes": 6653
     },
     "llms:https://de.scalable.capital/llms-full.txt": {
@@ -4480,6 +4722,7 @@
     "llms:https://help.scalable.capital/llms.txt": {
      "status": 200,
      "hash": "46dad03afbe8cf08",
+     "sig": "dc56b9dc2cd73479",
      "bytes": 556714
     },
     "llms:https://help.scalable.capital/llms-full.txt": {
@@ -4492,6 +4735,36 @@
     }
    },
    "repos": {}
+  },
+  "luxalgo-broker-sdk": {
+   "probes": {
+    "mcp:https://mcp.luxalgo.com/mcp": {
+     "status": 200,
+     "alive": true
+    },
+    "llms:https://mcp.luxalgo.com/llms.txt": {
+     "status": 405
+    },
+    "llms:https://mcp.luxalgo.com/llms-full.txt": {
+     "status": 405
+    },
+    "openapi:https://mcp.luxalgo.com/openapi.json": {
+     "status": 405
+    },
+    "page:https://github.com/LuxAlgo/broker-sdk": {
+     "status": 200,
+     "hash": "d3e24074be39494b",
+     "sig": "34b5e7feac7dad9e",
+     "bytes": 16695
+    }
+   },
+   "repos": {
+    "LuxAlgo/broker-sdk": {
+     "pushed": "2026-12-11",
+     "archived": false,
+     "tag": null
+    }
+   }
   }
  }
 }

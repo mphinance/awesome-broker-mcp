@@ -10,7 +10,7 @@ confirm_step: unknown
 auth: unknown
 asset_classes: [cfds, forex]   # CFDs, forex, indices via xStation
 source_url: https://github.com/mcp-research/sharplygroup__xtb-mcp-server
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: low
 ---
 
@@ -47,7 +47,9 @@ longer published.
 
 - DEAD UPSTREAM: https://github.com/sharplygroup/xtb-mcp-server returns HTTP 404 and
   the sharplygroup org page confirms 'This organization has no public repositories.'
-  Only mirrors survive. Confidence is low for this reason — do not present this as an
+  Only mirrors and npm packages survive, including the original
+  [`@sharplygroup/xtb-mcp-server`](https://registry.npmjs.org/@sharplygroup/xtb-mcp-server) 0.1.2
+  (last modified 2025-03-01, repository field points at the dead repo). Confidence is low for this reason — do not present this as an
   installable, maintained route.
 - AGGREGATOR ECHO: glama, playbooks, pulsemcp, mcp.so, hexmos, ubos.tech and
   mcp.aibase all still list this server with working-looking pages. They are all
@@ -66,7 +68,7 @@ longer published.
 
 ## Sources
 
-Re-checked 2026-11-11: upstream still HTTP 404, mirror still 1 star (last push 2025-03-01), npm @mseep/xtb-mcp-server still 0.1.2 (2025-04-17).
+Re-checked 2026-11-11 and 2026-12-12: upstream still HTTP 404, org still has no public repos, mirror still 1 star (last push 2025-03-01), npm @mseep/xtb-mcp-server still 0.1.2 (2025-04-17), npm @sharplygroup/xtb-mcp-server still served at 0.1.2.
 
 Checked directly on 2026-07-16:
 

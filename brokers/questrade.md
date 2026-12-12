@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: api-key              # Questrade OAuth2 refresh token held by the server
 asset_classes: []          # quotes, positions, balances exposed; asset classes not stated
 source_url: https://github.com/zachmelin/QuestradeMCP
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -69,6 +69,8 @@ READMEs read 2026-11-11; stars and last push as of that date. All hold a Questra
 
 
 ## Sources
+
+Re-checked 2026-12-12: zachmelin, Mathuran and DrWheelicus READMEs (all still read-only; DrWheelicus lists the same 8 tools) and a GitHub repo search (no first-party server).
 
 Checked directly on 2026-11-11: READMEs and repo metadata of the repos in the section above via the GitHub API, plus `gh search repos` for "questrade" with mcp, skills, agent and cli.
 

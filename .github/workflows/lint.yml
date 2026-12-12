@@ -48,6 +48,8 @@ jobs:
         # Badge/header counts are derived from entry frontmatter; this fails if they drift.
         # Fix locally with: node scripts/check-readme-stats.mjs --fix
         run: node scripts/check-readme-stats.mjs
+      - name: Upstream-watch noise filter tests
+        run: node --test scripts/test-upstream-signal.mjs
 
   chart:
     runs-on: ubuntu-latest
@@ -90,6 +92,7 @@ jobs:
             --exclude 'github\.com/wealthsimple/wealthsimple-mcp-server'
             --exclude 'github\.com/sharplygroup/xtb-mcp-server'
             --exclude 'mcp\.kite\.trade'
+            --exclude 'agent\.binance\.com/mcp'
             --exclude 'webapi\.tradezero\.com'
             --exclude 'snaptrade\.com/brokerages/fidelity'
             --exclude 'github\.com/tylerflar/claude-fidelity-mcp'
@@ -112,6 +115,7 @@ jobs:
           # Also excluded: two repos that 404 now (deriv, trading212), a gate.io MCP root that
           # answers 503 to a plain GET, and connecttrade's cookbook anchors (the page builds its
           # headings client-side, so lychee never sees the fragments).
+          # agent.binance.com/mcp is a live MCP endpoint: 404 to GET, 401 to an initialize POST.
           # Our own Pages site is excluded because pages.yml deploys it in the same push, so a
           # PR (or the race on main) would see a 404 that is not a real break.
           fail: true

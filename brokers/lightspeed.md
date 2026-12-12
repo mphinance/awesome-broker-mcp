@@ -10,7 +10,7 @@ confirm_step: tool-flow    # ConnectTrade mandatory two-step trade confirmation
 auth: unknown              # ConnectTrade platform credentials, type not stated
 asset_classes: [stocks, options]   # per ConnectTrade capability matrix
 source_url: https://lightspeed.com/trading/api-trading
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 

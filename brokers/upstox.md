@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth                 # daily re-authorization
 asset_classes: [funds]      # mutual funds named; holdings/positions classes not stated
 source_url: https://upstox.com/developer/api-documentation/mcp-integration/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -58,7 +58,7 @@ Upstox's own server is read-only, but at least one community server exposes an o
 
 ## Sources
 
-Checked directly on 2026-07-16 and re-read 2026-11-11:
+Checked directly on 2026-07-16 and re-read 2026-11-11; the MCP integration page again on 2026-12-12 (still read-only):
 
 - <https://upstox.com/developer/api-documentation/mcp-integration/> (confirms read-only quote, OAuth, daily re-authorization, plugin marketplace commands, active non-dormant account)
 - <https://mcp.upstox.com/mcp> (initialize probe, 401)

@@ -10,7 +10,7 @@ confirm_step: client-only  # destructiveHint on write tools, approval depends on
 auth: oauth                # OAuth 2.1
 asset_classes: [futures, prediction-markets]   # futures and event contracts
 source_url: https://docs.ninjatrader.com/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -34,8 +34,8 @@ Official companion repo (found 2026-11-11, README read):
 [`NT-NinjaTrader/mcp-skills`](https://github.com/NT-NinjaTrader/mcp-skills), 13 Agent Skills
 (pretrade-risk, position-watchdog, scale-manager, market-context, contract-intel,
 correlation-hedge, event-watch, alerts-composer, risk-coach, trade-journal, trade-replay,
-trade-debrief, chart-render) that drive the official MCP server. Apache-2.0, 9 stars, last
-push 2026-11-06, not archived, no deprecation notice. The README says the skills propose
+trade-debrief, chart-render) that drive the official MCP server. Apache-2.0, 11 stars, last
+push 2026-12-12 (recent commits are dependency bumps), not archived, no deprecation notice. The README says the skills propose
 orders and never submit them, and you approve every payload; the plugin bundles the Demo and
 Live server connections. Install: `/plugin marketplace add NT-NinjaTrader/mcp-skills` or
 `npx skills add NT-NinjaTrader/mcp-skills` (skills only, register the server separately).
@@ -98,6 +98,8 @@ read-only use depends on the permissions you approve on the consent screen.
   (read-only order-flow bridge).
 
 ## Sources
+
+Re-checked 2026-12-12: docs.ninjatrader.com/mcp (.md pages: overview, connect, authentication, safety, pre-trade risk, tools), 401 probes on Demo and Live, the mcp-skills README, AGENTS.md, mcp.json and plugin manifests (both servers still bundled), and crosstrade.io/llms.txt.
 
 Checked directly on 2026-07-16, official docs, endpoint probes (401 with OAuth metadata on both Demo and Live) and CrossTrade llms.txt re-read 2026-11-11:
 

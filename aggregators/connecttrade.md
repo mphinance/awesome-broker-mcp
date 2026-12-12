@@ -10,7 +10,7 @@ confirm_step: tool-flow    # create_order -> confirm_trade(confirmation_id), 2 m
 auth: api-key              # bearer JWT minted from platform credentials
 asset_classes: [stocks, options, futures, crypto]   # per broker matrix
 source_url: https://connecttrade.com/docs/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -20,7 +20,7 @@ confidence: high
 
 A hosted, trading-capable, multi-broker aggregator with its own **official MCP server, now
 documented for production use**. ConnectTrade is a B2B product: fintech platforms get one
-integration across 21 brokers, and AI agents reach those brokers through the MCP server.
+integration across 20 brokers, and AI agents reach those brokers through the MCP server.
 
 From ConnectTrade's own llms.txt: *"The MCP server is available for production use.
 Customers with Connect Trade platform credentials and a connected user can get started."*
@@ -43,8 +43,9 @@ Endpoint: `https://mcp.connecttrade.com/mcp` (Streamable HTTP). A POST `initiali
 returns 401 without a token, so it is live and behind auth.
 
 You need **platform credentials** (`client_id` + `client_secret`, issued by ConnectTrade;
-the docs point to their contact page) and a provisioned, broker-connected user (`user_id` + `user_secret`).
-This is not a consumer signup. Then:
+the MCP guide links a self-serve signup at
+<https://portal.connecttrade.com/signup>) and a provisioned, broker-connected user (`user_id` + `user_secret`).
+The product is built for platforms rather than consumers. Then:
 
 1. Mint a short-lived JWT (1 hour) from `POST https://api.connecttrade.com/auth/tokens/user`
    with `{"scopes": ["read"]}` for read-only or `{"scopes": ["read", "trade"]}` to trade.
@@ -57,7 +58,7 @@ claude mcp add --transport http connecttrade https://mcp.connecttrade.com/mcp \
 
 When the JWT expires MCP calls return 401 and you re-mint. The MCP guide says the JWT is
 valid for 1 hour (cache it, re-mint within about 5 minutes of expiry), but the REST docs in
-llms.txt and llms-full.txt (read 2026-11-11) say the user token is 15 minutes, with no
+llms.txt and llms-full.txt (read 2026-12-12) say the user token is 15 minutes, with no
 refresh tokens. The two disagree, so plan for the shorter lifetime. A sample client
 (`ct-sample-mcp-client`, FastAPI + Claude API tool calling) is referenced in the guide.
 
@@ -67,8 +68,8 @@ streams at `wss://stream.connecttrade.com` (account data) and
 
 ## Trading scope
 
-ConnectTrade's own capability matrix (read 2026-10-09) lists **21 brokers**, of which **11
-support equities trading** and options: Alpaca, Interactive Brokers, Lightspeed, moomoo,
+ConnectTrade's own capability matrix (read 2026-12-12) lists **20 brokers**, of which **10
+support equities trading** and options (moomoo, listed earlier, is gone): Alpaca, Interactive Brokers, Lightspeed,
 Public, Sterling Trading Technologies, tastytrade, TradeStation, Tradier, TradeZero and
 Webull. Futures: Interactive Brokers, tastytrade, TradeStation, Tradier, Webull. Crypto:
 Alpaca, Public, tastytrade, Webull. Paper trading: Alpaca, TradeStation, Tradier, TradeZero.
@@ -106,8 +107,9 @@ Documented in the integration guide:
   calls `confirm_trade`". It does not say how the server verifies a human made that
   decision, so the control is as strong as your client's human-in-the-loop. The guide itself
   tells integrators to build "a confirmation flow for trades".
-- B2B only: needs platform credentials from ConnectTrade and an already-connected user.
-  Per llms-full.txt (2026-11-11), pricing is Builder $19/month (month-to-month, 10 connected users), Growth $500/month (annual commitment, 500 users, $1.00/month per extra user) and Enterprise (custom).
+- Needs platform credentials from ConnectTrade and an already-connected user.
+  Per the pricing page and llms.txt (2026-12-12): Builder $19/month (month-to-month, up to 10 connected accounts, 7-day free trial), Growth $500/month (annual commitment, 500 users, $1.00/month per extra user) and Enterprise (custom).
+- **The Builder plan does not include the full broker network:** live trading is at tastytrade only, Schwab and Fidelity are read-only, and paper trading is at Alpaca, TradeStation and TradeZero.
 - Tool names beyond `create_order` and `confirm_trade` were not listed in the pages read, and
   the server was not exercised with credentials.
 - The broker matrix is ConnectTrade's own claim; individual broker capabilities were not
@@ -116,6 +118,8 @@ Documented in the integration guide:
   `/docs/mcp`, which is where to look, not the spec.
 
 ## Sources
+
+Re-read on 2026-12-12: <https://connecttrade.com/docs/mcp>, <https://connecttrade.com/llms.txt>, <https://connecttrade.com/llms-full.txt>, <https://connecttrade.com/pricing>; `https://mcp.connecttrade.com/mcp` still returns 401 without a token.
 
 Re-read on 2026-11-11: <https://connecttrade.com/docs/mcp>, <https://connecttrade.com/llms.txt>, <https://connecttrade.com/llms-full.txt> (broker matrix unchanged: 21 brokers).
 

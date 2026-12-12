@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth
 asset_classes: [cfds]     # read-only view of an IG CFD account
 source_url: https://www.ig.com/au/trading-platforms/ai-assistant
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 

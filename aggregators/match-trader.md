@@ -6,11 +6,11 @@ trading: true
 server_type: remote
 trading_via: official      # MCP for Traders
 paper_mode: unknown        # demo vs live not stated
-confirm_step: unknown      # confirmation in AI app; server vs client enforcement not stated
+confirm_step: client-only  # the page puts the confirmation in the AI client; no server-side step described
 auth: api-key              # Trader API bearer token
 asset_classes: []          # instruments not stated
 source_url: https://match-trader.com/mcp-for-traders/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 
@@ -22,21 +22,21 @@ A platform vendor with two first-party hosted MCP products. **MCP for Traders** 
 
 ## How to connect
 
-MCP for Traders, endpoint `https://mcp.match-trader.com/mcp`. Create a named token in the API Access view for one trading account, pick function-group scopes and a validity of up to one year, then add the URL and an `Authorization: Bearer <token>` header to the AI app. Works with Claude, ChatGPT, Cursor and VS Code per the page.
+MCP for Traders has two servers: full access at `https://mcp.match-trader.com/mcp` and read-only at `https://mcp-read.match-trader.com/mcp` (no trading tools at all, whatever the token allows; per the docs it is listed in the Claude Connectors Directory and signs in through an OAuth window where you paste a Trader API token). For the full-access server, create a named token in the API Access view for one trading account, pick function-group scopes and a validity of up to one year, then add the URL and an `Authorization: Bearer <token>` header to the AI app. Works with Claude, ChatGPT, Cursor and VS Code per the page.
 
-Endpoint probe, 2026-11-11: unauthenticated JSON-RPC `initialize` returns `401` with `www-authenticate: Bearer resource_metadata=...` and "Authorization header with a Trader API Bearer token is required". Live and gated.
+Endpoint probe, 2026-12-12 (both servers): unauthenticated JSON-RPC `initialize` returns `401` with `www-authenticate: Bearer resource_metadata=...` and "Authorization header with a Trader API Bearer token is required". Live and gated.
 
 MCP for Brokers: no endpoint published. Users contact sales, Match-Trade confirms environments and users, then issues personal access tokens (one per person, scoped to Manager, Admin or both). Needs existing Manager or Admin access.
 
 ## Trading scope
 
-Traders: read account, ledger, symbols, candles, open and closed positions; trade open with SL and TP, adjust SL and TP, close in full or part, place, modify and cancel pending orders. Tool names on the page include `get_account_summary`, `list_ledger`, `get_symbols`, `get_candles`, `list_positions`, `list_closed_positions`, `create_pending_order`, `cancel_pending_order`; the full list is in docs that were not opened. Match-Trader accounts only: not MT4 or MT5.
+Traders: read account, ledger, symbols, candles, open and closed positions; trade open with SL and TP, adjust SL and TP, close in full or part, place, modify and cancel pending orders. The docs list 11 data tools on both servers (`get_account`, `get_platform_details`, `get_account_summary`, `get_portfolio_state`, `get_symbols`, `get_quotes`, `get_candles`, `list_positions`, `list_pending_orders`, `list_closed_positions`, `list_ledger`) and 6 trading tools on the full-access server only (`open_position`, `modify_position`, `close_position`, `create_pending_order`, `modify_pending_order`, `cancel_pending_order`). Match-Trader accounts only: not MT4 or MT5.
 
 Brokers: accounts and balances, positions, orders, ledger, group and symbol config, sessions, market data, routing and risk rules. "Stage 2, Act" (group and leverage changes, routing updates) is listed as in development.
 
 ## Safety / guardrails
 
-- Every account-changing action needs the trader's confirmation in their AI app (page wording). Whether the server enforces this or the client does is not stated.
+- Every account-changing action needs the trader's confirmation in their AI app. The page says the AI client shows the tool it intends to call and asks; no server-side confirm step is described, so treat your client's approval prompt as the gate. A read-only token, or the read-only server, is the enforced way to block trading.
 - Tokens are bound to one account, revocable by trader, broker or Support, with per-token and per-user rate limits.
 - MCP orders pass through the same validation, limits and audit trail as the Trader API; the token name appears in the close reason.
 - Broker MCP runs with the permissions of the person who made the request and reads live data without copying it.
@@ -49,6 +49,13 @@ Brokers: accounts and balances, positions, orders, ledger, group and symbol conf
 - No pricing; "Contact sales".
 
 ## Sources
+
+Read directly on 2026-12-12 (also unauthenticated initialize probes of both endpoints):
+
+- <https://match-trader.com/mcp-for-traders/>
+- <https://match-trader.com/mcp-for-brokers/>
+- <https://match-trader.com/match-trader-brings-ai-assistants-directly-to-broker-data-via-model-context-protocol/>
+- <https://app.theneo.io/match-trade/trader-api/mcp> (plus /introduction, /mcp/connect-claude, /mcp/read-only-connector)
 
 Read directly on 2026-11-11:
 

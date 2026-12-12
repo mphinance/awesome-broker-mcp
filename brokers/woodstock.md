@@ -9,8 +9,8 @@ paper_mode: unknown
 confirm_step: client-only   # page warns orders can go through without per-order confirm
 auth: oauth
 asset_classes: [stocks]     # US stocks
-source_url: https://www.woodstock.club/ja/mcp
-last_verified: 2026-11-11
+source_url: https://woodstock.co/ja/mcp
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -33,7 +33,7 @@ The page's example prompts include buying AAPL by yen amount, limit buys and por
 ## Safety / guardrails
 
 - The page warns that, depending on the AI's policy and your prompt, orders can be placed without you confirming each order first. There is no stated built-in confirmation step.
-- Results of trades belong to the customer; AI output is not guaranteed. A separate "MCP agent trading special terms" document exists and was not read.
+- Results of trades belong to the customer; AI output is not guaranteed. The [MCP agent trading special terms](https://woodstock.co/ja/legal/mcp-terms-of-use) say that pressing "agree" on the authorization screen definitively grants that AI agent authority to read trading information and execute orders on your account, that the company only processes what the agent sends, and that it accepts no liability for unexpected or unintended orders (read in Japanese, 2026-12-12, key clauses only).
 - Free to use currently; you supply and pay for the AI provider.
 
 ## Caveats
@@ -44,4 +44,4 @@ The page's example prompts include buying AAPL by yen amount, limit buys and por
 
 ## Sources
 
-Read directly on 2026-11-11: <https://www.woodstock.club/ja/mcp>; endpoint probe of `https://mcp.app.woodstock.co/mcp`.
+Read directly on 2026-11-11 and 2026-12-12: <https://woodstock.co/ja/mcp> (the old `www.woodstock.club` address now 301-redirects there), <https://woodstock.co/ja/legal/mcp-terms-of-use> (2026-12-12); endpoint probe of `https://mcp.app.woodstock.co/mcp` (401 both dates).

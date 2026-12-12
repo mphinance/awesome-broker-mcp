@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: oauth               # UCC plus login link and QR scan in Kotak Neo app, no secrets to the AI
 asset_classes: []         # holdings, positions, quotes; classes not named
 source_url: https://www.kotakneo.com/platform/kotak-neo-mcp/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: high
 ---
 

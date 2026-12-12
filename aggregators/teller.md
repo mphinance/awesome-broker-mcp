@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: api-key              # Teller Application ID + mTLS client certificate
 asset_classes: []          # bank accounts, transactions, balances
 source_url: https://github.com/elcukro/bank-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -19,7 +19,7 @@ confidence: medium
 ## Overview
 
 Teller has no first-party MCP server. It is supported as one provider inside a
-community multi-provider server, elcukro/bank-mcp (54 stars, latest v0.1.3 Feb 2026, last push 2026-05-23),
+community multi-provider server, elcukro/bank-mcp (56 stars, latest npm version 0.2.1 from Feb 2026, last push 2026-05-23),
 which bridges Plaid, Teller, Enable Banking, and Tink to MCP clients. Teller access is
 read-only by design: the server's BankProvider interface exposes only listAccounts,
 listTransactions, and getBalance, with no write, transfer, or payment-initiation
@@ -54,6 +54,8 @@ None.
   summary, not a fetched Teller page — treat as unverified.
 
 ## Sources
+
+Re-checked 2026-12-12: README (still read-only, Teller via mTLS), repo metadata and the npm registry entry for `@bank-mcp/server`.
 
 Checked directly on 2026-11-11 (README and GitHub API; Teller still listed as a US, mTLS provider, read-only BankProvider unchanged):
 

@@ -10,7 +10,7 @@ confirm_step: tool-flow  # prepare-trade/prepare-close signed token required for
 auth: oauth              # or x-user-key plus x-api-key header pair
 asset_classes: []        # not stated in entry
 source_url: https://builders.etoro.com/tools/mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -143,7 +143,9 @@ code that touches eToro keys; the first-party hosted server above is the safer d
 
 ## Sources
 
-Re-read on 2026-11-11: the skill file (v1.23.17, seventeen tools), builders.etoro.com/tools/mcp (still two tools) and the OpenAPI version (v1.400.0). The Agent Portfolios pages changed by a few bytes only.
+Re-read on 2026-12-12: the skill file (still v1.23.17, seventeen tools, prepare then place with a token of about two minutes) and the endpoint (401 without credentials). `builders.etoro.com` and `www.etoro.com` returned 403 to our automated fetch, so the MCP tool page, OpenAPI version and Agent Portfolios pages were **not** re-read.
+
+Read on 2026-11-11: the skill file (v1.23.17, seventeen tools), builders.etoro.com/tools/mcp (still two tools) and the OpenAPI version (v1.400.0). The Agent Portfolios pages changed by a few bytes only.
 
 Checked directly on 2026-10-12:
 

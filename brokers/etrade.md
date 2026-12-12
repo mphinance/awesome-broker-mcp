@@ -2,28 +2,54 @@
 name: E*TRADE
 region: US
 status: community
-trading: false
+trading: true
 server_type: local
-trading_via: none
-paper_mode: unknown
-confirm_step: n/a
+trading_via: community   # sblattj/etrade-mcp with ETRADE_ALLOW_ORDERS=1
+paper_mode: available    # ETRADE_ENV=sandbox; default is prod
+confirm_step: tool-flow  # preview then place with previewId and confirm: true; the model can call both
 auth: oauth              # E*TRADE OAuth 1.0a
-asset_classes: [stocks, options]   # read: quotes, option chains, portfolio
-source_url: https://github.com/davdunc/mcp_etrade
-last_verified: 2026-11-11
-confidence: high
+asset_classes: [stocks, options]
+source_url: https://github.com/sblattj/etrade-mcp
+last_verified: 2026-12-12
+confidence: medium
 ---
 
 # E*TRADE
 
 ## Overview
 
-`davdunc/mcp_etrade` — a community server. **It cannot place orders**, despite
-widespread claims to the contrary.
+No E*TRADE-run MCP server is listed here. Community servers differ sharply on whether they
+can trade, so check which one you are installing:
 
-> ### This entry was wrong, and the correction is instructive
+- **[`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) can place real orders**, only
+  when `ETRADE_ALLOW_ORDERS=1`. Checked in source on 2026-12-12: `src/mcp.ts` registers the
+  preview, place and cancel tools only behind that flag.
+- **[`davdunc/mcp_etrade`](https://github.com/davdunc/mcp_etrade) cannot place orders**,
+  despite widespread claims to the contrary.
+
+## The order-capable server: `sblattj/etrade-mcp`
+
+MIT, 1 star, created 2026-07-20, last push 2026-11-29, npm version 1.0.2, not archived.
+
+```bash
+ETRADE_ENV=sandbox ETRADE_SANDBOX_API_KEY=<key> ETRADE_SANDBOX_API_KEY_SECRET=<secret> \
+  npx -y --package=etrade-mcp etrade-mcp-auth   # one-time OAuth login; the MCP server is `etrade-mcp`
+```
+
+- Read-only unless `ETRADE_ALLOW_ORDERS=1`.
+- `etrade_place_order` accepts only a `previewId` from a recent preview plus `confirm: true`.
+  Previews are single-use and expire after about three minutes. The model can call both steps,
+  so this is not human approval.
+- **The default environment is production** (`src/env.ts`); set `ETRADE_ENV=sandbox` to test.
+- Equities and options, including multi-leg spreads; market, limit, stop and stop-limit.
+- A near-zero-star, single-author project. We read its source for tool registration; we did
+  not run it.
+
+## The read-only server: `davdunc/mcp_etrade`
+
+> ### This entry was once wrong about it, and the correction is instructive
 >
-> We previously listed `trading: true` with "order placement with integrated risk
+> We previously listed this server with "order placement with integrated risk
 > validation." That describes the **Python client library**, not the **MCP tool
 > surface**, and those are not the same thing.
 >
@@ -31,12 +57,12 @@ widespread claims to the contrary.
 > 3 alerts, 4 market data, 4 watchlist, 4 risk. **None of them place, preview, or cancel
 > an order.** `place_order`, `preview_order` and `cancel_order` exist only as methods on
 > `ETradeClient` in `etrade_client.py`, exercised by `tests/test_orders_api.py`. They are
-> never exposed over MCP. An LLM connected to this server has no way to trade.
+> never exposed over MCP.
 >
 > The Glama listing we previously cited as our source actively asserts the server
 > "supports order placement." The repo contradicts it. **The repo wins.**
 
-## How to connect
+## How to connect `davdunc/mcp_etrade`
 
 ```bash
 uvx --from git+https://github.com/davdunc/mcp_etrade.git mcp_etrade
@@ -49,10 +75,10 @@ Or run locally: `python -m mcp_etrade.server`
 
 ## Trading scope
 
-**None over MCP.** Account management, portfolio viewing, real-time quotes, option
-chains, and watchlist management are all available. Order placement is not.
+**None over MCP** for `davdunc/mcp_etrade`. Account management, portfolio viewing, real-time
+quotes, option chains, and watchlist management are available. Order placement is not.
 
-## Safety / guardrails
+## Safety / guardrails (`davdunc/mcp_etrade`)
 
 The risk features are **advisory only** — weaker than our earlier description implied,
 which is the dangerous direction to be wrong in.
@@ -69,7 +95,7 @@ Nothing is automatic and nothing is capped:
 
 Read it as a calculator the model may consult, not a control.
 
-## Caveats
+## Caveats (`davdunc/mcp_etrade`)
 
 - **One commit, ever.** "Initial release", 2025-09-08, never touched since. 8 stars at
   2026-11-11 (up from 6); still no commits since.
@@ -83,17 +109,21 @@ Read it as a calculator the model may consult, not a control.
 
 ## Other community repos
 
-README read 2026-11-11, no clone, so safety claims are README claims and tool registration
-was not verified (see the lesson above: check `list_tools()` before believing an order
-claim). None archived.
+READMEs read 2026-12-12, no clone. Except for `sblattj/etrade-mcp` above, safety claims are README
+claims and tool registration was not verified (check the registered tools before believing an
+order claim). None archived.
 
 | Repo | What it is | Stars | Last push | License |
 |---|---|---|---|---|
 | [`kerryjiang/OpenEtradeMcp`](https://github.com/kerryjiang/OpenEtradeMcp) | .NET global tool; tools auto-generated from E*TRADE's OpenAPI spec; optional MCP-elicitation confirmation for order placement, cancel and modify; sandbox support | 5 | 2026-10-03 | Apache-2.0 |
-| [`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) | npm package; reads always on, order placement opt-in behind a code-enforced preview then place handshake, including multi-leg; OAuth 1.0a with VIP-TOTP renewal | 1 | 2026-11-11 | MIT |
-| [`chrisguidry/etrade-mcp`](https://github.com/chrisguidry/etrade-mcp) | Read-only: 7 tools (accounts, balances, portfolio, transactions, quotes); README says none can place, change or cancel orders | 2 | 2026-11-06 | none listed |
+| [`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) | npm package; reads always on, order placement opt-in behind a code-enforced preview then place handshake, including multi-leg; OAuth 1.0a with VIP-TOTP renewal | 1 | 2026-11-29 | MIT |
+| [`chrisguidry/etrade-mcp`](https://github.com/chrisguidry/etrade-mcp) | Read-only: 7 tools (accounts, balances, portfolio, transactions, quotes); README says none can place, change or cancel orders | 2 | 2026-12-12 | none listed |
 
 ## Sources
+
+Checked directly on 2026-12-12: `sblattj/etrade-mcp` (README, `src/mcp.ts`, `src/env.ts`, `src/tools/`), the
+`davdunc/mcp_etrade` tool names in `server.py` (24, none place orders), and the `kerryjiang` and
+`chrisguidry` READMEs.
 
 Checked directly on 2026-07-16 (repo cloned and tool surface enumerated):
 

@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: none                # morettimarco/fineco-mcp parses manual CSV exports, no live login
 asset_classes: []         # portfolio and order data, classes not named
 source_url: https://github.com/morettimarco/fineco-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -21,9 +21,9 @@ confidence: medium
 No official FinecoBank MCP server; Fineco does not appear in the openbankingtracker
 agentic-banking directory. Two tiny community MCP servers exist and were verified,
 both read-only personal-finance tooling rather than broker integrations:
-morettimarco/fineco-mcp (1 star, 2 commits — ingests Fineco account/portfolio/order
-CSV exports into a local SQLite DB for Claude Desktop) and rock3r/fineco-helper (1
-star — a single self-contained Rust binary serving owner-only remote MCP over cached
+morettimarco/fineco-mcp (4 stars, 2 commits — ingests Fineco account/portfolio/order
+CSV exports into a local SQLite DB for Claude Desktop) and rock3r/fineco-helper (2
+stars — a single self-contained Rust binary serving owner-only remote MCP over cached
 read-only Fineco data: portfolio snapshots, order history, tax data, gated by
 Cloudflare Access).
 
@@ -49,12 +49,14 @@ mutation, ever.'
   FinecoBank'; its README references a credential worker doing read-only Fineco login
   with session cookies, but does not document whether that is an official API or
   scraping — assume scraping and assume ToS risk.
-- Both repos are 2-star (as of 2026-11-11), early-stage, single-author projects (fineco-mcp has 2
+- Both repos have very few stars (4 and 2, as of 2026-12-12) and are early-stage, single-author projects (fineco-mcp has 2
   commits). Not production infrastructure.
 - gabrielerandelli/minus-tracker also surfaces in Fineco/DEGIRO MCP searches but is an
   Italian capital-gains (LIFO/FIFO) tax calculator, not a broker server.
 
 ## Sources
+
+Re-read 2026-12-12: both READMEs; still read-only, no trading tools.
 
 Re-read 2026-11-11: fineco-mcp unchanged (5 tools, last push 2026-03-24). fineco-helper last push 2026-10-15 (docs cleanup); README still says read-only, owner-only behind Cloudflare Access, with rate-limited, gated live-refresh tools that use a real Fineco login (still not stated whether that is an official API).
 

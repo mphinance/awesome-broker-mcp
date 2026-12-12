@@ -10,7 +10,7 @@ confirm_step: n/a
 auth: none               # official docs/schema MCP needs no credentials
 asset_classes: []        # docs and schema only
 source_url: https://tradersview.deriv.com/
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -21,7 +21,7 @@ confidence: medium
 Deriv now has an **official, hosted MCP server, but it is a documentation and schema
 server, not a trading route.** The first-party plugin repo
 [`deriv-com/deriv-api-plugin`](https://github.com/deriv-com/deriv-api-plugin) (README read
-2026-11-11; MIT, 0 stars, last push 2026-11-06, not archived) bundles a hosted MCP at
+2026-12-12; MIT, 0 stars, last push 2026-12-10, not archived) bundles a hosted MCP at
 `https://mcp-api.deriv.com/mcp` plus 8 agent skills. The README describes the MCP's
 purpose as "live schemas, field facts, payload validation, and task guides", needs no
 Deriv sign-in and asks for no API token. An unauthenticated `initialize` POST returns 200
@@ -75,6 +75,8 @@ none. The official hosted server is docs and schema only (no orders, no account 
 - DIY-wrapper candidate: Deriv's WebSocket API is public and well documented.
 
 ## Sources
+
+Re-checked 2026-12-12: the plugin README (MCP still docs and schema only, 8 skills), `initialize` on `mcp-api.deriv.com/mcp` (200), the TradersView page (no MCP text) and the old community repo (404).
 
 Checked directly on 2026-11-11 (unauthenticated `initialize` probe of `mcp-api.deriv.com/mcp`: 200; TradersView page and its llms.txt re-fetched, which describes a free market-analysis site with AI signals and news and no MCP or Model Context Protocol text; fxnewsgroup article has no MCP text either; original repo URL now 404; earlier checks: TradersView page re-fetched: still no MCP/Model Context Protocol text; repo stats re-pulled; developers.deriv.com and api.deriv.com llms.txt contain no MCP mention; npm search for deriv mcp finds no Deriv-published MCP package):
 

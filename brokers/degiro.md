@@ -10,7 +10,7 @@ confirm_step: tool-flow  # check_order returns confirmation_id for confirm_order
 auth: password           # username, password and TOTP seed, private web API
 asset_classes: []        # not stated in entry
 source_url: https://github.com/jaenster/degiro-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -79,6 +79,8 @@ is read-only.
   tool that happens to ship an MCP interface.
 
 ## Sources
+
+Re-read 2026-12-12: both READMEs below; neither repo has been pushed since October 2026.
 
 Checked directly on 2026-11-11 (READMEs of the two repos below) and 2026-07-16 (searches):
 

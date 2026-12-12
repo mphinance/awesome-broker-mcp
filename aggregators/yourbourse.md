@@ -10,7 +10,7 @@ confirm_step: tool-flow    # two-step plan then commit, per README
 auth: password             # YB_LOGIN / YB_PASSWORD; admin can use API keys
 asset_classes: []          # instruments depend on broker, not enumerated
 source_url: https://github.com/yourbourse/trade-server-mcp
-last_verified: 2026-11-11
+last_verified: 2026-12-12
 confidence: medium
 ---
 
@@ -41,5 +41,8 @@ Client mode: 30 tools (trading, account monitoring, market data). Admin mode: 43
 - Single-vendor, young repo, 0 stars.
 
 ## Sources
+
+Re-read 2026-12-12: README and commit list (version 2.2.0, 30 client / 43 admin tools,
+plan then commit unchanged).
 
 Read directly on 2026-11-11: README and repo listing of <https://github.com/yourbourse/trade-server-mcp>; GitHub org `yourbourse`.
