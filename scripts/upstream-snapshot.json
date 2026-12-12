@@ -183,11 +183,77 @@
   },
   "binance": {
    "probes": {
-    "page:https://github.com/TermiX-official/binance-mcp": {
+    "mcp:https://developers.binance.com/en/docs/agent-native/mcp-server/agentic": {
+     "status": 202,
+     "alive": true
+    },
+    "mcp:https://agent.binance.com/mcp/agentic": {
+     "status": 401,
+     "alive": true
+    },
+    "page:https://www.prnewswire.com/apac/news-releases/binance-introduces-agent-os-to-connect-ai-applications-to-financial-infrastructure-302865254.html": {
      "status": 200,
-     "hash": "9b95b34c5fc8e251",
-     "sig": "3dc6f026893b1d0d",
-     "bytes": 10297
+     "hash": "dc7388fd3f81ff44",
+     "sig": "1bad0953d53dc1bf",
+     "bytes": 14097
+    },
+    "page:https://agent.binance.com/.well-known/oauth-authorization-server": {
+     "status": 200,
+     "hash": "d051c615bcede889",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 405
+    },
+    "mcp:https://developers.binance.com/en/docs/agent-native/mcp-server": {
+     "status": 202,
+     "alive": true
+    },
+    "page:https://www.binance.com/en/agent-os": {
+     "status": 202
+    },
+    "llms:https://developers.binance.com/llms.txt": {
+     "status": 404
+    },
+    "llms:https://developers.binance.com/llms-full.txt": {
+     "status": 404
+    },
+    "openapi:https://developers.binance.com/openapi.json": {
+     "status": 404
+    },
+    "llms:https://agent.binance.com/llms.txt": {
+     "status": 404
+    },
+    "llms:https://agent.binance.com/llms-full.txt": {
+     "status": 404
+    },
+    "openapi:https://agent.binance.com/openapi.json": {
+     "status": 404
+    },
+    "llms:https://www.prnewswire.com/llms.txt": {
+     "status": 200,
+     "hash": "01b56f4971446188",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 2575
+    },
+    "llms:https://www.prnewswire.com/llms-full.txt": {
+     "status": 404
+    },
+    "openapi:https://www.prnewswire.com/openapi.json": {
+     "status": 404
+    },
+    "llms:https://www.binance.com/llms.txt": {
+     "status": 200,
+     "hash": "66810f360ac50536",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 8162
+    },
+    "llms:https://www.binance.com/llms-full.txt": {
+     "status": 202
+    },
+    "openapi:https://www.binance.com/openapi.json": {
+     "status": 202
+    },
+    "page:https://developers.binance.com/en/docs/agent-native/mcp-server/agentic": {
+     "status": 202
     }
    },
    "repos": {
@@ -4384,6 +4450,20 @@
   },
   "xbtfx": {
    "probes": {
+    "mcp:https://docs.xbtfx.com/ai/mcp-server/": {
+     "status": 200,
+     "alive": true
+    },
+    "page:https://docs.xbtfx.com/trading-api/authentication/": {
+     "status": 200,
+     "hash": "1d280c8f8cec312d",
+     "sig": "e3b0c44298fc1c14",
+     "bytes": 2928
+    },
+    "mcp:https://registry.npmjs.org/@xbtfx/mcp-trading": {
+     "status": 200,
+     "alive": true
+    },
     "llms:https://xbtfx.com/llms.txt": {
      "status": 200,
      "hash": "dc7d20281a151b47",
@@ -4394,6 +4474,27 @@
      "status": 404
     },
     "openapi:https://xbtfx.com/openapi.json": {
+     "status": 404
+    },
+    "llms:https://docs.xbtfx.com/llms.txt": {
+     "status": 200,
+     "hash": "d73176dc29be6690",
+     "sig": "a42211de55e405db",
+     "bytes": 4279
+    },
+    "llms:https://docs.xbtfx.com/llms-full.txt": {
+     "status": 404
+    },
+    "openapi:https://docs.xbtfx.com/openapi.json": {
+     "status": 404
+    },
+    "llms:https://registry.npmjs.org/llms.txt": {
+     "status": 404
+    },
+    "llms:https://registry.npmjs.org/llms-full.txt": {
+     "status": 404
+    },
+    "openapi:https://registry.npmjs.org/openapi.json": {
      "status": 404
     },
     "page:https://github.com/xbtfx/xbtfx-mcp-server": {
@@ -4601,6 +4702,30 @@
      "status": 200,
      "alive": true
     },
+    "mcp:https://www.metatrader.com/mcp": {
+     "status": 401,
+     "alive": true
+    },
+    "mcp:https://www.metatrader5.com/en/terminal/help/mcp_and_ai/configuration": {
+     "status": 200,
+     "alive": true
+    },
+    "mcp:https://www.metatrader5.com/en/terminal/help/mcp_and_ai/capabilities": {
+     "status": 200,
+     "alive": true
+    },
+    "page:https://www.metatrader5.com/en/releasenotes": {
+     "status": 200,
+     "hash": "d054b9fae6b1e72c",
+     "sig": "673ff6add0d26e0a",
+     "bytes": 89759
+    },
+    "page:https://www.metatrader5.com/en/releasenotes/terminal/2492": {
+     "status": 200,
+     "hash": "af3e3436f032019a",
+     "sig": "10be75815446b7b4",
+     "bytes": 19937
+    },
     "page:https://www.metatrader5.com/en/releasenotes/terminal/2470": {
      "status": 200,
      "hash": "b340d0722959f7c5",
@@ -4627,6 +4752,18 @@
      "status": 404
     },
     "openapi:https://www.metatrader5.com/openapi.json": {
+     "status": 404
+    },
+    "llms:https://www.metatrader.com/llms.txt": {
+     "status": 200,
+     "hash": "c23a69cfd5edc231",
+     "sig": "b38582637b3e9aab",
+     "bytes": 3684
+    },
+    "llms:https://www.metatrader.com/llms-full.txt": {
+     "status": 404
+    },
+    "openapi:https://www.metatrader.com/openapi.json": {
      "status": 404
     },
     "llms:https://www.mql5.com/llms.txt": {

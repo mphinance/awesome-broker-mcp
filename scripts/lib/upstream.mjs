@@ -42,3 +42,9 @@ export function contentChanged(old, cur) {
 export const alreadyDead = (old) => !!old && (old.alive === false || old.status === 404 || old.status === 410);
 
 export const reportPush = (repo, old) => !repo.tag && !!repo.pushed && repo.pushed !== old.pushed;
+
+// No previous probe means an entry started citing the URL, not that the broker shipped it.
+export const reportAppeared = (old) => old !== undefined;
+
+// A removed docs index changes nothing an entry claims, and some hosts 404 it only for CI.
+export const reportGone = (kind) => kind !== "llms";

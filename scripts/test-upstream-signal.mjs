@@ -1,7 +1,7 @@
 // node --test scripts/test-upstream-signal.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { signalHash, pathsHash, contentChanged, alreadyDead, reportPush } from "./lib/upstream.mjs";
+import { signalHash, pathsHash, contentChanged, alreadyDead, reportPush, reportAppeared, reportGone } from "./lib/upstream.mjs";
 
 const page = (body) => `<html><head><script>var n="abc"</script></head><body>${body}</body></html>`;
 const base = page("<nav>Home</nav><p>Orders placed through the MCP server need your approval in the app.</p><footer>Copyright 2026 Example Inc</footer>");
@@ -58,4 +58,14 @@ test("pushes matter only for repos that never publish releases", () => {
   assert.equal(reportPush({ tag: null, pushed: "b" }, { pushed: "a" }), true);
   assert.equal(reportPush({ tag: "v1", pushed: "b" }, { pushed: "a" }), false);
   assert.equal(reportPush({ tag: null, pushed: "a" }, { pushed: "a" }), false);
+});
+
+test("a URL we only just started citing is not a new surface", () => {
+  assert.equal(reportAppeared(undefined), false);
+  assert.equal(reportAppeared({ status: 404 }), true);
+});
+
+test("a vanished llms.txt changes no claim; a vanished API spec might", () => {
+  assert.equal(reportGone("llms"), false);
+  assert.equal(reportGone("openapi"), true);
 });
