@@ -9,6 +9,14 @@ paper_mode: available      # production default, sandbox opt-in via TASTYTRADE_E
 confirm_step: tool-flow    # single-use dry-run token bound to args, 60s expiry
 auth: api-key              # OAuth client id/secret + refresh token in env, no interactive login
 asset_classes: [stocks, options, futures, crypto]   # order tools' instrument_type enum: Equity, Equity Option, Future, Future Option, Cryptocurrency
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/tastytrade/tastytrade-mcp
 context7_id: /websites/developer_tastytrade  # official tastytrade API docs; resolved 2026-12-09
 last_verified: 2026-12-12

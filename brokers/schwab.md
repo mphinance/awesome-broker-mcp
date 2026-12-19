@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown      # official: client "in-the-loop", mechanism undocumented
 auth: oauth
 asset_classes: []          # not enumerated for the official server; community: stocks, options
+bracket_orders: unknown  # the community server (jkoelker) lists bracket orders; the official server's tools are not published
+oco_close: unknown  # the community server (jkoelker) lists OCO; the official server's tools are not published
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://natlawreview.com/press-releases/schwab-announces-platform-enhancements-including-mcp-server-connect-clients
 last_verified: 2026-12-12
 confidence: medium

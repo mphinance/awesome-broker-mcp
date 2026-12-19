@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: tool-flow    # place requires preview_token from matching preview
 auth: oauth                # OAuth 2.0 + PKCE, DCR
 asset_classes: [stocks, etfs, options, futures]   # futures on tastytrade; no crypto orders
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [Trading_previewSimpleOrder, Trading_placeSimpleOrder, Trading_cancelOrder]
+has_safety: true
 source_url: https://docs.snaptrade.com/docs/mcp-server
 last_verified: 2026-12-12
 ---

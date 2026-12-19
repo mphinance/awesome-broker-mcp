@@ -9,6 +9,14 @@ paper_mode: none           # no paper mode found
 confirm_step: client-only  # skill text asks for confirmation, not enforced
 auth: api-key              # API key with Ed25519 request signing
 asset_classes: [crypto]
+bracket_orders: unknown  # TPSL is listed as an order type; whether it is one call is not stated
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/revolut-engineering/revolut-agent-skills
 last_verified: 2026-12-12
 confidence: medium

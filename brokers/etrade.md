@@ -9,6 +9,14 @@ paper_mode: available    # ETRADE_ENV=sandbox; default is prod
 confirm_step: tool-flow  # preview then place with previewId and confirm: true; the model can call both
 auth: oauth              # E*TRADE OAuth 1.0a
 asset_classes: [stocks, options]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: partial  # only one community repo (kerryjiang/OpenEtradeMcp) lists modify
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [etrade_place_order]
+has_safety: true
 source_url: https://github.com/sblattj/etrade-mcp
 last_verified: 2026-12-12
 confidence: medium

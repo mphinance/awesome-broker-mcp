@@ -9,6 +9,14 @@ paper_mode: default      # CAP_ENV defaults to demo
 confirm_step: tool-flow  # preview then separate confirm, 2 min expiry
 auth: api-key            # API key plus custom API password
 asset_classes: [cfds, forex, crypto]   # CFD broker; forex, crypto, commodities, indices
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/capital-com-sv/capital-mcp
 last_verified: 2026-12-12
 confidence: high

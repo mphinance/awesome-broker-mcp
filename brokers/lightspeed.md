@@ -9,6 +9,14 @@ paper_mode: none           # ConnectTrade matrix lists no paper trading for Ligh
 confirm_step: tool-flow    # ConnectTrade mandatory two-step trade confirmation
 auth: unknown              # ConnectTrade platform credentials, type not stated
 asset_classes: [stocks, options]   # per ConnectTrade capability matrix
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://lightspeed.com/trading/api-trading
 last_verified: 2026-12-12
 confidence: medium

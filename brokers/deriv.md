@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: none               # official docs/schema MCP needs no credentials
 asset_classes: []        # docs and schema only
+bracket_orders: no  # official server is docs and schema only; community repo is read-only
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://tradersview.deriv.com/
 last_verified: 2026-12-12
 confidence: medium

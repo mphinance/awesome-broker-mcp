@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown      # built-in Assistant has a confirm setting; nothing stated for external agents
 auth: api-key              # bearer token generated in the terminal for external agents
 asset_classes: []          # instruments not stated
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [trade_send_market_order, trade_send_pending_order, trade_modify_sl_tp, trade_close_single_position, trade_close_by_position, trade_delete_order]
+has_safety: true
 source_url: https://www.metatrader5.com/en/terminal/help/mcp_and_ai
 last_verified: 2026-12-12
 confidence: medium

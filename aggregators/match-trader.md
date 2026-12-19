@@ -9,6 +9,14 @@ paper_mode: unknown        # demo vs live not stated
 confirm_step: client-only  # the page puts the confirmation in the AI client; no server-side step described
 auth: api-key              # Trader API bearer token
 asset_classes: []          # instruments not stated
+bracket_orders: yes  # open a trade with SL and TP
+oco_close: unknown
+cancel_replace: yes  # modify_pending_order
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [open_position, modify_position, close_position, create_pending_order, modify_pending_order, cancel_pending_order]
+has_safety: true
 source_url: https://match-trader.com/mcp-for-traders/
 last_verified: 2026-12-12
 confidence: high

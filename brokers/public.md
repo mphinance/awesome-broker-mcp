@@ -9,6 +9,14 @@ paper_mode: none
 confirm_step: client-only  # hosted: preflight not enforced; local v0.11.0 adds an elicitation gate
 auth: oauth                # Meta Muse path uses an API key; local server uses a secret
 asset_classes: [stocks, etfs, options, crypto, bonds]   # event contracts buyable on local server, hosted not verified
+bracket_orders: yes  # bracket exits via orderClass, equities and options
+oco_close: yes
+cancel_replace: yes
+close_position: yes  # flatten_and_go_short; tax-lot selection when closing
+trailing_stop: yes  # trailing stop-loss legs on bracket and OTO orders
+extended_hours: yes  # 24/5 and extended-hours equity sessions
+order_tools: [place_order, place_multileg_order, place_short_order, buy_event_contract, flatten_and_go_short, cancel_order, cancel_and_replace_order]  # local server tool names (v0.10.0 README); four vertical-spread helpers are not named
+has_safety: true
 source_url: https://public.com/api/docs/templates/hosted-mcp
 last_verified: 2026-12-12
 confidence: high

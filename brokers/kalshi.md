@@ -9,6 +9,14 @@ paper_mode: default       # demo sandbox by default, KALSHI_ENV=prod for real mo
 confirm_step: tool-flow   # order tools return a preview unless confirm=true
 auth: api-key             # Kalshi API key plus RSA private key
 asset_classes: [prediction-markets]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # create/amend/cancel/decrease orders on the community server
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://docs.kalshi.com/getting_started/mcp
 last_verified: 2026-12-12
 confidence: high

@@ -9,6 +9,14 @@ paper_mode: default      # JForex demo only, live not yet published
 confirm_step: unknown    # no confirmation behaviour documented
 auth: oauth              # Dukascopy login window
 asset_classes: []        # not stated; JForex accounts
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: yes  # partial closes; tool names not published
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://ai.dukascopy.com/mcp
 last_verified: 2026-12-12
 confidence: medium

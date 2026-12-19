@@ -9,6 +9,14 @@ paper_mode: available    # demo and live MT5 accounts both supported
 confirm_step: unknown    # page says user approval required, server vs client enforcement not stated
 auth: oauth              # Axi browser sign-in; API key for Claude Desktop via onboarding team
 asset_classes: [forex, cfds]   # MT5 accounts, forex and CFD broker
+bracket_orders: unknown  # place trades with optional stop loss and take profit; tool names not published
+oco_close: partial
+cancel_replace: unknown  # modifies SL/TP on open positions; pending-order amend not stated
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://www.axi.com/int/trading-platforms/mcp
 last_verified: 2026-12-12
 confidence: high

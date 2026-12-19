@@ -9,6 +9,14 @@ paper_mode: available    # prod-vst simulated environment
 confirm_step: client-only   # typed CONFIRM in prod-live is a skill instruction, not server-enforced
 auth: api-key            # BINGX_API_KEY plus secret
 asset_classes: [crypto, futures]   # spot, USDT-M perpetuals, coin-margined contracts
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/BingX-API/api-ai-skills
 last_verified: 2026-12-12
 confidence: medium

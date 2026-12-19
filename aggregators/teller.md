@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: api-key              # Teller Application ID + mTLS client certificate
 asset_classes: []          # bank accounts, transactions, balances
+bracket_orders: no  # read-only by design
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/elcukro/bank-mcp
 last_verified: 2026-12-12
 confidence: medium

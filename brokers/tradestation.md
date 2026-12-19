@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown       # vendor says confirmation required; where enforced not stated
 auth: oauth
 asset_classes: []           # asset classes not named for the official server
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://www.tradestation.com/platforms-and-tools/mcp/
 last_verified: 2026-11-11
 confidence: high

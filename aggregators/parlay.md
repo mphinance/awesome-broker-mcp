@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: oauth                # bearer tokens also for Cursor/Claude Code/Cline
 asset_classes: [prediction-markets]   # read-only market search
+bracket_orders: no  # read-only by design
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://github.com/parlay-run/parlay-mcp
 last_verified: 2026-12-12
 confidence: medium

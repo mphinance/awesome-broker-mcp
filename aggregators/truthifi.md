@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: oauth
 asset_classes: []          # account aggregation, classes not enumerated
+bracket_orders: no  # the page says it cannot place trades
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://truthifi.com/mcp-tools
 last_verified: 2026-12-12
 confidence: high

@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown       # server-side risk checks only; no human confirm described
 auth: unknown               # not described on vendor pages
 asset_classes: []           # scoped to whatever the licensing broker offers
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # order modification and cancellation are listed
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://traderevolution.com/platform/mcp-server/
 last_verified: 2026-11-11
 confidence: medium

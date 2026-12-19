@@ -9,6 +9,14 @@ paper_mode: available      # first-party blog: live or demo account
 confirm_step: tool-flow    # two-phase, trader approves in AI app; enforcement point unstated
 auth: api-key              # account-bound token, protocol not published
 asset_classes: [cfds]      # vendor serves CFD brokers and prop firms
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://leverate.com/blog/mcp-for-traders-trade-by-chat-with-an-ai-trading-assistant/
 last_verified: 2026-12-12
 confidence: medium

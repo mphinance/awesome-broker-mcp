@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: api-key              # Questrade OAuth2 refresh token held by the server
 asset_classes: []          # quotes, positions, balances exposed; asset classes not stated
+bracket_orders: no  # every verified community server is read-only
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/zachmelin/QuestradeMCP
 last_verified: 2026-12-12
 confidence: high

@@ -9,6 +9,14 @@ paper_mode: unknown        # not stated; trades go to a real dedicated MCP accou
 confirm_step: client-only  # in-app trade approvals exist but are off by default for MCP accounts
 auth: oauth
 asset_classes: [stocks, options, crypto]   # no futures
+bracket_orders: unknown  # place_advanced_order exists but the page does not say what an advanced order is
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [review_equity_order, place_equity_order, cancel_equity_order, review_option_order, place_option_order, preview_crypto_order, place_crypto_order, place_advanced_order, review_advanced_order]
+has_safety: true
 source_url: https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/
 last_verified: 2026-12-12
 ---

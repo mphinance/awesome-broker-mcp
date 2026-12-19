@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: human-in-app  # drafts approved in IBKR AI Instructions tab
 auth: oauth               # connector sign-in with IBKR login, no keys shared
 asset_classes: [stocks, etfs, options, futures]  # options and futures added 2026-06-22
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: no  # the 10-tool list has no order-submit, modify or cancel tool; drafts only
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [get_order_instructions]
+has_safety: true
 source_url: https://claude.com/connectors/interactive-brokers
 last_verified: 2026-12-12
 confidence: high

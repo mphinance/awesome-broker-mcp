@@ -9,6 +9,14 @@ paper_mode: default         # code falls back to demo; KyuRish quickstart hardco
 confirm_step: client-only   # no server-side confirm on order tools
 auth: api-key               # Trading 212 API key, Basic Auth
 asset_classes: [stocks, etfs]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [place_market_order, place_limit_order, place_stop_order, place_stop_limit_order, cancel_order]  # names from the two community servers read at source
+has_safety: true
 source_url: https://github.com/RohanAnandPandit/trading212-mcp-server
 last_verified: 2026-12-12
 confidence: high

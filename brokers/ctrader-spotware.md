@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown    # confirmation optional in local server settings or AI client
 auth: api-key            # remote uses per-account bearer token; local uses active cTrader session
 asset_classes: [forex, cfds]   # FX, indices, commodities, crypto CFDs, broker-dependent
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://help.ctrader.com/ctrader-ai-agent-connect/
 last_verified: 2026-12-12
 confidence: high

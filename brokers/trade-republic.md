@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: password              # phone + PIN + 2FA on reverse-engineered WebSocket API
 asset_classes: [bonds]      # j0nl1 bond analytics; other classes not named
+bracket_orders: no  # both verified servers are read-only
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/visusnet/trade-republic-mcp-server
 last_verified: 2026-12-12
 confidence: medium

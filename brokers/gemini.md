@@ -9,6 +9,14 @@ paper_mode: available     # sandbox via GEMINI_API_BASE_URL
 confirm_step: tool-flow   # order, withdraw and transfer tools require confirm: true, which the model sets itself
 auth: api-key             # GEMINI_API_KEY and GEMINI_API_SECRET
 asset_classes: [crypto, prediction-markets]  # prediction-market order calls in the repo
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [gemini_new_order]
+has_safety: true
 source_url: https://developer.gemini.com/agentic/agentic
 last_verified: 2026-12-12
 confidence: high

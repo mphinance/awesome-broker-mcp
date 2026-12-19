@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: client-only  # consent screen at connect, no per-action confirmation
 auth: oauth                # OAuth 2.1 + PKCE, pre-registered clients
 asset_classes: []          # instruments depend on the broker
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://docs.b2broker.com/b2trader/terminal/connect-your-ai-agent/overview
 last_verified: 2026-12-12
 confidence: high

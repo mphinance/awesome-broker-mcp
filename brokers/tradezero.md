@@ -9,6 +9,14 @@ paper_mode: available       # paper vs live decided by which login you authorize
 confirm_step: client-only   # no server-side preview token found
 auth: oauth
 asset_classes: [stocks, options]   # equity, option and multi-leg orders
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [create_order, cancel_order, cancel_all_orders]
+has_safety: true
 source_url: https://developer.tradezero.com/docs/documentation/mcp
 last_verified: 2026-12-12
 confidence: medium

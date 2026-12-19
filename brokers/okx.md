@@ -9,6 +9,14 @@ paper_mode: available      # demo profile (demo = true), --demo or OKX_DEMO=1
 confirm_step: client-only  # no confirm or elicitation in the MCP call handler
 auth: api-key              # keys in ~/.okx/config.toml, signed locally
 asset_classes: [crypto, futures, options, prediction-markets]   # spot, swap, futures, options, event contracts
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/okx/agent-trade-kit
 last_verified: 2026-12-12
 confidence: high

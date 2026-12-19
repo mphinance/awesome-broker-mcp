@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: oauth               # FYERS login window, AI never sees the password
 asset_classes: []         # holdings, positions, funds; classes not named
+bracket_orders: no  # the support page says it does not place or modify orders
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://support.fyers.in/portal/en/kb/articles/what-connections-are-available-with-fyers-mcp
 last_verified: 2026-11-11
 confidence: medium

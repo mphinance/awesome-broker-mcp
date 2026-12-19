@@ -9,6 +9,14 @@ paper_mode: available      # x-papertrading header or LONGBRIDGE_PAPERTRADING; l
 confirm_step: tool-flow    # elicitation form or dry-run 3-digit confirmation_code (v0.18.0)
 auth: oauth                # OAuth 2.1; Agent Auth Code fallback
 asset_classes: [stocks, options, funds]   # US/HK equities, options/warrants, mutual funds
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # order submission, cancellation and replacement
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [cancel_order]
+has_safety: true
 source_url: https://open.longbridge.com/docs/mcp
 last_verified: 2026-12-12
 confidence: high

@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: unknown              # aobathree/oanda-mcp auth not stated
 asset_classes: [forex]     # read-only forex prices and account data
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://developer.oanda.com/
 last_verified: 2026-11-11
 confidence: low

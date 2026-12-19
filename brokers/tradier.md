@@ -9,6 +9,14 @@ paper_mode: available       # PAPER_TRADING header with a paper token
 confirm_step: client-only   # orders execute directly from the tool call
 auth: api-key               # personal access token header
 asset_classes: [stocks, options]
+bracket_orders: yes  # place_oto_order and place_otoco_order
+oco_close: yes  # place_oco_order
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [place_equity_order, place_option_order, place_multileg_option_order, place_oco_order, place_oto_order, place_otoco_order, cancel_order]
+has_safety: true
 source_url: https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp
 context7_id: /websites/tradier  # official Tradier API docs; resolved 2026-12-09
 last_verified: 2026-12-12

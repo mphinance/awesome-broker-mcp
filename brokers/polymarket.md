@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: client-only  # no confirm step; optional spend caps are on main, not yet on npm
 auth: api-key              # wallet private key in POLYMARKET_PRIVATE_KEY
 asset_classes: [prediction-markets]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [place_order, place_market_order]
+has_safety: true
 source_url: https://github.com/BrainDAO/mcp-polymarket
 last_verified: 2026-12-12
 confidence: medium

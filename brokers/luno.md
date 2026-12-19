@@ -9,6 +9,14 @@ paper_mode: none           # no paper mode found; LUNO_API_DOMAIN can point at s
 confirm_step: client-only  # writes gated by ALLOW_WRITE_OPERATIONS, no per-order confirm
 auth: api-key              # API key id + secret
 asset_classes: [crypto]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [create_order, cancel_order]
+has_safety: true
 source_url: https://github.com/luno/luno-mcp
 last_verified: 2026-12-12
 confidence: medium

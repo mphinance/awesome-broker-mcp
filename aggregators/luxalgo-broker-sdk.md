@@ -9,6 +9,14 @@ paper_mode: available      # simulated paper_* tools, off by default
 confirm_step: n/a
 auth: api-key              # varies per broker; some bring-your-own OAuth app
 asset_classes: []          # read-only, 22 brokers, classes not enumerated
+bracket_orders: no  # the MCP broker tools have no trading endpoints; paper_* tools simulate only
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://github.com/LuxAlgo/broker-sdk
 last_verified: 2026-11-27
 ---

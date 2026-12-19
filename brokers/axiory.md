@@ -9,6 +9,14 @@ paper_mode: available    # demo with virtual funds, live flow undocumented
 confirm_step: unknown    # no confirmation step published
 auth: unknown            # no auth flow published
 asset_classes: [forex, stocks, etfs, cfds]   # announcement wording; stock and ETF exposure may be via CFDs
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://axiory.com/who-we-are/company-news/it-s-not-impossible-axiory-ai-bridges-the-gap
 last_verified: 2026-12-12
 confidence: low

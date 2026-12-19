@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown     # page describes no order-confirmation step
 auth: oauth
 asset_classes: [stocks, futures, options]  # stocks and F&O at announcement
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown  # cancel and modify are not stated on the page
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://mcp.groww.in/mcp
 last_verified: 2026-11-11
 confidence: medium

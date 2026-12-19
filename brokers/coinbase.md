@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: client-only   # orders_preview not forced; the official ChatGPT plugin adds confirmation cards
 auth: oauth              # remote OAuth; local CLI uses a CDP API key
 asset_classes: [crypto, stocks, futures]   # spot crypto, eligible US equities, CFM dated futures
+bracket_orders: yes  # attached take-profit/stop-loss exits are mentioned in the safety section
+oco_close: unknown
+cancel_replace: yes
+close_position: yes
+trailing_stop: unknown
+extended_hours: partial  # equities: extended sessions take whole-share limit orders only
+order_tools: [orders_preview, orders_create, orders_edit, orders_cancel, orders_close_position]
+has_safety: true
 source_url: https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp
 last_verified: 2026-12-12
 ---
