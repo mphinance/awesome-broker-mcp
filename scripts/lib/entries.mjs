@@ -114,10 +114,18 @@ export function pickSections(sections, name) {
   });
 }
 
+// The order-mechanics fields: yes | no | partial | unknown. `unknown` means the entry does not say.
+export const ORDER_BOOLEANS = [
+  "bracket_orders", "oco_close", "cancel_replace", "close_position", "trailing_stop", "extended_hours",
+];
+export const ORDER_VALUES = ["yes", "no", "partial", "unknown"];
+export const CONFIDENCE = ["high", "medium", "low"];
+
 // The enum fields whose trailing `# comment` carries nuance an agent must not lose
 // (e.g. `paper_mode: default  # local server; hosted picks live or paper by endpoint`).
 export const NOTE_FIELDS = [
   "status", "trading", "server_type", "trading_via", "paper_mode", "confirm_step", "auth", "asset_classes",
+  ...ORDER_BOOLEANS, "order_tools", "has_safety",
 ];
 
 export const CONTEXT7_ID = /^\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)?$/;
@@ -150,6 +158,14 @@ export function toIndexRecord(e, { repo = DEFAULT_REPO, branch = "main", siteUrl
     days_since_verified: days,
     stale: days === null ? true : days > STALE_DAYS,
     confidence: d.confidence ?? null,
+    bracket_orders: d.bracket_orders ?? "unknown",
+    oco_close: d.oco_close ?? "unknown",
+    cancel_replace: d.cancel_replace ?? "unknown",
+    close_position: d.close_position ?? "unknown",
+    trailing_stop: d.trailing_stop ?? "unknown",
+    extended_hours: d.extended_hours ?? "unknown",
+    order_tools: Array.isArray(d.order_tools) ? d.order_tools : [],
+    has_safety: d.has_safety === "true",
     notes,
     context7_id: d.context7_id || null,
     sections: splitSections(e.body ?? "").map((s) => s.heading),
@@ -177,4 +193,5 @@ export const REQUIRED = [
   "name", "region", "status", "trading", "server_type",
   "trading_via", "paper_mode", "confirm_step", "auth", "asset_classes",
   "source_url", "last_verified",
+  ...ORDER_BOOLEANS, "order_tools", "has_safety",
 ];

@@ -9,9 +9,18 @@ paper_mode: available     # default | available | none | unknown
 confirm_step: tool-flow   # human-in-app | tool-flow | client-only | n/a | unknown   (n/a iff trading: false)
 auth: oauth               # oauth | api-key | password | none | unknown
 asset_classes: [stocks, options]  # stocks, etfs, options, futures, crypto, forex, cfds, bonds, funds, prediction-markets; [] if none/unknown
+bracket_orders: unknown   # yes | no | partial | unknown: take-profit and stop attached to an order, or a bracket/OTO/OTOCO, in ONE call
+oco_close: unknown        # yes | no | partial | unknown: can a position be closed with a one-cancels-other pair
+cancel_replace: unknown   # yes | no | partial | unknown: can a working order be modified in place
+close_position: unknown   # yes | no | partial | unknown: a dedicated close/flatten action for a position
+trailing_stop: unknown    # yes | no | partial | unknown: the broker itself holds the trailing stop (not the agent polling)
+extended_hours: unknown   # yes | no | partial | unknown: orders can be placed outside regular hours
+order_tools: []           # exact tool/function names the entry already states, e.g. [place_order, cancel_order]; [] if none stated
+has_safety: true          # true | false: does the entry have a "## Safety" section? Must match the headings
 source_url: https://example.com/docs/mcp
 # context7_id: /org/project  # optional: Context7 ID of the broker's official API docs
 last_verified: YYYY-MM-DD # the date YOU checked
+# confidence: medium      # optional: high | medium | low
 ---
 
 # Broker Name

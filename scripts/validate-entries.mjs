@@ -6,7 +6,7 @@
 //
 //   node scripts/validate-entries.mjs     # exit 1 on any error
 
-import { loadEntries, ENUMS, ASSET_CLASSES, REQUIRED, CONTEXT7_ID } from "./lib/entries.mjs";
+import { loadEntries, splitSections, ENUMS, ASSET_CLASSES, REQUIRED, CONTEXT7_ID, ORDER_BOOLEANS, ORDER_VALUES, CONFIDENCE } from "./lib/entries.mjs";
 
 const errors = [];
 const entries = loadEntries();
@@ -39,6 +39,32 @@ for (const e of entries) {
 
   if (d.context7_id !== undefined && !CONTEXT7_ID.test(d.context7_id)) {
     err(`context7_id '${d.context7_id}' is not a Context7 library ID like /org/project`);
+  }
+
+  for (const k of ORDER_BOOLEANS) {
+    if (d[k] === undefined) continue;
+    if (Array.isArray(d[k]) || !ORDER_VALUES.includes(d[k])) err(`${k} '${d[k]}' not in ${ORDER_VALUES.join(" | ")}`);
+  }
+
+  if (d.order_tools !== undefined) {
+    if (!Array.isArray(d.order_tools)) err(`order_tools must be a [list] (use [] for none), got '${d.order_tools}'`);
+    else {
+      for (const t of d.order_tools) if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(t)) err(`order_tools: '${t}' is not a bare tool name`);
+      if (new Set(d.order_tools).size !== d.order_tools.length) err("order_tools has a duplicate name");
+    }
+  }
+
+  if (d.confidence !== undefined && (Array.isArray(d.confidence) || !CONFIDENCE.includes(d.confidence))) {
+    err(`confidence '${d.confidence}' not in ${CONFIDENCE.join(" | ")}`);
+  }
+
+  // has_safety must match the headings, so a consumer can trust it without reading the body.
+  if (d.has_safety !== undefined) {
+    if (!["true", "false"].includes(d.has_safety)) err(`has_safety '${d.has_safety}' not in true | false`);
+    else {
+      const actual = splitSections(e.body).some((s) => /^safety/i.test(s.heading));
+      if ((d.has_safety === "true") !== actual) err(`has_safety '${d.has_safety}' but ${actual ? "an" : "no"} '## Safety' section ${actual ? "exists" : "is present"}`);
+    }
   }
 
   // trading: false <=> trading_via: none <=> confirm_step: n/a
