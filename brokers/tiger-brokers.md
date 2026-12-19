@@ -9,6 +9,14 @@ paper_mode: unknown         # OpenAPI has paper accounts; MCP support unconfirme
 confirm_step: client-only   # preview_order exists but nothing forces it
 auth: api-key               # Tiger ID + RSA private key + account in env vars
 asset_classes: [stocks, options, futures]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: no  # no modify/replace-order tool
+close_position: unknown
+trailing_stop: yes  # TRAIL order type handled in code
+extended_hours: yes  # outside-RTH flag on orders
+order_tools: [preview_order, place_order, cancel_order]
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://docs.itigerup.com/docs/mcp
 last_verified: 2026-12-12
 confidence: high

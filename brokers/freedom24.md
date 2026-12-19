@@ -9,6 +9,14 @@ paper_mode: unknown       # README suggests a dedicated test account, no paper m
 confirm_step: tool-flow   # live orders may need a security-session one-time code first
 auth: api-key             # API key and secret as HMAC headers
 asset_classes: []         # asset classes per tool not read
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [orders_put, orders_delete, orders_set_stop_loss]
+has_safety: true
 source_url: https://github.com/tradernet-api/tradernet-mcp-claude
 last_verified: 2026-12-12
 confidence: medium

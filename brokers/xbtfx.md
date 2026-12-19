@@ -9,6 +9,14 @@ paper_mode: unknown         # demo keys not stated
 confirm_step: client-only   # no confirmation step documented
 auth: api-key
 asset_classes: [forex, crypto, stocks]   # also metals, indices, energies on MT5
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # modify_order for pending limit and stop orders
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [trade, place_order, modify_order, cancel_order, close_position, modify_position, close_by, reverse_position, close_all, close_symbol]
+has_safety: true
 source_url: https://github.com/xbtfx/xbtfx-mcp-server
 last_verified: 2026-12-12
 confidence: high

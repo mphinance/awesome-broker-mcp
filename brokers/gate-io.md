@@ -9,6 +9,14 @@ paper_mode: available     # keyless /mcp endpoint offers simulation
 confirm_step: unknown     # OAuth scopes gate access, no confirm step described
 auth: oauth               # Gate OAuth2 with trade scopes
 asset_classes: [crypto, futures, options, cfds, stocks]  # spot, futures, options, delivery, CFD and stock domains
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/gate/gate-mcp
 last_verified: 2026-12-12
 confidence: medium

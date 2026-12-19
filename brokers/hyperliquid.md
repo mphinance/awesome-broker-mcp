@@ -9,6 +9,14 @@ paper_mode: unknown       # testnet flags exist only on other community repos
 confirm_step: unknown
 auth: api-key             # wallet private key via env var
 asset_classes: [crypto, futures]  # spot and perpetuals
+bracket_orders: partial  # only some community repos (README claims); Impa-Ventures lists place_order with conditional orders
+oco_close: unknown
+cancel_replace: unknown  # only some community repos (README claims modify)
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [place_order, cancel_order]
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/Impa-Ventures/hyperliquid-mcp
 last_verified: 2026-12-12
 confidence: medium

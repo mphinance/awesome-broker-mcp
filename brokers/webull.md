@@ -9,6 +9,14 @@ paper_mode: unknown         # Cloud MCP not stated; local OpenAPI MCP defaults t
 confirm_step: human-in-app  # Cloud MCP orders need confirmation in Webull app or desktop
 auth: oauth                 # Cloud MCP OAuth 2.0; OpenAPI MCP uses App Key + Secret
 asset_classes: [stocks, options, futures, crypto, prediction-markets]
+bracket_orders: partial  # combo orders OTO/OCO/OTOCO, US only
+oco_close: unknown  # combo orders OTO/OCO/OTOCO, US only
+cancel_replace: yes  # replace_*_order tools; exact names not listed
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/webull-inc
 last_verified: 2026-12-12
 ---

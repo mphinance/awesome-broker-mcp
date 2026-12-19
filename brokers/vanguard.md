@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: none                  # per connector listing, sign-in not required
 asset_classes: [funds]      # public model portfolio data
+bracket_orders: no  # one tool, public model portfolio data only
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://advisors.vanguard.com/docs/vanguard-advisor-tools-mcp
 last_verified: 2026-12-12
 ---

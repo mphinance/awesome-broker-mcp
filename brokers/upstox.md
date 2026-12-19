@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: oauth                 # daily re-authorization
 asset_classes: [funds]      # mutual funds named; holdings/positions classes not stated
+bracket_orders: no  # the docs say orders cannot be placed or modified through the assistant
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://upstox.com/developer/api-documentation/mcp-integration/
 last_verified: 2026-12-12
 confidence: high

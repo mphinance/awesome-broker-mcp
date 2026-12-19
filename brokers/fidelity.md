@@ -9,6 +9,14 @@ paper_mode: unknown       # dry_run preview is a per-call flag, not a paper acco
 confirm_step: tool-flow   # dry_run defaults true on order tools; model can pass false
 auth: password            # drives your Fidelity web login and 2FA
 asset_classes: []         # entry does not name tradable asset classes
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [fidelity_place_order, fidelity_batch_orders]
+has_safety: true
 source_url: https://github.com/tylerflar/claude-fidelity-mcp
 last_verified: 2026-12-12
 confidence: medium

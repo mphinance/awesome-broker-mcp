@@ -9,6 +9,14 @@ paper_mode: unknown       # page does not mention a demo account
 confirm_step: n/a
 auth: oauth
 asset_classes: [cfds]     # read-only view of an IG CFD account
+bracket_orders: no  # read-only by design; cannot place, modify or close orders
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://www.ig.com/au/trading-platforms/ai-assistant
 last_verified: 2026-12-12
 confidence: high

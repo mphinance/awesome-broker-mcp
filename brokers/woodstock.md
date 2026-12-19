@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: client-only   # page warns orders can go through without per-order confirm
 auth: oauth
 asset_classes: [stocks]     # US stocks
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://woodstock.co/ja/mcp
 last_verified: 2026-12-12
 confidence: medium

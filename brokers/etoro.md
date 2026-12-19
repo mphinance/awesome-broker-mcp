@@ -9,6 +9,14 @@ paper_mode: available    # account real or demo, no default; demo vs real scopes
 confirm_step: tool-flow  # prepare-trade/prepare-close signed token required for place-*
 auth: oauth              # or x-user-key plus x-api-key header pair
 asset_classes: []        # not stated in entry
+bracket_orders: yes  # stop loss and take profit on open, per the skill file
+oco_close: unknown
+cancel_replace: unknown
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [prepare-trade, place-trade, prepare-close, place-close, execute-write]
+has_safety: true
 source_url: https://builders.etoro.com/tools/mcp
 last_verified: 2026-12-12
 confidence: medium

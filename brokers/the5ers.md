@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: unknown               # signed-in trader; sign-in flow not exercised
 asset_classes: []           # prop-account data; asset classes not named
+bracket_orders: no  # the page says it cannot place trades
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://the5ers.com/the5ers-mcp/
 last_verified: 2026-12-12
 confidence: high

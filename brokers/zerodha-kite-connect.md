@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown
 auth: oauth                 # Kite OAuth2 + TOTP; self-host also needs Kite Connect key + secret
 asset_classes: [stocks, options, futures, forex]   # equities, F&O, currency, commodities
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # in the codebase; the hosted endpoint excludes trading tools, so self-host
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [place_order, modify_order, cancel_order]  # the hosted endpoint excludes them
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/zerodha/kite-mcp-server
 last_verified: 2026-12-12
 confidence: high

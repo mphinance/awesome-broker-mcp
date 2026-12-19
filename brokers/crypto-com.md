@@ -9,6 +9,14 @@ paper_mode: available    # uat profile via CDCX_PROFILE; paper trading is CLI-on
 confirm_step: tool-flow  # mutating calls require acknowledged: true, model-supplied
 auth: api-key            # Exchange API key and secret
 asset_classes: [crypto]  # orders, margin, bots
+bracket_orders: yes  # OTOCO bracket orders are an example in the cdcx-cli README; the hosted server is read-only market data
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://mcp.crypto.com/docs/getting-started
 last_verified: 2026-11-11
 confidence: high

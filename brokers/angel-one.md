@@ -9,6 +9,14 @@ paper_mode: available    # dry-run mode, default not stated
 confirm_step: unknown
 auth: password           # API key plus client code, password and TOTP secret
 asset_classes: [stocks, futures, options]   # Indian equities and F&O
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/bhavesh0009/angel-one-mcp-server
 last_verified: 2026-12-12
 confidence: medium

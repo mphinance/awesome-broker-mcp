@@ -9,6 +9,14 @@ paper_mode: unknown        # no paper or demo mode mentioned on the pages checke
 confirm_step: human-in-app # Scalable app, 2FA
 auth: oauth                # browser sign-in with 2FA; 401 advertises OAuth protected-resource metadata
 asset_classes: [stocks, etfs]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # changing the limit on an existing order is listed
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://de.scalable.capital/en/agentic-investing
 last_verified: 2026-12-12
 confidence: medium

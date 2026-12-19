@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: unknown              # no MCP server, no public API
 asset_classes: []
+bracket_orders: no  # no MCP server and no public API
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: none found
 last_verified: 2026-12-12
 confidence: high

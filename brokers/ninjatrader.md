@@ -9,6 +9,14 @@ paper_mode: available      # separate Demo and Live endpoints, you pick which to
 confirm_step: client-only  # destructiveHint on write tools, approval depends on client settings
 auth: oauth                # OAuth 2.1
 asset_classes: [futures, prediction-markets]   # futures and event contracts
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes
+close_position: yes
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [estimate_order, place_order, modify_order, cancel_order, close_position]
+has_safety: true
 source_url: https://docs.ninjatrader.com/mcp
 last_verified: 2026-12-12
 confidence: high

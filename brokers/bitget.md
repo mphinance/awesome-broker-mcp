@@ -9,6 +9,14 @@ paper_mode: available    # --paper-trading flag; live is the default
 confirm_step: client-only  # ordinary orders execute immediately; only high-risk ops need confirm: true
 auth: api-key            # API key, secret and passphrase
 asset_classes: [crypto, futures]   # spot and futures; tokenized US stocks per Agent Hub README
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [cancelAll]
+has_safety: true
 source_url: https://github.com/Bitget-AI/agent-mcp
 last_verified: 2026-12-12
 confidence: high

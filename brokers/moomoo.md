@@ -9,6 +9,14 @@ paper_mode: available      # sim_trade_* paper tools alongside real-order tools
 confirm_step: unknown      # need_order_confirm is returned only for some orders; no per-order gate documented
 auth: oauth
 asset_classes: [stocks, options, futures]   # per account skill; HK, US, SG, JP, CA, A-shares
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: partial  # the community OpenD server lists modify and cancel; the official hosted server lists submit and cancel
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [trading_order_place]  # named by an earlier version of the plugin skills; the 2026-12-11 catalog omits order tools
+has_safety: true
 source_url: https://open.moomoo.com/mcp-docs/overview
 last_verified: 2026-12-12
 ---

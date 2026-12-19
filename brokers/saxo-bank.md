@@ -9,6 +9,14 @@ paper_mode: default        # SIM by default, live needs 'live-i-mean-it'
 confirm_step: tool-flow    # confirm=True per call plus env gates
 auth: oauth                # Saxo OpenAPI OAuth 2.0
 asset_classes: [stocks, forex, cfds, futures, options]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # the community server chongkwongsheng/saxo-mcp lists gated place/cancel/modify order writes
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://www.developer.saxo/
 last_verified: 2026-12-12
 confidence: medium

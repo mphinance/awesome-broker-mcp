@@ -9,6 +9,14 @@ paper_mode: default       # default scopes include paper; trade/futures scopes a
 confirm_step: tool-flow   # MCP elicitation for dangerous tools, or acknowledged flag; off with --allow-dangerous
 auth: api-key             # Kraken API key, kraken auth login mints a restricted key
 asset_classes: [crypto, futures, stocks, etfs, forex]  # spot, perps, xStocks, forex
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://docs.kraken.com/home/mcp
 last_verified: 2026-12-12
 confidence: high

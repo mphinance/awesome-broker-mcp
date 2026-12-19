@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown      # no confirmation step described
 auth: api-key              # XStream API credentials + TOTP
 asset_classes: [stocks]
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://5paisa.com/technology/mcp-ai-trading-assistant
 last_verified: 2026-12-12
 confidence: low

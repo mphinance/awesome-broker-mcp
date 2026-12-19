@@ -54,7 +54,7 @@ const llms = [
   "",
   "> A hand-verified directory of broker MCP servers: which brokers, exchanges and aggregators an AI agent can actually read from or trade through, with paper-mode, confirmation-step and auth details per entry. Every entry carries the date it was last checked against the primary source.",
   "",
-  `Machine-readable index: ${SITE_URL}/index.json. Each entry below links to its full markdown. Entries older than ${STALE_DAYS} days are marked STALE; re-check the source before relying on them. Fields: trading (true | false | draft-only), trading_via (official | community | aggregator | none), paper_mode (default | available | none | unknown), confirm_step (human-in-app | tool-flow | client-only | n/a | unknown), auth (oauth | api-key | password | none | unknown).`,
+  `Machine-readable index: ${SITE_URL}/index.json. Each entry below links to its full markdown. Entries older than ${STALE_DAYS} days are marked STALE; re-check the source before relying on them. Fields: trading (true | false | draft-only), trading_via (official | community | aggregator | none), paper_mode (default | available | none | unknown), confirm_step (human-in-app | tool-flow | client-only | n/a | unknown), auth (oauth | api-key | password | none | unknown). Order mechanics (yes | no | partial | unknown; unknown means the entry does not say): bracket_orders, oco_close, cancel_replace, close_position, trailing_stop, extended_hours, plus order_tools (tool names the entry states) and has_safety (false means the entry has no Safety section; read Caveats). confidence (high | medium | low | null) is how sure the checker was.`,
   "",
 ];
 const section = (title, list) => {

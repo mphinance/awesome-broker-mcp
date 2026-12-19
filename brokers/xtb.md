@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: unknown
 auth: unknown
 asset_classes: [cfds, forex]   # CFDs, forex, indices via xStation
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [tradeTransaction]
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/mcp-research/sharplygroup__xtb-mcp-server
 last_verified: 2026-12-12
 confidence: low

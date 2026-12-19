@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: tool-flow  # check_order returns confirmation_id for confirm_order, model can call both
 auth: password           # username, password and TOTP seed, private web API
 asset_classes: []        # not stated in entry
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [check_order, check_conversion, confirm_order, cancel_order]
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/jaenster/degiro-mcp
 last_verified: 2026-12-12
 confidence: medium

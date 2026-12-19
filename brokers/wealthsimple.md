@@ -9,6 +9,14 @@ paper_mode: available       # read, paper and trade modes
 confirm_step: tool-flow     # single-use ticket from preview_order; approval above 250.00
 auth: password              # private web-app GraphQL API
 asset_classes: []           # asset classes not stated
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [preview_order, place_order, cancel_order]  # ws-mcp community server
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/lwsinclair/wealthsimple-mcp-server
 last_verified: 2026-12-07
 confidence: high

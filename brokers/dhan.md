@@ -9,6 +9,14 @@ paper_mode: unknown      # docs describe live accounts only; DhanHQ Sandbox use 
 confirm_step: unknown    # docs say the assistant shows order details first; server enforcement not stated
 auth: oauth              # Dhan sign-in in the browser, no static token
 asset_classes: [stocks, futures, options]   # "equities and F&O"; orders route to NSE, BSE, MCX
+bracket_orders: yes  # Super Orders carry a target and stop-loss
+oco_close: unknown
+cancel_replace: yes
+close_position: unknown
+trailing_stop: yes  # Super Orders list a trailing jump
+extended_hours: unknown
+order_tools: [trading_agent_tool]
+has_safety: true
 source_url: https://docs.dhanhq.co/markdown/mcp.md
 last_verified: 2026-12-12
 confidence: high

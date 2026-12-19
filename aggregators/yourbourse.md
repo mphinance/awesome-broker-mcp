@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: tool-flow    # two-step plan then commit, per README
 auth: password             # YB_LOGIN / YB_PASSWORD; admin can use API keys
 asset_classes: []          # instruments depend on broker, not enumerated
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/yourbourse/trade-server-mcp
 last_verified: 2026-12-12
 confidence: medium

@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: client-only  # the agent is instructed to restate and wait for yes; no server-side gate documented
 auth: oauth              # OAuth authorization code with PKCE, per the endpoint's metadata
 asset_classes: [crypto, futures]   # spot, margin, convert, USDS-M and COIN-M futures
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://developers.binance.com/en/docs/agent-native/mcp-server/agentic
 last_verified: 2026-12-12
 confidence: high

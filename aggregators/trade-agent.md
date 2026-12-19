@@ -9,6 +9,14 @@ paper_mode: available      # TradeStation Paper listed
 confirm_step: tool-flow    # draft then execute_trade; off if the user disables "Always Confirm"
 auth: oauth                # API keys also offered
 asset_classes: [stocks, options, crypto, futures]
+bracket_orders: partial  # create_trade accepts take_profit and stop_loss; not every brokerage supports them
+oco_close: unknown  # OCO is listed only for Robinhood
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [create_trade, create_options_trade, execute_trade, cancel_trade]
+has_safety: true
 source_url: https://docs.tradeit.app/mcp
 last_verified: 2026-12-12
 confidence: high

@@ -9,6 +9,14 @@ paper_mode: default        # local server; hosted picks live or paper by endpoin
 confirm_step: client-only  # no per-order confirmation documented
 auth: api-key              # local server; hosted uses oauth
 asset_classes: [stocks, etfs, options, crypto]
+bracket_orders: partial  # stocks/ETFs only; crypto takes no brackets
+oco_close: unknown
+cancel_replace: unknown
+close_position: yes  # positions can be closed or liquidated
+trailing_stop: partial  # stocks/ETFs only
+extended_hours: unknown
+order_tools: [cancel_all_orders, close_all_positions]
+has_safety: true
 source_url: https://alpaca.markets/mcp-server
 context7_id: /websites/alpaca_markets_us  # official Alpaca docs; resolved 2026-12-09
 last_verified: 2026-12-12

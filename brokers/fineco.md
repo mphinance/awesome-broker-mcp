@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: none                # morettimarco/fineco-mcp parses manual CSV exports, no live login
 asset_classes: []         # portfolio and order data, classes not named
+bracket_orders: no  # both verified community servers are read-only
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/morettimarco/fineco-mcp
 last_verified: 2026-12-12
 confidence: medium

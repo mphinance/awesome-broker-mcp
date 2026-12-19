@@ -9,6 +9,14 @@ paper_mode: default       # env_dv defaults to demo per call; model can send rea
 confirm_step: client-only # no confirm or draft step found in code
 auth: api-key             # App Key and App Secret, separate paper pair
 asset_classes: [stocks, etfs, futures, options, bonds]  # KR and overseas stocks, F&O, bonds, ETF/ETN
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # order_rvsecncl operations revise or cancel an order
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [order_cash, order_credit, order_rvsecncl, order_resv, order_resv_rvsecncl, order, daytime_order, daytime_order_rvsecncl, order_resv_ccnl, buy, sell]  # these are api_type values passed to the dispatcher tools, not separate tool names
+has_safety: true
 source_url: https://github.com/koreainvestment/open-trading-api/tree/main/MCP/Kis%20Trading%20MCP
 last_verified: 2026-11-11
 confidence: high

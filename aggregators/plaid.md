@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: oauth                # Dashboard server
 asset_classes: []          # diagnostics and analytics only
+bracket_orders: no  # neither server is a trading surface
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://plaid.com/docs/resources/mcp/
 last_verified: 2026-12-12
 confidence: high

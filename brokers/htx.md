@@ -9,6 +9,14 @@ paper_mode: none          # no paper or testnet mode found
 confirm_step: tool-flow   # README claims mandatory manual confirmation on writes, unverified
 auth: api-key             # HTX_API_KEY and HTX_SECRET_KEY
 asset_classes: [crypto, futures]  # spot and USDT-M futures
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: unknown
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/htx-exchange/htx-skills-hub
 last_verified: 2026-12-12
 confidence: medium

@@ -9,6 +9,14 @@ paper_mode: available    # BYBIT_TESTNET=true
 confirm_step: tool-flow  # high-risk writes need an MCP form-elicitation approval; refused without it
 auth: api-key            # HMAC secret or RSA private key
 asset_classes: [crypto, futures]   # spot and derivatives
+bracket_orders: unknown
+oco_close: unknown
+cancel_replace: yes  # order amend is in the trade tool category; tool names not listed
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: []
+has_safety: true
 source_url: https://github.com/bybit-exchange/trading-mcp
 last_verified: 2026-12-12
 confidence: high

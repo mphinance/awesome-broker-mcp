@@ -9,6 +9,14 @@ paper_mode: available      # paper on Alpaca, TradeStation, Tradier, TradeZero
 confirm_step: tool-flow    # create_order -> confirm_trade(confirmation_id), 2 min expiry
 auth: api-key              # bearer JWT minted from platform credentials
 asset_classes: [stocks, options, futures, crypto]   # per broker matrix
+bracket_orders: partial  # order_class BRACKET, OTO or OCO on POST /orders; unsupported broker/instrument combinations are rejected
+oco_close: partial  # order_class OCO; unsupported broker/instrument combinations are rejected
+cancel_replace: yes  # order place, replace and cancel per llms.txt; group members cannot be replaced individually
+close_position: unknown
+trailing_stop: unknown
+extended_hours: unknown
+order_tools: [create_order, confirm_trade]
+has_safety: true
 source_url: https://connecttrade.com/docs/mcp
 last_verified: 2026-12-12
 confidence: high

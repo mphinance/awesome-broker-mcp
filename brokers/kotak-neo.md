@@ -9,6 +9,14 @@ paper_mode: unknown
 confirm_step: n/a
 auth: oauth               # UCC plus login link and QR scan in Kotak Neo app, no secrets to the AI
 asset_classes: []         # holdings, positions, quotes; classes not named
+bracket_orders: no  # the page says order placement and modification are not available through MCP
+oco_close: no
+cancel_replace: no
+close_position: no
+trailing_stop: no
+extended_hours: no
+order_tools: []
+has_safety: true
 source_url: https://www.kotakneo.com/platform/kotak-neo-mcp/
 last_verified: 2026-12-12
 confidence: high

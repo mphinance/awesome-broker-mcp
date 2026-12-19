@@ -39,8 +39,16 @@ worth protecting.
 | `asset_classes` | `[a, b]` list | What the route can trade (or expose, if read-only). `[]` if none or unknown. |
 | `source_url` | URL | The single best first-party source. |
 | `last_verified` | `YYYY-MM-DD` | **The date you personally checked.** |
-| `confidence` | `high` \| `medium` \| `low` | Optional. How sure the checker was. |
+| `confidence` | `high` \| `medium` \| `low` | Optional. How sure the checker was. Published in `index.json` as `confidence` (`null` when unset); validated against the three values. |
 | `context7_id` | `/org/project` | Optional. The [Context7](https://context7.com) library ID for the broker's own API docs, so an agent can pull current docs after reading the safety facts here. Use the broker's official docs, not a third-party SDK, and only an ID you resolved yourself. |
+| `bracket_orders` | `yes` \| `no` \| `partial` \| `unknown` | Can one call submit an order with an attached take-profit and stop, or a bracket/OTO/OTOCO order? |
+| `oco_close` | `yes` \| `no` \| `partial` \| `unknown` | Can a position be closed with a one-cancels-other pair? |
+| `cancel_replace` | `yes` \| `no` \| `partial` \| `unknown` | Can a working order be modified in place? |
+| `close_position` | `yes` \| `no` \| `partial` \| `unknown` | Is there a dedicated close or flatten action for a position? |
+| `trailing_stop` | `yes` \| `no` \| `partial` \| `unknown` | Does the broker itself hold the trailing stop, as opposed to the agent polling and cancelling? |
+| `extended_hours` | `yes` \| `no` \| `partial` \| `unknown` | Can orders be placed outside regular hours? |
+| `order_tools` | `[a, b]` list | The exact tool or function names the entry already states for placing, changing, cancelling or closing orders. `[]` if none are stated. |
+| `has_safety` | `true` \| `false` | Does the entry have a `## Safety` section? Must match the headings; `npm run validate` checks it. `false` means read `## Caveats`, not a guardrail summary. |
 
 Values are **strict enums**: one bare token, nothing else on the value. Nuance goes in a
 trailing `# comment` on the same line (`confirm_step: tool-flow  # preview token required`),
@@ -80,6 +88,24 @@ answer and better than a guess.
 - **`asset_classes`**: a subset of `stocks, etfs, options, futures, crypto, forex, cfds,
   bonds, funds, prediction-markets`. List `etfs` only when the source calls them out
   separately; `funds` means mutual funds; event contracts are `prediction-markets`.
+
+### What the order-mechanics fields mean
+
+These seven fields (plus `has_safety`) describe the route that trades, like the five above.
+They are **extracted from the entry's own text**, not re-verified: a value comes from what
+the prose already says.
+
+- **`yes` / `no` / `partial`**: the entry says so. `partial` means only some instruments,
+  order types or routes (say which in the trailing comment). `no` is allowed when the entry
+  states the capability is absent, or when `trading: false` and the entry says nothing can
+  be ordered.
+- **`unknown`** is the correct answer whenever the prose is silent. Never infer `yes`
+  from the fact that a broker is a broker, and never infer `no` from silence.
+- A page that only gained these fields keeps its old `last_verified`. Bump the date only if
+  you re-opened the source.
+- `order_tools` lists names the entry states, as written (`place_oco_order`, `orders_edit`).
+  Read tools such as `get_orders` do not belong. Where the names belong to a community
+  server or are API operation values rather than tool names, the trailing comment says so.
 
 ### What the statuses mean
 
