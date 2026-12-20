@@ -5,7 +5,7 @@ status: community
 trading: true
 server_type: local
 source_url: https://github.com/BrainDAO/mcp-polymarket
-last_verified: 2026-11-11
+last_verified: 2026-12-20
 confidence: medium
 ---
 
@@ -22,8 +22,33 @@ POLYMARKET_PRIVATE_KEY. Read-only alternatives exist for data-only use.
 ## How to connect
 
 ```bash
-npx @iqai/mcp-polymarket  (set POLYMARKET_PRIVATE_KEY to enable trading tools; omit for read-only)
+# The package pulls one hard dependency from JSR, so plain `npx` 404s. Set the scope first:
+npm config set @jsr:registry https://npm.jsr.io
+
+# Read-only: 7 tools, no key, no wallet.
+npx -y @iqai/mcp-polymarket
+
+# Trading tools load only when a key is present. Not tested here.
+POLYMARKET_PRIVATE_KEY=… npx -y @iqai/mcp-polymarket
 ```
+
+## What the server actually does (ran 2026-12-20)
+
+Installed v0.1.0 and drove it over stdio. With no key it prints
+`Read-only mode: Set POLYMARKET_PRIVATE_KEY environment variable to enable trading features`
+and registers exactly 7 tools: `get_market_by_slug`, `get_event_by_slug`,
+`list_active_markets`, `search_markets`, `get_markets_by_tag`, `get_all_tags`,
+`get_order_book`. No order, portfolio or PnL tool is exposed in that mode.
+
+- `list_active_markets` returns whole market objects — yes/no prices, volume, liquidity,
+  `clobTokenIds`, nested `events`. `get_order_book` returns live bids/asks (checked on
+  `xi-jinping-out-before-2027`: best bid 0.002, best ask 0.999).
+- Two traps for an agent driving it: the output is large (3 markets = 22.7k characters, a
+  single `search_markets` call = 307k), so go by slug and keep `limit` small; and
+  `clobTokenIds` harvested from search results can belong to a closed market, where
+  `get_order_book` answers `404 Not Found`. Take tokens from `get_market_by_slug` on a live slug.
+- This server is discovery and order books only. It has no wallet PnL, no fill history and no
+  holder data; those live on the separate Data API, not here.
 
 ## Trading scope
 
@@ -33,6 +58,13 @@ supplied; without it the server is read-only market data.
 
 ## Caveats
 
+- `npx @iqai/mcp-polymarket` fails out of the box: the registry answers
+  `404 '@jsr/hk__polymarket@^0.2.1' is not in this registry`. That dependency is published on
+  JSR, not npm, so the `@jsr:registry` line above is required, not optional. Verified 2026-12-20.
+- `guangxiangdebizi/PolyMarket-MCP` (Apache-2.0, 14 stars) was created and last pushed the same
+  day, 2025-07-29, and wraps the Data API v1 — which now answers
+  `HTTP 410 "Data API v1 has been retired"` and redirects builders to `/v2/`. Dead as published;
+  do not install it.
 - NOT official — IQAI/BrainDAO is a third party, not Polymarket. The IQAIcom URL
   redirects to BrainDAO/mcp-polymarket, so the org appears to have been renamed; the
   npm package name @iqai/mcp-polymarket is the stable identifier.
