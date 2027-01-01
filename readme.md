@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat2.svg" alt="Awesome"></a>
   <img src="https://img.shields.io/badge/entries-96-1f6feb" alt="96 entries">
-  <img src="https://img.shields.io/badge/official%20servers-68-3fb950" alt="68 official">
+  <img src="https://img.shields.io/badge/official%20servers-69-3fb950" alt="69 official">
   <img src="https://img.shields.io/badge/confirmed%20no%20route-11-f85149" alt="11 confirmed none">
   <img src="https://img.shields.io/badge/last%20verified-2027--01--01-3fb950" alt="Last verified 2027-01-01">
   <a href="license"><img src="https://img.shields.io/badge/license-CC0--1.0-8957e5" alt="CC0-1.0"></a>
@@ -72,7 +72,7 @@ plus draft-approval (IBKR,
 Trade It), or hosted with no execution path at
 all (Kalshi's official connector, SnapTrade's portfolio endpoint), or
 hosted where an order is only a queued instruction a human confirms in the broker's own app
-(Webull's Cloud MCP). The brokers with the most compliance exposure
+(Webull's Cloud MCP, Questrade). The brokers with the most compliance exposure
 chose the most cautious posture, and that isn't an accident. Community servers mostly
 skip straight to direct execution with no platform-level approval step; there, the
 guardrail is whatever *you* configure client-side, not something the broker enforces.
@@ -191,6 +191,7 @@ First-party. Built or hosted by the broker themselves.
 | [Public.com](brokers/public.md)                                           | ✅ Yes         | Stocks, ETFs, options, crypto, bonds; brokerage + IRA + business. Hosted OAuth server at `mcp.public.com/mcp`. The local server (v0.11.0) preflights and confirms every order and can also buy event contracts; whether the hosted one exposes that is unconfirmed. ⚠️ **No paper mode, all orders live**                            | Remote + local                        |
 | [Charles Schwab](brokers/schwab.md)                                       | ✅ Yes         | Official MCP server in **pilot** (select Claude clients): prepare, place and manage trades on thinkorswim-enabled accounts with you in the loop. Approval mechanism undocumented. A separate advisor-only server is read-only. Community servers: equities, options, bracket/OCO, opt-in                                             | Remote + local                        |
 | [Scalable Capital](brokers/scalable-capital.md)                           | 📝 Draft only | EU stocks, ETFs and savings plans. Agent prepares the order, and 🛡️ every one must be **confirmed in the Scalable app with 2FA**. Orders need "Full access"; payments never exposed                                                                                                                                                 | Remote                                |
+| [Questrade](brokers/questrade.md)                                         | 📝 Draft only | Canada. Stocks, ETFs and single-leg options, 33 tools. 🛡️ Every order, change or cancel must be **approved in the Questrade app**, including orders from automated Flows. Community servers are read-only                                                                                                                           | Remote                                |
 | [eToro](brokers/etoro.md)                                                 | ✅ Yes         | Official MCP opens and closes positions via two-step `prepare-*` / `place-*` tokens (about 2 min expiry), demo or real account chosen explicitly. Generic `execute-write` has no server-side confirm. Agent Portfolios is still **REST, not MCP**                                                                                    | Remote                                |
 | [Longbridge](brokers/longbridge.md)                                       | ✅ Yes         | US + HK equities, options, warrants. 205 tools, OAuth 2.1. Since v0.18.0 every money-moving write (orders, multi-leg, DCA, alerts) needs confirmation: an elicitation form on capable clients, otherwise a dry-run code (a mistake guard, not human approval)                                                                        | Remote                                |
 | [Tiger Brokers](brokers/tiger-brokers.md)                                 | ✅ Yes         | Stocks, options, futures across US/HK/CN/SG. Local server's only guardrail is `TIGERMCP_READONLY`; hosted OAuth server is read-only                                                                                                                                                                                                  | Local (`uvx`) + remote (read-only)    |
@@ -272,7 +273,6 @@ effectively dead.
 | Interactive Brokers                         | ⚠️ Varies            | Superseded by the official connector — use that instead                                                                                                                                                                              | Local                  |
 | [E*TRADE](brokers/etrade.md)                | ✅ Yes, behind a flag | Community only. `sblattj/etrade-mcp` places orders with `ETRADE_ALLOW_ORDERS=1` (preview then place; default env is **prod**). `davdunc/mcp_etrade` cannot trade                                                                     | Local                  |
 | [OANDA](brokers/oanda.md)                   | ✅ Yes                | Forex and CFDs via two community servers, practice by default. Live orders are opt-in by env var, with no per-order confirm                                                                                                          | Local                  |
-| [Questrade](brokers/questrade.md)           | 👁️ No               | Community servers are read-only. ⚠️ An **official hosted server is reported**, with in-app approval of each order; we could not open its pages                                                                                       | Local                  |
 | [Trade Republic](brokers/trade-republic.md) | ✅ Yes, unofficial    | ⚠️ Reverse-engineers a private API; **may violate ToS**. The visusnet README says orders are "coming soon", but its code registers a live `place_order` with no confirm step (untested)                                              | Local                  |
 | [Fineco](brokers/fineco.md)                 | 👁️ No               | Read-only                                                                                                                                                                                                                            | Local                  |
 | [Wealthsimple](brokers/wealthsimple.md)     | ✅ Yes, unofficial    | ⚠️ Only via `noahchalifour/ws` (0 stars, created 2026-11-14): private GraphQL API, **ToS forbids API trading**, account-termination risk. Wealthsimple has no official MCP; the other servers are public help/marketing content only | Local                  |
@@ -351,7 +351,7 @@ Decides what you have to keep running. **This is not the same axis as
 official/community** — Alpaca and Kraken are both official *and* local.
 
 **Remote / hosted** — paste a URL or add the connector, done. IBKR, Robinhood,
-Tradier, TradeStation, Zerodha, Webull Cloud (in-app-confirmed orders), eToro MCP, Longbridge, Upstox, IG,
+Tradier, TradeStation, Zerodha, Questrade, Webull Cloud (in-app-confirmed orders), eToro MCP, Longbridge, Upstox, IG,
 ThinkMarkets, Crypto.com (market data), TradeZero, Alpaca (hosted OAuth), moomoo (hosted OAuth), Gemini (hosted, read-only), NinjaTrader/Tradovate (shared hosted server), Kalshi (read-only), Public.com (`mcp.public.com/mcp`), Coinbase for Agents, SnapTrade,
 Trade It, ConnectTrade, Parlay, Truthifi, Plaid, LuxAlgo (hosted endpoint; broker tools are local-only), Charles Schwab
 (pilot), Tiger (hosted, read-only).
