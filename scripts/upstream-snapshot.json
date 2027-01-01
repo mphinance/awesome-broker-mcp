@@ -2032,11 +2032,6 @@
      "archived": false,
      "tag": null
     },
-    "SirAdlerBD/saxo-mcp": {
-     "pushed": "2026-09-16",
-     "archived": false,
-     "tag": null
-    },
     "sajneb/saxo_mcp": {
      "pushed": "2026-09-03",
      "archived": false,
@@ -2225,11 +2220,6 @@
     },
     "walkerhughes/tastytrade-mcp": {
      "pushed": "2026-08-30",
-     "archived": false,
-     "tag": null
-    },
-    "a9lim/tasty-mcp": {
-     "pushed": "2026-07-21",
      "archived": false,
      "tag": null
     },
