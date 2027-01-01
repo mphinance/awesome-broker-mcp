@@ -15,10 +15,10 @@ cancel_replace: unknown
 close_position: unknown
 trailing_stop: unknown
 extended_hours: unknown
-order_tools: []
+order_tools: [create_order, confirm_trade]  # ConnectTrade
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://lightspeed.com/trading/api-trading
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -39,7 +39,8 @@ candidate, but not an MCP server.
 
 ConnectTrade's own capability matrix (<https://connecttrade.com/llms-full.txt>) lists
 Lightspeed with equities and options trading. ConnectTrade has a [documented, production MCP
-server](../aggregators/connecttrade.md) with a mandatory two-step trade confirmation, but it
+server](../aggregators/connecttrade.md) with a mandatory two-step trade confirmation
+(`create_order`, then `confirm_trade` within two minutes), but it
 needs ConnectTrade platform credentials and is aimed at fintech platforms, not individuals.
 So there is still no MCP from Lightspeed itself; the only MCP route is via that aggregator.
 This was read from ConnectTrade's docs, not tested with credentials.
@@ -67,17 +68,18 @@ None directly. Via ConnectTrade only: equities and options per its capability ma
   wrapper would be built on an event-driven socket. Market data comes from your own source
   or Lightspeed's partner Polygon.io. Live use needs completed testing and the production
   onboarding process.
-- No first-party mention of MCP anywhere on the API Trading page (re-read 2026-11-11). The
+- No first-party mention of MCP anywhere on the API Trading page (re-read 2027-01-01). The
   page does advertise AI-ready documentation (Markdown, llms.txt) but that is docs, not an MCP.
-- ConnectTrade's llms-full.txt matrix (2026-11-11) still lists Lightspeed as equities and
+- ConnectTrade's llms-full.txt matrix (2027-01-01) still lists Lightspeed as equities and
   options only: no futures, crypto, paper trading or transactions.
 
 ## Sources
 
-Re-read on 2026-11-11:
+Re-read on 2027-01-01:
 
 - <https://lightspeed.com/trading/api-trading>
 - <https://connecttrade.com/llms-full.txt>
+- <https://connecttrade.com/docs/mcp>
 
 Checked directly on 2026-07-16:
 

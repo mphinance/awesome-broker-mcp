@@ -2,121 +2,108 @@
 name: OANDA
 region: Global (US / UK / EU / APAC)
 status: community
-trading: false
-server_type: local  # stdio
-trading_via: none
-paper_mode: unknown
-confirm_step: n/a
-auth: unknown              # aobathree/oanda-mcp auth not stated
-asset_classes: [forex]     # read-only forex prices and account data
-bracket_orders: unknown
+trading: true
+server_type: local  # stdio, or a local HTTP server
+trading_via: community     # florinel-chis/oanda-mcp and hvilleg-dev/OANDA-MCP
+paper_mode: default        # both start on OANDA's practice environment
+confirm_step: client-only  # env switches gate trading, no per-order confirmation
+auth: api-key              # OANDA personal access token
+asset_classes: [forex, cfds]   # whatever instruments the OANDA account has
+bracket_orders: yes  # take profit and stop loss attached on order creation
 oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+cancel_replace: yes  # replace_order, or order action modify
+close_position: yes
+trailing_stop: yes  # OANDA trailing stop attached to the order or trade
 extended_hours: unknown
-order_tools: []
-has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
-source_url: https://developer.oanda.com/
-last_verified: 2026-11-11
-confidence: low
+order_tools: [create_order, replace_order, cancel_order, close_trade, set_trade_orders, close_position]  # florinel-chis/oanda-mcp
+has_safety: true
+source_url: https://github.com/florinel-chis/oanda-mcp
+last_verified: 2027-01-01
+confidence: medium
 ---
 
 # OANDA
 
-> **Downgraded by our verification pass.** An initial pass claimed more than the
-> evidence supported. What survived scrutiny:
->
-> REFUTED on trading:true. The researcher hedged in prose ('not solidly verified',
-> 'suggests it may be a REST service rather than a true MCP server') but the
-> structured trading field still asserts true. I confirmed at source that it is false.
-> BJLG-92/oanda-mcp-server — the ONLY order-capable option — is definitively NOT an
-> MCP server. Its requirements.txt lists only fastapi==0.104.1,
-> uvicorn[standard]==0.24.0, oandapyv20==0.6.3, python-dotenv, requests, six: no mcp
-> SDK, no fastmcp. server.py imports 'from fastapi import FastAPI, HTTPException,
-> Request' and exposes plain HTTP route decorators (@app.get('/health'),
-> @app.post('/order/market'), @app.delete('/order/{order_id}')). There are no tool
-> definitions, no list_tools/call_tool handlers, and no stdio transport. It is a
-> FastAPI REST wrapper that merely claims MCP compatibility in its README. The genuine
-> MCP server, aobathree/oanda-mcp, is confirmed read-only via its Glama listing: 'This
-> is a read-only MCP server for the OANDA v20 REST API, allowing you to retrieve forex
-> market data and account information without placing or managing trades' — 8 tools,
-> all get_*/list_*, execution explicitly excluded for safety. Net: OANDA has ZERO MCP
-> servers capable of placing an order. status:community stands (aobathree is a real
-> community MCP server) and the no-official finding is correct — I fetched
-> developer.oanda.com and it mentions only REST, REST-V20, FIX, MT4 and Java SDK with
-> zero MCP/AI-agent references. Sourcing slip: the researcher quoted BJLG-92's
-> self-description as its GitHub description field, but the API returns 'Oanda MCP
-> Server for Claude' — the quote is actually from the README. Additional weakness:
-> aobathree/oanda-mcp has 0 stars and was created 2026-07-14, two days before the
-> research; its default branch is 'master' (not 'main'), it is not evidently published
-> to PyPI, so the claimed install 'claude mcp add oanda -- oanda-mcp' likely does not
-> work as written.
-
-> ⚠️ **Low confidence.** Something here could not be pinned down — read the
-> Caveats before acting on this page. We would rather say so than round up.
-
 ## Overview
 
-OANDA has NO official MCP server — its developer portal lists only REST v20, FIX, MT4
-and a Java SDK, with zero mentions of MCP or AI agents. Two small unaffiliated
-community servers exist. The one I can confirm is a genuine MCP server is read-only;
-the only order-capable one is a tiny, stale project whose description suggests it may
-be a REST service rather than a true MCP server.
+OANDA has **no official MCP server**: its developer portal lists REST, REST-V20, FIX, MT4 and
+a Java SDK, with no mention of MCP or AI agents. Community servers exist, and two of them are
+real MCP servers that can place orders.
+
+> **Correction, 2027-01-01.** This page used to say that no MCP server could place an OANDA
+> order, because the only order-capable project we had read at the time
+> (`BJLG-92/oanda-mcp-server`) was a FastAPI REST app with no MCP layer. Reading the source
+> of the two servers below shows that is no longer true.
+
+| Repo | Tools | Orders | License | Last push |
+|---|---|---|---|---|
+| [`florinel-chis/oanda-mcp`](https://github.com/florinel-chis/oanda-mcp) | 22 read, 7 write | Only if `OANDA_MCP_ENABLE_TRADING` is set | MIT | 2026-07-17 |
+| [`hvilleg-dev/OANDA-MCP`](https://github.com/hvilleg-dev/OANDA-MCP) | 7 tools, 37 actions | On by default on practice, off by default on live | GPL-3.0 | 2026-12-31 |
+| [`aobathree/oanda-mcp`](https://github.com/aobathree/oanda-mcp) | 8 read | None, read-only by design | MIT | 2026-07-24 |
 
 ## How to connect
 
-```bash
-claude mcp add oanda -- oanda-mcp   (aobathree/oanda-mcp — read-only)
+`florinel-chis/oanda-mcp`, read-only on a practice account (stdio, needs `uv`):
+
+```json
+{
+  "mcpServers": {
+    "oanda": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/florinel-chis/oanda-mcp", "oanda-mcp"],
+      "env": { "OANDA_API_TOKEN": "your-token", "OANDA_ENV": "practice" }
+    }
+  }
+}
 ```
+
+`hvilleg-dev/OANDA-MCP` is a local FastAPI server (Python 3.11+ or Docker) that speaks MCP over
+SSE at `http://localhost:8000/sse`; Claude Desktop reaches it through `mcp-remote`.
+`aobathree/oanda-mcp` installs from a clone with `pip install -e .`, then
+`claude mcp add oanda -- oanda-mcp`.
 
 ## Trading scope
 
-Read-only via aobathree/oanda-mcp (live prices, candles, account summary, positions,
-transactions). Order placement (market/limit), order cancellation and position closing
-are claimed only by BJLG-92/oanda-mcp-server — see caveats, that claim is not solidly
-verified.
+- **florinel-chis:** `create_order` with take profit, stop loss or trailing stop attached,
+  `replace_order`, `cancel_order`, `close_trade`, `set_trade_orders`, `close_position`, and the
+  account setting `configure_account`.
+- **hvilleg-dev:** the `order` tool places market, limit, stop and market-if-touched orders,
+  and modifies and cancels them; `trade` and `position` close in full or part and change stop
+  loss, take profit and trailing stop.
+- Instruments are whatever the OANDA account offers (FX pairs; the READMEs also name CFDs,
+  metals, energy and indices).
+
+## Safety / guardrails
+
+- **florinel-chis:** practice by default (`OANDA_ENV=live` to change). Write tools are not
+  registered at all unless `OANDA_MCP_ENABLE_TRADING` is set. Once they are, nothing limits
+  order size and there is no confirmation step. Its optional HTTP transport has no
+  authentication and refuses a non-local address unless you pass `--allow-remote`.
+- **hvilleg-dev (5.0.0):** practice by default, and a live account refuses new orders until
+  `ALLOW_LIVE_TRADING=true`. Every new order is checked against a kill switch
+  (`TRADING_ENABLED`), a maximum size (`MAX_UNITS_PER_ORDER`, 100,000 units by default), an
+  optional instrument allowlist and 10 orders a minute. There is no confirmation step.
+  **Closing trades or positions, cancelling orders and changing stops are never blocked**, even
+  on a live account you left "read-only".
+- Neither server asks a person to approve an order. Your MCP client's approval prompt is the
+  last check.
 
 ## Caveats
 
-- No official OANDA MCP server. I fetched developer.oanda.com and it mentions only
-  REST/REST-V20/FIX/MT4/Java SDK — no MCP, no AI connector. An SEO blog claiming
-  "OANDA has an MCP server for AI agents" is unreliable; disregard it.
-- aobathree/oanda-mcp is confirmed read-only by design ("no trading capabilities ...
-  for safety reasons"), and is brand new and unproven — 0 stars, last push 2026-07-15
-  (one day before this research). Verified via GitHub API.
-- BJLG-92/oanda-mcp-server is the ONLY order-capable option and is weak: 3 stars, 5
-  commits, last push 2025-05-31 (~14 months stale). Verified to exist via GitHub API.
-- Red flag on the order-capable one: it describes itself as "A REST API server for
-  Oanda trading operations, deployed on Railway and compatible with Model Context
-  Protocol" — that phrasing suggests it may be a REST service with claimed MCP
-  compatibility rather than a genuine MCP server. Read the source before believing the
-  MCP label, and never point it at a live account untested.
-- 2026-11-11 recheck: `developer.oanda.com` still lists only FIX, REST, REST-V20, MT4 and a Java SDK, with no MCP or AI agent mention (no `llms.txt`, 404). GitHub API: `aobathree/oanda-mcp` last push 2026-07-24 (0 stars, MIT); `BJLG-92/oanda-mcp-server` unchanged since 2025-05-31.
-- Both servers are unaffiliated one-person projects with no audit and no release
-  versions.
-- Strong DIY-wrapper candidate: OANDA's v20 REST API is well documented and stable,
-  and a purpose-built MCP wrapper would be more trustworthy than either community
-  repo.
-
-## Other community repo (README read 2026-11-11)
-
-- [`florinel-chis/oanda-mcp`](https://github.com/florinel-chis/oanda-mcp): MCP server for the
-  v20 REST API. README claims 22 read tools always registered and 7 write tools registered
-  only when `OANDA_MCP_ENABLE_TRADING` is set, practice environment by default (live is opt-in
-  via `OANDA_ENV=live`). We did not check `list_tools` in source. 2 stars, last push
-  2026-07-17, not archived, no license file detected by GitHub. The `oanda` GitHub org itself
-  has only v20 SDKs and samples (last push 2021 to 2022), no MCP or skills repo.
-
-## Newer community repo seen 2026-11-11
-
-- [`hvilleg-dev/OANDA-MCP`](https://github.com/hvilleg-dev/OANDA-MCP) (0 stars, last push 2026-11-05, GitHub reports no license while the README badge says GPLv3). README says "7 MCP Tools (37 actions)" plus 35+ REST endpoints and calls it a Trading API server. It also sells a REST layer, so same caution as BJLG-92: tool registration and trading gating were not checked in source. Not endorsed by OANDA.
+- All of these are one-person projects, not endorsed by OANDA, and they hold an OANDA token
+  that can trade. hvilleg-dev had 0 stars and florinel-chis 2 on 2026-11-11.
+- **Do not run hvilleg-dev before 5.0.0** (2026-12-26). Its changelog says that release added
+  client authentication, closed open cross-origin access, fixed a dashboard script injection
+  and introduced the order limits above. Upgrading needs a new `OANDA_MCP_API_KEY`.
+- `BJLG-92/oanda-mcp-server`, the REST app that only claimed to be MCP, could not be cloned on
+  2027-01-01 (deleted or private). Ignore listings that still point to it.
+- We read source and did not run any of these servers.
 
 ## Sources
 
-Checked directly on 2026-07-16 and re-checked 2026-11-11 (developer.oanda.com, GitHub API for the repos above):
+Read on 2027-01-01:
 
-- <https://developer.oanda.com/>
-- <https://glama.ai/mcp/servers/aobathree/oanda-mcp>
-- <https://github.com/aobathree/oanda-mcp>
-- <https://github.com/florinel-chis/oanda-mcp> (README and metadata, 2026-11-11; `gh repo list oanda` reviewed)
+- <https://developer.oanda.com/> (no MCP or AI agent mention)
+- <https://github.com/florinel-chis/oanda-mcp> (README, `config.py`, tool registrations)
+- <https://github.com/hvilleg-dev/OANDA-MCP> (README, changelog, `risk.py`, the MCP handler and order paths in `server.py`)
+- <https://github.com/aobathree/oanda-mcp> (README, `server.py`)

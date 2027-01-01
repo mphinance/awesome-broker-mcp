@@ -10,15 +10,15 @@ confirm_step: human-in-app  # Cloud MCP orders need confirmation in Webull app o
 auth: oauth                 # Cloud MCP OAuth 2.0; OpenAPI MCP uses App Key + Secret
 asset_classes: [stocks, options, futures, crypto, prediction-markets]
 bracket_orders: partial  # combo orders OTO/OCO/OTOCO, US only
-oco_close: unknown  # combo orders OTO/OCO/OTOCO, US only
-cancel_replace: yes  # replace_*_order tools; exact names not listed
+oco_close: partial  # local server: place_stock_combo_order takes OCO, US only
+cancel_replace: yes  # local server: replace_stock_order, replace_option_order, replace_futures_order, replace_event_order; Cloud MCP can only revoke
 close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
-order_tools: []
+trailing_stop: partial  # local server: TRAILING_STOP_LOSS, US stocks
+extended_hours: partial  # local server: stock session parameter (ALL, NIGHT, ALL_DAY by region)
+order_tools: [place_stock_instruction, place_option_single_instruction, place_option_strategy_instruction, place_futures_instruction, place_crypto_instruction, place_event_instruction, place_algo_instruction, revoke_instruction]  # Cloud MCP; the local server's place/replace/cancel tools are listed in the prose
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/webull-inc
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 ---
 
 # Webull
@@ -40,6 +40,7 @@ Hosted endpoint: `https://api.webull.com/mcp`
 | Claude | Native integration via Claude Connectors |
 | ChatGPT | Native integration via ChatGPT Apps |
 | Codex | `codex mcp add webull --url https://api.webull.com/mcp` |
+| Meta Muse | Ask Muse in chat to connect to `https://api.webull.com/ai` (Muse only works with this URL) |
 | Cursor | Settings → MCP Servers → Add Remote MCP Server |
 | Zed | `settings.json` under `context_servers` |
 
@@ -47,7 +48,7 @@ Hosted endpoint: `https://api.webull.com/mcp`
 password on Webull's own authorization page. No API key exposed to the AI platform.
 
 **Trading scope**: **no longer read-only (changed since the 2026-07 check).** The
-endpoint table at developer.webull.com listed 104 tools on 2026-12-12. 94 are
+endpoint table at developer.webull.com lists 103 tools (counted 2027-01-01). 93 are
 non-trading (account/position/balance, order history/status, market data for stocks,
 options, futures, crypto and event contracts, watchlists, analyst
 ratings, financials, fund data, dividend/earnings calendars, news, 13F and insider data,
@@ -59,10 +60,15 @@ community posts). Ten are marked
 `place_*_instruction` tool is documented as *"requires confirmation in Webull APP /
 Desktop"*: the agent creates a pending order instruction and the human confirms it in
 Webull's own app. The agent cannot send a live order to the market on its own.
+The [Claude directory listing](https://claude.com/marketplace/plugins/webull) shows 71 tools and its
+description does not mention placing orders, so the surface you get through Claude may be smaller than
+Webull's own table.
 
 "Non-Trading" is not the same as read-only: it includes watchlist edits and
 `create_community_post` / `create_community_comment`, which the docs say publish under your
 account. No in-app confirmation is documented for those.
+
+You can review or revoke access under AI Instruction Management → Manage Authorization in the app.
 
 **Safety**: least-privilege. On the authorization page you pick the accounts, and for
 each one either the Non-Trading or the Trading capability (Trading adds the ability to
@@ -88,13 +94,17 @@ App Key + App Secret from a regional Webull developer portal (developer.webull.c
 for US, region-specific portals otherwise), set via env vars or `.env`. Tokens
 auto-refresh; re-auth needed only after the 15-day expiry.
 
-**Trading scope — full order lifecycle**: place, modify (`replace_*_order`), cancel,
-query. Stocks, options, futures, crypto, event contracts. Combo orders
+**Trading scope — full order lifecycle**: place (`place_stock_order`, `place_stock_combo_order`,
+`place_option_single_order`, `place_option_strategy_order`, `place_algo_order`, `place_futures_order`,
+`place_crypto_order`, `place_event_order`), modify (`replace_stock_order`, `replace_option_order`,
+`replace_futures_order`, `replace_event_order`), `cancel_order`, query. Stocks, options, futures, crypto, event contracts. Combo orders
 (OTO/OCO/OTOCO, US only), multi-leg options (US only), algo orders — TWAP, VWAP, POV
-(US only). Release 1.2.8 to 1.2.10 (2026-11-23 to 2026-12-07) added the AU region and
-JP `trade_currency` support. Region-specific order types and session validation apply. Single-leg option
+(US only). Options and futures trading cover US and HK; crypto and event contracts are US only;
+US stocks also take `TRAILING_STOP_LOSS`. Region-specific order types apply, and stock orders take a
+trading-session parameter (values such as `ALL`, `NIGHT`, `ALL_DAY` vary by region). Single-leg option
 and equity orders can leg into or out of an existing multi-leg position (US only,
-added 2026-08/09). Order and `preview_*` tools exist for stocks, options and futures.
+added 2026-08/09). `preview_stock_order`,
+`preview_option_order` and `preview_futures_order` exist but nothing forces the agent to call them first.
 `WEBULL_TOOLSETS` (`account`, `market-data`, `trading`, `instrument`) lets you switch
 the trading tools off entirely, server-side.
 
@@ -113,8 +123,8 @@ Beyond that: notional limits by currency (`WEBULL_MAX_ORDER_NOTIONAL_USD` defaul
 whitelist enforcement (`WEBULL_SYMBOL_WHITELIST`), and audit logging
 (`WEBULL_AUDIT_LOG_FILE`) — all backed by `guards.py` / `audit.py` in the tree.
 
-**Maintenance**: Apache 2.0, 34 stars, latest release 1.2.10 (2026-12-07). The README as
-read 2026-12-12 lists regions US, HK, JP, SG, MY, UK, MX, BR, ZA, AU, and pins `fastmcp` 3.0.2
+**Maintenance**: Apache 2.0, 34 stars (2026-12-12), latest release 1.2.12 (2026-12-29). The README as
+read 2027-01-01 lists regions US, HK, JP, SG, MY, UK, MX, BR, ZA, AU, and pins `fastmcp` 3.0.2
 and `webull-openapi-python-sdk` 3.1.1. Actively developed but a young project, not
 battle-tested at scale. The earlier `webull-mcp-server` and `webull-agent-skills` repos
 in the same org are archived (2026-06-02); use the current ones.
@@ -123,7 +133,7 @@ in the same org are archived (2026-06-02); use the current ones.
 
 `github.com/webull-inc/webull-openapi-skills`: an agent skill plus the `webull-skill`
 CLI, built on the official SDK, same org. Apache 2.0, 17 stars, latest
-release 1.2.7 (2026-12-07; 1.2.5 and 1.2.6 on 2026-11-23 added AU and JP `trade_currency`). It ships a Claude Code plugin manifest (added 2026-08).
+release 1.2.9 (2026-12-29). It ships a Claude Code plugin manifest (added 2026-08).
 
 **Correction:** earlier versions of this page said the repo was "both a CLI and an MCP
 server" (its README once said *"This skill works as an MCP server"* with an `mcpServers`
@@ -137,8 +147,8 @@ symbol whitelist, audit log) and the same sandbox-by-default posture (`WEBULL_EN
 defaults to `uat`).
 
 There is also `github.com/webull-inc/webull-openapi-cli`, a Go CLI marked "Alpha
-Preview" (v1.1.0, 2026-11-23, 8 stars) with confirmation prompts (skippable with `-y`) and
-`--dry-run`. v1.0.8 (2026-11-18) added OAuth device login, currently US only. It is
+Preview" (v1.1.1, 2026-12-29, 8 stars) with confirmation prompts (skippable with `-y`) and
+`--dry-run`. OAuth device login is the default, currently US only. It is
 a CLI, not an MCP server.
 
 ## How they relate
@@ -169,8 +179,9 @@ flowchart TD
   quantity and whitelist limits yourself. Spot-check current state before real money.
 ## Sources
 
-Checked 2026-12-12: the Cloud MCP docs page, the mcp README, the skills and CLI READMEs,
-release notes and org repo list. The skills repo history (MCP removal) was checked
+Checked 2027-01-01: the Cloud MCP docs page, the developer changelog, the Claude directory listing, the
+mcp README and source (tool registrations, `config.py`), the skills and CLI READMEs and release tags.
+Stars and the org repo list date from 2026-12-12. The skills repo history (MCP removal) was checked
 2026-10-12 and not re-read:
 
 - <https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/> (Cloud MCP endpoint table)

@@ -6,19 +6,19 @@ trading: true
 server_type: local
 trading_via: official
 paper_mode: default      # CAP_ENV defaults to demo
-confirm_step: tool-flow  # preview then separate confirm, 2 min expiry
+confirm_step: tool-flow  # preview then execute with confirm=true, 2 min expiry; closes and cancels need only confirm=true
 auth: api-key            # API key plus custom API password
-asset_classes: [cfds, forex, crypto]   # CFD broker; forex, crypto, commodities, indices
-bracket_orders: unknown
+asset_classes: [cfds, forex, crypto]   # CFD broker; forex, crypto, shares, commodities, indices
+bracket_orders: yes  # stop and profit levels on the position or working-order preview
 oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+cancel_replace: yes  # working-order update, preview then execute
+close_position: yes  # cap_trade_positions_close, confirm=true but no preview
+trailing_stop: yes  # trailing_stop flag sent to the broker
 extended_hours: unknown
-order_tools: []
+order_tools: [cap_trade_execute_position, cap_trade_execute_working_order, cap_trade_execute_working_order_update, cap_trade_positions_close, cap_trade_orders_cancel]
 has_safety: true
 source_url: https://github.com/capital-com-sv/capital-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -38,30 +38,28 @@ Auth: API key plus API password, stored locally. Keys expire after one year by d
 
 ## Trading scope
 
-The product page states 38 tools in 7 categories plus 7 guided workflows (market data, account operations, trading, watchlists, real-time streaming, session management named; the seventh is not named). Tool names were not enumerated from source for this entry. Markets named in the MENA release: forex, crypto, commodities, indices.
+38 tools, counted from the `@mcp.tool` registrations in `capital_mcp/server.py` (v0.5.0): session, market data, account, trading, watchlists and streaming, plus 7 workflow prompts. Orders go through three previews (`cap_trade_preview_position`, `cap_trade_preview_working_order`, `cap_trade_preview_working_order_update`) and their matching `cap_trade_execute_*` tools, with stop loss, take profit, guaranteed stop and trailing stop as preview arguments. Working orders are limit or stop. `cap_trade_positions_close` closes a position and `cap_trade_orders_cancel` cancels a working order. Markets per the product page: forex, indices, commodities, shares and crypto CFDs. The README says crypto derivatives are not available to UK retail clients.
 
 ## Safety / guardrails
 
-- Two-phase execution: preview, then separate confirm. Previews expire after two minutes. Market orders execute on confirm; limit and stop working orders fill automatically later with no second confirmation.
+- Two-phase execution to open or amend: preview, then execute with the preview ID. **Closing a position and cancelling an order have no preview**, only the `confirm=true` argument, which the model supplies itself. Previews expire after two minutes. Market orders execute on confirm; limit and stop working orders fill automatically later with no second confirmation.
 - The `confirm=true` requirement on execute can be switched off: `CAP_REQUIRE_EXPLICIT_CONFIRM` defaults to `true` (README). `CAP_DRY_RUN=true` blocks all executions.
-- Config controls: `CAP_ALLOW_TRADING` (README says trading is on by default), market allowlist (`CAP_ALLOWED_EPICS`), size limits, daily order caps. These do not change the API key's permissions.
+- Config controls: `CAP_ALLOW_TRADING` (README says trading is on by default), market allowlist (`CAP_ALLOWED_EPICS`, default `ALL`), position and order size limits (default 1.0), 3 open positions and 20 orders a day by default. These do not change the API key's permissions.
 - Switching to live means changing the environment setting and restarting.
 - Execution-only; Capital.com disclaims liability for third-party AI behaviour.
 
 ## Caveats
 
-- Repo: 10 stars (2026-12-12), last push 2026-10-02, not archived. Tools not enumerated from source; the count is the vendor's claim.
-- The 2-phase confirm is implemented in the server per the README, but trade enablement defaults to on, so check your config before going live.
+- Repo: 10 stars (2026-12-12), last push 2026-10-02 (v0.5.0), not archived.
+- The preview and confirm checks are in the server source, but trade enablement defaults to on, so check your config before going live.
 - Several unrelated PyPI packages are named `capital-com-mcp-server`; they are not official. Use only the repo above.
 - Region and eligibility are not defined on the product page. The press release (Capital Com MENA Securities Trading LLC) covers UAE and MENA clients.
 - Minimum live deposit per the product page: 10 USD, EUR or GBP by card.
 
 ## Sources
 
-Re-read on 2026-12-12: the repo README and the product page (38 tools; the page says 7 categories, the README 6). The MENA press release was not re-read.
+Read on 2027-01-01 (repo cloned, `server.py`, `risk.py` and `config.py` read):
 
-Read directly on 2026-11-11:
-
-- <https://github.com/capital-com-sv/capital-mcp> (README, via the GitHub API)
+- <https://github.com/capital-com-sv/capital-mcp> (README and source)
 - <https://capital.com/en-int/trading-platforms/ai-integration>
 - <https://capital.com/en-ae/press/we-enable-mcp-server-plugin-giving-traders-real-time-account-access-from-within-their-ai-research-environments> (2026-06-08)

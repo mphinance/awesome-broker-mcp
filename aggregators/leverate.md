@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://leverate.com/blog/mcp-for-traders-trade-by-chat-with-an-ai-trading-assistant/
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -30,7 +30,7 @@ Broker-tech vendor with two MCP products. **MCP for Brokers** (July 2026) connec
 
 ## How to connect
 
-No endpoint or docs published. Brokers: request a demo (first-party Spanish page says "free demo or contact the team") and connect once from Back Office settings. Traders: copy a prompt or configuration from the AI Connector section of the platform settings into the assistant (per the Leverate press release).
+No endpoint or docs published. Leverate now markets both products as the "AI Connector" for Claude, ChatGPT and Gemini. Brokers: request a demo (first-party Spanish page says "free demo or contact the team") and connect once from Back Office settings. Traders: copy a prompt or configuration from the AI Connector section of the platform settings into the assistant (per the Leverate press release).
 
 ## Trading scope
 
@@ -53,10 +53,11 @@ Traders: 15 tools, 10 for account and market data and 5 for trading functions. L
 
 ## Sources
 
-Read directly on 2026-12-12:
+Read directly on 2027-01-01:
 
 - <https://leverate.com/blog/mcp-for-traders-trade-by-chat-with-an-ai-trading-assistant/> (demo or live, 15 tools of which 5 trade, two-phase approval, off by default per brand)
 - <https://leverate.com/mcp-server/> (MCP for Brokers only)
+- <https://leverate.com/ai-for-brokers/> (AI Connector, one version for traders and one for brokers; traders review, then confirm)
 
 Read directly on 2026-11-11:
 

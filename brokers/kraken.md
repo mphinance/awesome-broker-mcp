@@ -9,16 +9,16 @@ paper_mode: default       # default scopes include paper; trade/futures scopes a
 confirm_step: tool-flow   # MCP elicitation for dangerous tools, or acknowledged flag; off with --allow-dangerous
 auth: api-key             # Kraken API key, kraken auth login mints a restricted key
 asset_classes: [crypto, futures, stocks, etfs, forex]  # spot, perps, xStocks, forex
-bracket_orders: unknown
+bracket_orders: partial  # spot orders can attach one conditional close, not a take-profit and stop pair
 oco_close: unknown
-cancel_replace: unknown
+cancel_replace: yes  # kraken_order_amend, kraken_order_edit
 close_position: unknown
-trailing_stop: unknown
+trailing_stop: yes  # trailing-stop order types, spot and futures
 extended_hours: unknown
-order_tools: []
+order_tools: [kraken_order_buy, kraken_order_sell, kraken_order_amend, kraken_order_edit, kraken_order_cancel, kraken_order_cancel_all, kraken_order_batch]  # spot; futures has its own set
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://docs.kraken.com/home/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -29,12 +29,12 @@ confidence: high
 Kraken ships an official MCP server built into the kraken-cli binary (krakenfx GitHub
 org), exposing the CLI's request/response commands as MCP tools. Since v0.5.0 (2026-10-28) the MCP
 server is its own binary, `kraken-mcp`, installed next to `kraken` (the old `kraken mcp`
-subcommand is gone). As of v0.6.0 (2026-12-10) the repo README counts 155 MCP tools out of
-191 commands in 15 groups; docs.kraken.com still said 152 of 188 on 2026-12-12. Streams, interactive commands and
+subcommand is gone). As of v0.6.0 (2026-12-10) the repo README and docs.kraken.com both count 155 MCP tools out of
+191 commands. Streams, interactive commands and
 `auth switch`/`auth reset` stay CLI-only. The project still calls itself alpha. It uses a service-scope model: the marketplace listings default to `market,paper,feedback`
 (a bare `kraken-mcp` adds `account` and `workspace`), while trade, futures, earn, funding, and subaccount scopes must be explicitly opted
 into. Only market and paper need no credentials. Dangerous tools (order placement, withdrawals, transfers,
-workspace promotion) now go to the operator through MCP elicitation; `acknowledged: true`
+workspace promotion) go to the operator through MCP elicitation, which fails closed after 300 seconds; `acknowledged: true`
 set by the model only applies to clients that cannot show one. `--allow-dangerous` turns
 the gate off.
 Dangerous tools also carry the `destructive_hint` annotation. Since v0.4.1
@@ -63,8 +63,11 @@ it, and `--read-only` makes a key that cannot trade. Gemini CLI:
 
 Crypto spot, perpetual futures, inverse/fixed-date futures, tokenized US stocks and ETFs
 via xStocks, forex, and Earn/staking. The v0.6.0 README puts live counts at 170+ xStocks,
-12 forex pairs and 200+ perpetuals (up to 100x on BTC, ETH and SOL); the older per-market
-figures in the previous version of this entry are superseded. Since v0.5.0,
+12 forex pairs and 200+ perpetuals (up to 100x on BTC, ETH and SOL).
+
+Spot order tools are `kraken_order_buy`, `kraken_order_sell`, `kraken_order_amend`, `kraken_order_edit`,
+`kraken_order_cancel`, `kraken_order_cancel_all` and `kraken_order_batch` (which needs `--allow-local-files`). A spot order
+can carry one conditional close order, and trailing stops are order types on spot and futures. Since v0.5.0,
 `workspace create --mode live` and `workspace promote` work: a live workspace is a
 budget-fenced allocation of the real account. Live and paper trading both supported. Per the CLI README, xStocks are not available
 in the USA and availability of all products varies by jurisdiction, so the "US" in the
@@ -79,8 +82,7 @@ on xStocks or futures. Counts are from the v0.6.0 README; Kraken's own site was 
 - Live order placement is off by default: you must add the 'trade' and/or 'futures'
   service scopes explicitly. Default service sets differ by source (docs/skills/kraken.md):
   every marketplace listing ships `-s market,paper,feedback`; a bare `kraken-mcp` with no `-s`
-  serves `market,account,paper,workspace,feedback`. Neither includes live trading. This page
-  previously said `market,account,paper`; that was wrong for both. `feedback` is in both
+  serves `market,account,paper,workspace,feedback`. Neither includes live trading. `feedback` is in both
   defaults and uploads text with no approval step (see the first caveat).
 - `--allow-dangerous` removes the per-call approval gate. With `-s all` it makes
   every live order, withdrawal and transfer tool callable with no confirmation. Do not
@@ -96,9 +98,9 @@ on xStocks or futures. Counts are from the v0.6.0 README; Kraken's own site was 
 
 ## Sources
 
-Checked directly on 2026-12-12:
+Checked directly on 2027-01-01:
 
-- <https://docs.kraken.com/home/mcp> (documents `kraken-mcp`, 152 tools, 59 agent skills,
+- <https://docs.kraken.com/home/mcp> (documents `kraken-mcp`, 155 tools, 59 agent skills,
   elicitation approval and the default service set)
-- <https://github.com/krakenfx/kraken-cli> (README, `guides/mcp.md`, v0.6.0 release notes;
-  967 stars; latest release v0.6.0 on 2026-12-10)
+- <https://github.com/krakenfx/kraken-cli> (README, command catalog and skills; latest
+  release still v0.6.0, 2026-12-10)

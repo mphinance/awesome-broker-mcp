@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/elcukro/bank-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -50,7 +50,7 @@ None.
   general banking bridge maintained by an independent developer (elcukro),
   unaffiliated with Teller or Plaid.
 - Read-only is a design property of this community server, not a Teller API guarantee.
-  The safety claim comes from the repo's own README.
+  The provider interface and the registered tools in the source match the README's claim.
 - The repo's 'no cloud relay / nothing stored remotely' privacy claims are
   self-reported by the maintainer and were not independently audited.
 - A second candidate, zrabin/personal-finance-mcp (Teller for Chase + Venmo imports),
@@ -63,7 +63,7 @@ None.
 
 ## Sources
 
-Re-checked 2026-12-12: README (still read-only, Teller via mTLS), repo metadata and the npm registry entry for `@bank-mcp/server`.
+Re-checked 2027-01-01: README, source (five read tools: `list_accounts`, `list_transactions`, `search_transactions`, `get_balance`, `spending_summary`; `BankProvider` still has no write methods) and the npm registry entry for `@bank-mcp/server` (still 0.2.1). Stars and last push are from 2026-12-12.
 
 Checked directly on 2026-11-11 (README and GitHub API; Teller still listed as a US, mTLS provider, read-only BankProvider unchanged):
 

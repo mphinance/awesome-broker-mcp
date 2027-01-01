@@ -12,13 +12,13 @@ asset_classes: []          # instruments depend on the broker
 bracket_orders: unknown
 oco_close: unknown
 cancel_replace: unknown
-close_position: unknown
+close_position: yes  # full-access surface closes positions; tool name not published
 trailing_stop: unknown
 extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://docs.b2broker.com/b2trader/terminal/connect-your-ai-agent/overview
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -33,7 +33,7 @@ B2Broker's white-label B2Trader trading terminal exposes two OAuth-protected MCP
 - Read-only: `https://<your-broker-domain>/mcp-read-only`
 - Full access: `https://<your-broker-domain>/mcp-full-access` (connect by URL, not marketplace-listed; the read-only surface is the one listed in AI marketplaces such as the Claude and ChatGPT connector directories, per the overview page)
 
-Claude: Settings, Connectors, Add custom connector, paste the URL, sign in via OAuth 2.1 with PKCE. Pre-registered public clients `mcp-read-only` and `mcp-full-access` (anonymous dynamic client registration is not permitted). For CLI agents, e.g. `codex mcp add <name> --url <mcp-url> --oauth-client-id mcp-full-access`. No fixed hosted URL exists to probe, so none was probed. The unrelated `https://docs.b2broker.com/api/mcp` is a docs-search server.
+Claude: Settings, Connectors, Add custom connector, paste the URL, sign in via OAuth 2.1 with PKCE. Pre-registered public clients `mcp-read-only` and `mcp-full-access` (anonymous dynamic client registration is not permitted). For CLI agents, e.g. `codex mcp add <name> --url <mcp-url> --oauth-client-id mcp-full-access`, or for Claude Code `claude mcp add --transport http --client-id mcp-full-access --callback-port 8080 <name> <mcp-url>` (without an explicit client id both tools try dynamic registration and are rejected). No fixed hosted URL exists to probe, so none was probed. The unrelated `https://docs.b2broker.com/api/mcp` is a docs-search server.
 
 ## Trading scope
 
@@ -52,6 +52,6 @@ Read-only surface: 23 tools (market data, portfolio, order and position history,
 
 ## Sources
 
-Re-read on 2026-12-12: `overview`, `connect-claude`, `connect-custom-agent` and `full-access-safety` pages (23 and 39 tools, no per-action confirmation, unchanged).
+Re-read on 2027-01-01: `overview`, `connect-claude`, `connect-custom-agent` and `full-access-safety` pages (23 and 39 tools, no per-action confirmation, unchanged).
 
 Read directly on 2026-11-11: `overview`, `connect-claude`, `connect-custom-agent`, `full-access-safety` pages under <https://docs.b2broker.com/b2trader/terminal/connect-your-ai-agent/>; `llms.txt` of that docs site.

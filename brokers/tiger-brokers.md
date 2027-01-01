@@ -13,12 +13,12 @@ bracket_orders: unknown
 oco_close: unknown
 cancel_replace: no  # no modify/replace-order tool
 close_position: unknown
-trailing_stop: yes  # TRAIL order type handled in code
+trailing_stop: no  # the place_order schema accepts only MKT, LMT, STP, STP_LMT
 extended_hours: yes  # outside-RTH flag on orders
 order_tools: [preview_order, place_order, cancel_order]
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://docs.itigerup.com/docs/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -51,15 +51,13 @@ Read-only, hosted: `claude mcp add --transport http tiger-mcp https://mcp.tigerf
 
 Stocks, options and futures across US, HK, CN and SG markets via Tiger Open API.
 
-Tool surface (read from `server.py` on the SDK repo's main branch, 2026-10-12): about 23
-registered tools. Market data (quotes, depth, ticks, K-lines, intraday, capital flow,
+Tool surface (read from `server.py` in the PyPI 0.1.7 package, which matches the SDK repo's
+main branch, 2027-01-01): about 24 registered tools. Market data (quotes, depth, ticks, K-lines, intraday, capital flow,
 option expirations/chains, market status), account (positions, assets, asset analysis),
 contract lookup, and order tools: `preview_order`, `place_order`, `cancel_order`,
-get orders, get order detail, get transactions. Order types handled in code: MKT, LMT,
-STP, STP_LMT, TRAIL, TWAP, VWAP, with optional time-in-force and outside-RTH flags.
-There is **no modify/replace-order tool**. The repo is ahead of the PyPI release in
-time (main last pushed 2026-09-17, PyPI still 0.1.7), so the published package may differ
-slightly from the source read here.
+get orders, get order detail, get transactions. Order types: MKT, LMT, STP and STP_LMT, with
+optional time-in-force and outside-RTH flags. The code has branches for TRAIL, TWAP and VWAP,
+but the tool schema rejects those values. There is **no modify/replace-order tool**.
 
 ## Caveats
 
@@ -88,16 +86,18 @@ slightly from the source read here.
   company) — unrelated product, appears in the same searches. Also distinct from the
   community repo luxiaolei/tiger-mcp.
 
-## Related first-party repos
+## Related first-party tools
 
-Both under the `tigerfintech` org, not archived, no license file. READMEs read 2026-11-11. These are Agent Skills (`SKILL.md`) that teach a coding agent to write Tiger Open API SDK code. They are not MCP servers and do not execute orders themselves.
+**`tigeropen` CLI** ([docs](https://docs.itigerup.com/docs/cli), ships in the Python SDK): previews, places, modifies and cancels orders, not an MCP server. Order commands ask y/N unless `--yes` is passed, so an agent can skip the prompt. Install with `uv tool install tigeropen`; docs and source read 2027-01-01.
 
-- [`tigerfintech/tigeropen-skill`](https://github.com/tigerfintech/tigeropen-skill): 7 `SKILL.md` skills, one per SDK language (Python, Java, TypeScript, Go, Rust, C++, C#). 17 stars, last push 2026-10-22. Install with `npx skills add tigerfintech/tigeropen-skill`. Ships a `DISCLAIMER.md` risk notice.
+Two skills repos, both under the `tigerfintech` org, not archived, no license file. READMEs read 2026-11-11. These are Agent Skills (`SKILL.md`) that teach a coding agent to write Tiger Open API SDK code. They are not MCP servers and do not execute orders themselves.
+
+- [`tigerfintech/tigeropen-skill`](https://github.com/tigerfintech/tigeropen-skill): 7 `SKILL.md` skills, one per SDK language (Python, Java, TypeScript, Go, Rust, C++, C#). 17 stars, last push 2026-10-23. Install with `npx skills add tigerfintech/tigeropen-skill`. Ships a `DISCLAIMER.md` risk notice.
 - [`tigerfintech/tigeropen-skill-us`](https://github.com/tigerfintech/tigeropen-skill-us): 2 `SKILL.md` skills (Python, Java) for the TradeUP (US market) variant of the API: US stocks, ETFs and options. 0 stars, last push 2026-08-04.
 
 ## Other community repos (checked 2026-11-11)
 
-The `tigerfintech` org (35 repos) holds SDKs, the two skills repos above and vendored third-party libraries; it has no separate MCP, agent or CLI repo. READMEs read 2026-11-11; stars and last push as of that date. Neither community repo is endorsed by Tiger. We read READMEs, not source.
+The `tigerfintech` org (35 repos) holds SDKs, the two skills repos above and vendored third-party libraries; it has no separate MCP, agent or CLI repo (the CLI lives in the SDK repo). READMEs read 2026-11-11; stars and last push as of that date. Neither community repo is endorsed by Tiger. We read READMEs, not source.
 
 - [`yogyrahmawan/tiger-mcp`](https://github.com/yogyrahmawan/tiger-mcp): Go server for the Tiger Open API, **read-only**: the README says it never places, modifies or cancels orders (market data, depth, positions, assets, order history). You still hand it your Tiger credentials via environment variables. 1 star, last push 2026-07-04, MIT. Unvetted.
 - [`teratron/tigertrade-mcp`](https://github.com/teratron/tigertrade-mcp): **not Tiger Brokers.** It bridges the Tiger.com "Tiger Trade" desktop trading terminal, a different product. Write tools are only registered with `--enable-trading`, default `dry_run: true`, and require a confirm text. Trading features are still marked pending in its roadmap. 0 stars, last push 2026-05-19, no license file.
@@ -105,23 +105,9 @@ The `tigerfintech` org (35 repos) holds SDKs, the two skills repos above and ven
 
 ## Sources
 
-Re-checked 2026-12-12: <https://docs.itigerup.com/docs/mcp>,
-<https://docs.itigerup.com/docs/remote-mcp>, its protected-resource metadata, `server.py` read-only
-gating and PyPI (`tigermcp` still 0.1.7). SDK releases through v3.9.5 (2026-12-06) exist.
+Checked directly on 2027-01-01:
 
-Re-checked 2026-11-11: the MCP docs page `.md` is unchanged in substance (updatedAt still 2026-08-11; same uvx config, `TIGERMCP_READONLY`, personal vs institutional env vars). The SDK repo has newer releases (v3.8.1 2026-11-04, v3.9.0 2026-11-05) but the MCP example directory's last commit is 2026-03-03 and PyPI `tigermcp` is still 0.1.7, so the SDK releases do not change the MCP server. The llms.txt byte change is not MCP-related.
-
-Checked directly on 2026-10-12:
-
-- <https://docs.itigerup.com/docs/mcp> and its `.md` export (config JSON, TIGERMCP_READONLY wording, env vars)
-- `tigeropen/examples/ai/mcp_server/tigermcp/server.py` in <https://github.com/tigerfintech/openapi-python-sdk> (tool list, read-only gating, order types)
-- <https://pypi.org/pypi/tigermcp/json> (still 0.1.7, 2026-03-03)
-
-Checked directly on 2026-10-09:
-
-- <https://docs.itigerup.com/docs/mcp>
-
-Checked directly on 2026-07-16:
-
-- <https://github.com/tigerfintech/openapi-python-sdk>
-- <https://pypi.org/project/tigermcp/>
+- <https://docs.itigerup.com/docs/mcp>, <https://docs.itigerup.com/docs/remote-mcp>,
+  <https://docs.itigerup.com/docs/cli>
+- <https://github.com/tigerfintech/openapi-python-sdk> (v3.10.0: MCP `server.py`, CLI order commands)
+- <https://pypi.org/project/tigermcp/> (still 0.1.7, 2026-03-03; package source read)

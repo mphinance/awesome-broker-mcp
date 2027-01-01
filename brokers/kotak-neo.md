@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: true
 source_url: https://www.kotakneo.com/platform/kotak-neo-mcp/
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -47,7 +47,5 @@ MPIN, passwords and OTPs are never shared with the AI tool. Free for Kotak Neo u
 
 ## Sources
 
-Checked directly on 2026-11-11:
-
-- <https://www.kotakneo.com/platform/kotak-neo-mcp/>
-- <https://neo.kotaksecurities.com/mcp-server/mcp> (probe)
+- <https://www.kotakneo.com/platform/kotak-neo-mcp/> (re-read 2027-01-01)
+- <https://neo.kotaksecurities.com/mcp-server/mcp> (probe, 2026-11-11)

@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://www.ig.com/au/trading-platforms/ai-assistant
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -51,7 +51,7 @@ transaction history, watchlists, portfolio metrics.
 - ChatGPT only at time of writing — Claude is promised "soon" but is not connectable
   today. For a Claude-based directory this is effectively a not-yet route.
 - Read-only by design. Cannot place, modify or close orders.
-- First-party source, read 2026-10-09: IG's own AI-assistant page. Its FAQ says the app is
+- First-party source, read 2027-01-01: IG's own AI-assistant page. Its FAQ says the app is
   "strictly read-only"; the page lists Claude as "Coming Soon" and other platforms as on the
   roadmap. Page metadata dates it 2026-05-21. "AU only" is inferred from the `/au/` path and
   the AU CFD-account requirement, not stated outright.
@@ -59,8 +59,8 @@ transaction history, watchlists, portfolio metrics.
   domains (`ig.com/llms.txt` has no MCP mention; `api.ig.com/mcp` redirects to ig.com;
   the `IG-Group` GitHub org has no MCP repo).
 - Community alternative that CAN trade: kea0811/ig-trading-mcp (npm `ig-trading-mcp`
-  v1.0.0, 21 tools, `npx ig-trading-mcp serve`). I verified the repo and npm package
-  exist. But: only 5 stars, last pushed 2025-08-14, unaudited, and it wants your IG
+  v1.0.0, 21 tools, `npx ig-trading-mcp serve`). The repo and npm package still exist,
+  unchanged, as of 2027-01-01. But: only 5 stars, last pushed 2025-08-14, unaudited, and it wants your IG
   username/password in plaintext env vars. Treat as risky — do not point live money at
   it without reading the source.
 - github.com/IG-incubator/IG-Skills exists and maps natural language to IG REST
@@ -77,7 +77,7 @@ transaction history, watchlists, portfolio metrics.
 
 ## Sources
 
-Re-read 2026-11-11 (no substantive change: ChatGPT live, Claude still "Coming Soon", "Authenticated and read-only"):
+Re-read 2027-01-01 (no substantive change: ChatGPT live, Claude still "Coming Soon", "Authenticated and read-only"):
 
 - <https://www.ig.com/au/trading-platforms/ai-assistant>
 

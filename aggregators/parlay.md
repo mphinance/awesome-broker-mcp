@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: true
 source_url: https://github.com/parlay-run/parlay-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -28,8 +28,7 @@ confidence: medium
 
 Hosted, read-only prediction-market aggregator. It searches and compares live markets across
 Polymarket, Kalshi and Limitless (real money), with Manifold as a separate sentiment-only
-signal. It cannot place orders. Built on the open-source PMXT SDK with its trading methods
-deliberately not exposed. Run by the parlay.run project; the legal operator is unconfirmed.
+signal. It cannot place orders. Run by the parlay.run project; the legal operator is unconfirmed.
 
 ## How to connect
 
@@ -62,12 +61,18 @@ non-recommendation disclaimer. Manifold is excluded from the real-money comparis
 - **Not a broker aggregator.** It informs prediction-market research and does not execute.
   To trade these venues use each venue's own tooling (see [Kalshi](../brokers/kalshi.md),
   [Polymarket](../brokers/polymarket.md)).
-- The GitHub repo is a connection bundle only (MIT, 6 stars, created 2026-05-08, latest
-  release v0.1.3 on 2026-12-02, client config fixes only). The server itself is closed source.
-- Metered per its README: Free 15 calls/month (listed for `search_markets` and `market_brief`), Pro $29/month for 150 calls. May change.
+- The GitHub repo is a connection bundle only (MIT, 6 stars on 2026-12-12, created 2026-05-08,
+  last commit 2026-12-29, docs only). The server itself is closed source, so its tool
+  registration cannot be checked.
+- Metered per its README: Free is 5 calls/month (cut from 15) on `search_markets` and
+  `market_brief` only; Pro is $29/month for 150 calls on all six tools; a $9 pack adds 30
+  credits.
 - Young project from one org with one public repo; operator identity unconfirmed.
 
 ## Sources
+
+Re-read on 2027-01-01: the repo README, terms and commits. The endpoint and parlay.run were not
+reachable from the checking environment.
 
 Checked directly on 2026-12-12:
 

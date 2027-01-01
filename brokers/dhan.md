@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [trading_agent_tool]
 has_safety: true
 source_url: https://docs.dhanhq.co/markdown/mcp.md
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -66,11 +66,14 @@ Orders with target, stop-loss and trailing jump), `margin_agent_tool`,
   authenticate or list tools; the tool names are from the docs.
 - The HTML docs pages render client-side; the `/markdown/` versions and
   `docs.dhanhq.co/llms.txt` are readable.
+- Separate from the MCP: Dhan's official Agent Skills pack
+  [`dhan-oss/dhanhq-skills`](https://github.com/dhan-oss/dhanhq-skills) can place live orders
+  through the API and asks for confirmation by instruction only (last commit 2026-06-30).
 - Community Dhan MCP servers also exist; this entry is about the dhan.co endpoint only.
 
 ## Sources
 
-Checked directly on 2026-12-12:
+Checked directly on 2027-01-01 (endpoint probe 2026-12-12):
 
 - <https://docs.dhanhq.co/markdown/mcp.md> and the `getting-started/` and `tools/` pages under
   `https://docs.dhanhq.co/markdown/mcp/`

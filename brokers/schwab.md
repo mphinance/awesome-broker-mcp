@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://natlawreview.com/press-releases/schwab-announces-platform-enhancements-including-mcp-server-connect-clients
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -33,12 +33,12 @@ clients using Anthropic's Claude", with wider access and more AI platforms over 
 An earlier version of this page said no official server existed.
 
 The community server [`jkoelker/schwab-mcp`](https://github.com/jkoelker/schwab-mcp) remains the
-self-hosted option with documented approval controls (73 stars, last push 2026-12-10).
+self-hosted option with documented approval controls (73 stars at 2026-12-12, last commit on `main` 2026-11-19).
 
 ## How to connect
 
 **Official (pilot).** The release gives no URL or setup steps. `https://agent.schwab.com/mcp`
-answers an MCP request with `401` and OAuth metadata (probed 2026-12-12). Access is limited to
+answered an MCP request with `401` and OAuth metadata (last probed 2026-12-12). Access is limited to
 pilot clients, and order features need a thinkorswim-enabled account.
 
 **Community (jkoelker):**
@@ -48,6 +48,13 @@ schwab-mcp auth --client-id YOUR_KEY --client-secret YOUR_SECRET --callback-url 
 ```
 via `uv tool install` or `pip`. OAuth through the Schwab Developer Portal opens a
 browser login; token saved locally to `~/.local/share/schwab-mcp/token.yaml`.
+
+**Advisors (read-only).** Schwab has a second official server, for advisors who custody with it: the
+[Schwab Advisor Services](https://claude.com/connectors/schwab-advisor-services) connector at
+`https://agent.schwabinstitutional.com/mcp` (listed October 2026, sign-in required). The listing calls
+it "read-only access to information available through Schwab Advisor Center" and shows 29 tools, all
+named get, list, ping or guide. A firm principal must approve activation by phone. It is not a route to
+a personal Schwab account.
 
 ## Trading scope
 
@@ -72,7 +79,7 @@ prevent an LLM from hallucinating a different order than what was previewed. A
 bypass flag (`--jesus-take-the-wheel`) exists and is marked "DANGER" in the repo's
 own docs — skips the approval layer entirely.
 
-Changes merged 2026-11-13: the approval text is rendered from the exact order spec that will be
+The approval text is rendered from the exact order spec that will be
 sent, unknown tool arguments are refused, at most 3 approvals can be pending, and `cancel_order`
 goes through the same approval. A `--http` streamable-HTTP transport is documented.
 
@@ -105,7 +112,7 @@ READMEs read 2026-11-11; stars and last push as of that date. All are unofficial
 
 ## Sources
 
-Checked 2026-12-12: the Business Wire release as republished, the `agent.schwab.com` OAuth
-metadata, the jkoelker README, merged PRs and order-tool source, and the itsmostafa README and
-release notes. Schwab's own product and press pages could not be re-verified. Other repos above
+Checked 2027-01-01: the Business Wire release as republished (still the latest first-party statement we
+could open), the Schwab Advisor Services connector listing, and the jkoelker and itsmostafa repos. The
+`agent.schwab.com` OAuth metadata was last read 2026-12-12. Schwab's own product and press pages could not be re-verified. Other repos above
 carry their own 2026-11-11 dates.

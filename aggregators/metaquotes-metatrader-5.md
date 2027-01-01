@@ -9,16 +9,16 @@ paper_mode: unknown
 confirm_step: unknown      # built-in Assistant has a confirm setting; nothing stated for external agents
 auth: api-key              # bearer token generated in the terminal for external agents
 asset_classes: []          # instruments not stated
-bracket_orders: unknown
+bracket_orders: yes  # trade_send_market_order takes optional stop loss and take profit
 oco_close: unknown
-cancel_replace: unknown
+cancel_replace: partial  # trade_modify_sl_tp changes only SL/TP on a pending order
 close_position: yes
 trailing_stop: unknown
 extended_hours: unknown
 order_tools: [trade_send_market_order, trade_send_pending_order, trade_modify_sl_tp, trade_close_single_position, trade_close_by_position, trade_delete_order]
 has_safety: true
 source_url: https://www.metatrader5.com/en/terminal/help/mcp_and_ai
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -34,7 +34,7 @@ For an external agent, open Tools > Options > MCP, turn on "Enable internal serv
 
 ## Trading scope
 
-The page lists opening and modifying positions as tasks, with example prompts for a market order and for changing SL and TP, plus chart and Market Watch management, EA backtesting and optimization, and creating indicators and EAs. The capabilities page names the trade tools: `trade_send_market_order`, `trade_send_pending_order`, `trade_modify_sl_tp`, `trade_close_single_position`, `trade_close_by_position` and `trade_delete_order`. Release notes for build 6380 (2026-12-03) add over 40 tools (MQL5 services, chart objects and templates, market depth, margin and order pre-checks that send no trade request, alerts, news). Release notes for build 6230 (2026-09-24) add tools for EA test setup, running and removing programs on charts and the Economic Calendar.
+The page lists opening and modifying positions as tasks, with example prompts for a market order and for changing SL and TP, plus chart and Market Watch management, EA backtesting and optimization, and creating indicators and EAs. The capabilities page names the trade tools: `trade_send_market_order` (optional SL and TP), `trade_send_pending_order`, `trade_modify_sl_tp`, `trade_close_single_position`, `trade_close_by_position` and `trade_delete_order`. Release notes for build 6380 (2026-12-03) add over 40 tools (MQL5 services, chart objects and templates, market depth, margin and order pre-checks that send no trade request, alerts, news); the capabilities page does not list these yet. Build 6410 (2026-12-10) has no MCP changes. Release notes for build 6230 (2026-09-24) add tools for EA test setup, running and removing programs on charts and the Economic Calendar.
 
 ## Safety / guardrails
 
@@ -52,7 +52,7 @@ The page lists opening and modifying positions as tasks, with example prompts fo
 
 ## Sources
 
-Read directly on 2026-12-12:
+Read directly on 2027-01-01:
 
 - <https://www.metatrader5.com/en/terminal/help/mcp_and_ai>
 - <https://www.metatrader5.com/en/terminal/help/mcp_and_ai/configuration>

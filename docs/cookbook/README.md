@@ -73,7 +73,7 @@ Source: [API Cookbook](https://connecttrade.com/docs/cookbook), one page with 14
 | [moomoo-agent-hub docs](https://github.com/MoomooOpen/moomoo-agent-hub/tree/main/docs) | Install, OpenD upgrade, websocket quote push, migration gaps | not verified | official | 2026-11-10 |
 | [Binance skills hub](https://github.com/binance/binance-skills-hub) | `binance` and `binance-web3` skill sets | not verified | official | 2026-10-26 |
 | [Bybit skills hub](https://github.com/bybit-exchange/bybit-skills-hub) | One `bybit` skill folder | not verified | official | 2026-03-05 |
-| [eToro Agent Portfolios](https://builders.etoro.com/products/agent-portfolios) | Product page for agent portfolios and MCP | not verified | official | not shown |
+| [eToro Agent Portfolios](https://www.etoro.com/news-and-analysis/etoro-updates/agent-portfolios-let-your-ai-agent-trade-for-you/) | Launch post: create a portfolio, give your agent its scoped key and eToro's `SKILL.md` (REST, not MCP) | live | official | 2026-03-26 |
 | [Alpaca skills templates](https://github.com/alpacahq/alpaca-skills) | `broker-api` and `trading-api` skills plus a skill template (Alpaca learn guides already in README) | paper or live | official | 2026-11-11 |
 
 ### Public

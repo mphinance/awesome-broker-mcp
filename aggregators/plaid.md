@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://plaid.com/docs/resources/mcp/
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -58,10 +58,11 @@ None.
   results and is distinct from the official ones. I did not verify it; do not conflate
   it with Plaid's first-party offering.
 - The toolkit repo (github.com/plaid/ai-coding-toolkit, MIT, 35 stars, latest main
-  commit 2026-10-15) was re-read on 2026-12-12: its `/sandbox` directory holds the local MCP
-  server (mock data, Sandbox access tokens, webhook simulation). Its README also links
-  a Plaid CLI for reading your own financial data from a terminal; that CLI was not
-  checked here and is not an MCP server.
+  commit 2026-10-15) was re-read on 2027-01-01: its `/sandbox` directory holds the local MCP
+  server (mock data, Sandbox access tokens, webhook simulation). Plaid's
+  separate CLI (`brew install plaid/plaid-cli/plaid`) reads your own linked balances,
+  transactions, investments and liabilities from a terminal, with `--json` output for
+  agents. It is not an MCP server.
 - Plaid's llms.txt (2026-10-12) lists end-user AI partnerships (e.g. Meta's Muse
   assistant, Fin, Sierra, Decagon) as Plaid Link/data integrations inside those
   vendors' products. None is a Plaid-published MCP server, and the Investments data
@@ -69,7 +70,7 @@ None.
 
 ## Sources
 
-Re-checked 2026-12-12 (docs page, llms.txt MCP entries, toolkit README): still two servers, the same five Dashboard tools, nothing that moves money.
+Re-checked 2027-01-01 (docs page, CLI page, llms.txt MCP entries, toolkit README): still two servers, the same five Dashboard tools, nothing that moves money.
 
 Checked directly on 2026-11-11 (docs page re-read: Dashboard server still Streamable HTTP, token endpoint production.plaid.com/oauth/token, client_credentials grant, access tokens expire after 15 minutes, Production-only; earlier note follows: docs page re-read: still exactly two servers, Dashboard tools unchanged at the five listed, scope `mcp:dashboard`; plaid.com/llms.txt scanned for MCP/agent entries, nothing new that is an MCP server):
 

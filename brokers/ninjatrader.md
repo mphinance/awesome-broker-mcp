@@ -9,16 +9,16 @@ paper_mode: available      # separate Demo and Live endpoints, you pick which to
 confirm_step: client-only  # destructiveHint on write tools, approval depends on client settings
 auth: oauth                # OAuth 2.1
 asset_classes: [futures, prediction-markets]   # futures and event contracts
-bracket_orders: unknown
-oco_close: unknown
+bracket_orders: yes  # optional bracket legs on place_order
+oco_close: partial  # place_order takes order-cancels-order bracket legs; standalone OCO exit not confirmed
 cancel_replace: yes
 close_position: yes
-trailing_stop: unknown
+trailing_stop: yes  # orderType TrailingStop
 extended_hours: unknown
 order_tools: [estimate_order, place_order, modify_order, cancel_order, close_position]
 has_safety: true
 source_url: https://docs.ninjatrader.com/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -43,7 +43,7 @@ Official companion repo (found 2026-11-11, README read):
 (pretrade-risk, position-watchdog, scale-manager, market-context, contract-intel,
 correlation-hedge, event-watch, alerts-composer, risk-coach, trade-journal, trade-replay,
 trade-debrief, chart-render) that drive the official MCP server. Apache-2.0, 11 stars, last
-push 2026-12-12 (recent commits are dependency bumps), not archived, no deprecation notice. The README says the skills propose
+commit 2026-12-16, v0.3.1. The README says the skills propose
 orders and never submit them, and you approve every payload; the plugin bundles the Demo and
 Live server connections. Install: `/plugin marketplace add NT-NinjaTrader/mcp-skills` or
 `npx skills add NT-NinjaTrader/mcp-skills` (skills only, register the server separately).
@@ -60,7 +60,9 @@ Community: git clone https://github.com/ozmnf4/ninjatrader-mcp && npm install, c
 
 Official server: futures and event contracts through your Tradovate or NinjaTrader
 brokerage account; `place_order`, `modify_order`, `cancel_order` and `close_position` (no
-NinjaTrader 8 desktop needed). Community servers (below) instead bridge to a connected
+NinjaTrader 8 desktop needed). `place_order` takes optional order-cancels-order or
+order-sends-order bracket legs (profit target and stop as offsets), and order types include market, limit,
+stop, stop-limit and trailing stop. `close_position` flattens one symbol or all. Community servers (below) instead bridge to a connected
 NinjaTrader 8 desktop installation (CME complex: ES, NQ, MES, MNQ, CL, GC, etc.).
 
 ## Safety / guardrails (official server)
@@ -78,14 +80,11 @@ read-only use depends on the permissions you approve on the consent screen.
 
 ## Caveats
 
-- The official server's own docs were read on 2026-11-11; we did not connect to it or
+- The official server's own docs were re-read on 2027-01-01; we did not connect to it or
   place orders. CrossTrade's comparison page (vendor-written) describes it as beta and
   pre-release; the docs pages we read did not say so, so treat maturity as unconfirmed.
 - The official `NT-NinjaTrader/mcp-skills` plugin **ships a Live (real money) MCP server**
-  (`mcp-live.tradovateapi.com/mcp`) alongside Demo in `mcp.json` and the Claude plugin manifest,
-  while its `AGENTS.md` says "This beta bundles the Demo (simulation) server only" (re-read
-  2026-11-11; docs/skills/ninjatrader.md). The README is split too: one line says the plugin
-  "declares the Demo MCP server", another says "The plugin bundles both servers" for Codex.
+  (`mcp-live.tradovateapi.com/mcp`) alongside Demo; its README and `AGENTS.md` now both say so (re-read 2027-01-01).
   Treat installing the plugin as adding a live-money endpoint. The "propose, never submit" rule
   is model-enforced skill text; beyond the account's server-side risk settings it is the main
   barrier on Live.
@@ -93,9 +92,8 @@ read-only use depends on the permissions you approve on the consent screen.
   with caution.
 - Community servers bridge to the NT8 desktop app via a local add-on/port, not to a
   broker API directly. NinjaTrader must be running.
-- CrossTrade is a paid third party: MCP is gated to the Elite tier ($99/month per its llms.txt;
-  REST is on Pro at $49/month). Its llms.txt says the NT8 Add-On is needed for the NinjaScript and
-  backtest tools; the earlier "Add-On v1.13.0+" requirement is not in that file (unverified). It enforces OAuth scope
+- CrossTrade is a paid third party: MCP is gated to the Elite tier ($99/month;
+  REST is on Pro at $49/month). Its setup page asks for the NT8 Add-On v1.13.0 or higher. It enforces OAuth scope
   at the transport — an mcp:read token cannot place an order, mcp:trade can.
 - EXCLUDED AS UNVERIFIABLE: a 'schroeder247' Rust server claiming 88 tools is listed
   on LobeHub and echoed by search summaries, but the GitHub URL 404s and it does not
@@ -107,7 +105,7 @@ read-only use depends on the permissions you approve on the consent screen.
 
 ## Sources
 
-Re-checked 2026-12-12: docs.ninjatrader.com/mcp (.md pages: overview, connect, authentication, safety, pre-trade risk, tools), 401 probes on Demo and Live, the mcp-skills README, AGENTS.md, mcp.json and plugin manifests (both servers still bundled), and crosstrade.io/llms.txt.
+Re-checked 2027-01-01: docs.ninjatrader.com/mcp (.md pages: overview, connect, authentication, safety, pre-trade risk, tools), the mcp-skills README, AGENTS.md, mcp.json and plugin manifests, crosstrade.io/llms.txt and its NinjaTrader setup page. The Demo and Live endpoints were last probed 2026-12-12 (401).
 
 Checked directly on 2026-07-16, official docs, endpoint probes (401 with OAuth metadata on both Demo and Live) and CrossTrade llms.txt re-read 2026-11-11:
 

@@ -5,20 +5,20 @@ status: community
 trading: true
 server_type: local  # stdio, self-run Python
 trading_via: community   # bhavesh0009/angel-one-mcp-server
-paper_mode: available    # dry-run mode, default not stated
-confirm_step: unknown
+paper_mode: available    # DRY_RUN_MODE, false in code, true in .env.example; simulates nothing beyond echoing the order
+confirm_step: client-only  # only a docstring tells the model to confirm
 auth: password           # API key plus client code, password and TOTP secret
 asset_classes: [stocks, futures, options]   # Indian equities and F&O
-bracket_orders: unknown
+bracket_orders: partial  # ROBO variety with square-off and stop-loss values in place_order; not tested
 oco_close: unknown
-cancel_replace: unknown
+cancel_replace: yes
 close_position: unknown
 trailing_stop: unknown
 extended_hours: unknown
-order_tools: []
+order_tools: [place_order, modify_order, cancel_order, create_gtt_rule]
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/bhavesh0009/angel-one-mcp-server
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -29,8 +29,8 @@ confidence: medium
 Angel One has no official MCP server. It offers SmartAPI (a plain REST/WebSocket API)
 and several unofficial third-party projects wrap it as an MCP server. The one directly
 verified, bhavesh0009/angel-one-mcp-server, is a small community project (7 stars, 6
-commits) that can place buy/sell market, limit and stop-loss orders plus read
-portfolio, market data and history, with configurable order limits and a dry-run mode.
+commits) that can place, modify and cancel market, limit and stop-loss orders, create GTT
+rules and convert positions, plus read portfolio, market data and history.
 
 ## How to connect
 
@@ -50,6 +50,10 @@ wrappers only, no official server
 - The verified community repo is very immature (7 stars, 6 commits) and is not
   audited. It handles live order placement with your real credentials — treat as
   unvetted.
+- **Guardrails are thin.** `DRY_RUN_MODE` covers every order write but defaults to `false` in code
+  and in the README example; the shipped `.env.example` sets it to `true`. `MAX_ORDER_QUANTITY`
+  (default 10000) is checked only in `place_order`, not in `modify_order` or `create_gtt_rule`.
+  Nothing in code asks for confirmation.
 - Requires handing the server your Angel One API key, client code, password AND TOTP
   secret — a full account credential set, not a scoped OAuth token. This is a
   materially worse security posture than Zerodha/Upstox/Longbridge OAuth.
@@ -68,6 +72,8 @@ wrappers only, no official server
 - No PyPI package published yet; source install only.
 
 ## Sources
+
+Re-read 2027-01-01: the repo README, `.env.example` and `server.py` (no commits since 2025-07-26). The SmartAPI notice was not re-read that day.
 
 Re-read 2026-12-12: the repo README (7 stars, last push still 2025-07-26, PyPI still "Coming Soon") and the SmartAPI notice (same static-IP, market/IOC and 10 OPS rules). A web search found only community wrappers, no Angel One server.
 

@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [open_position, modify_position, close_position, create_pending_order, modify_pending_order, cancel_pending_order]
 has_safety: true
 source_url: https://match-trader.com/mcp-for-traders/
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -30,7 +30,7 @@ A platform vendor with two first-party hosted MCP products. **MCP for Traders** 
 
 ## How to connect
 
-MCP for Traders has two servers: full access at `https://mcp.match-trader.com/mcp` and read-only at `https://mcp-read.match-trader.com/mcp` (no trading tools at all, whatever the token allows; per the docs it is listed in the Claude Connectors Directory and signs in through an OAuth window where you paste a Trader API token). For the full-access server, create a named token in the API Access view for one trading account, pick function-group scopes and a validity of up to one year, then add the URL and an `Authorization: Bearer <token>` header to the AI app. Works with Claude, ChatGPT, Cursor and VS Code per the page.
+MCP for Traders has two servers: full access at `https://mcp.match-trader.com/mcp` and read-only at `https://mcp-read.match-trader.com/mcp` (no trading tools at all, whatever the token allows; per the docs it is listed in the Claude Connectors Directory and signs in through an OAuth window where you paste a Trader API token). The product page now links approved Match-Trader listings in both the ChatGPT and Claude directories. For the full-access server, create a named token in the API Access view for one trading account, pick function-group scopes and a validity of up to one year, then add the URL and an `Authorization: Bearer <token>` header to the AI app. Works with Claude, ChatGPT, Cursor and VS Code per the page.
 
 Endpoint probe, 2026-12-12 (both servers): unauthenticated JSON-RPC `initialize` returns `401` with `www-authenticate: Bearer resource_metadata=...` and "Authorization header with a Trader API Bearer token is required". Live and gated.
 
@@ -57,6 +57,8 @@ Brokers: accounts and balances, positions, orders, ledger, group and symbol conf
 - No pricing; "Contact sales".
 
 ## Sources
+
+Re-read on 2027-01-01: the traders and brokers pages. The docs site and both endpoints were not reachable from the checking environment, so the full tool list and the read-only server rest on the 2026-12-12 read.
 
 Read directly on 2026-12-12 (also unauthenticated initialize probes of both endpoints):
 

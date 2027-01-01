@@ -14,11 +14,11 @@ oco_close: unknown
 cancel_replace: unknown
 close_position: unknown
 trailing_stop: unknown
-extended_hours: unknown
+extended_hours: partial  # extended_hours flag on market orders
 order_tools: [place_market_order, place_limit_order, place_stop_order, place_stop_limit_order, cancel_order]  # names from the two community servers read at source
 has_safety: true
 source_url: https://github.com/RohanAnandPandit/trading212-mcp-server
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -33,10 +33,10 @@ Basic Auth). This is a real API-backed path, not screen-scraping.
 > An earlier version of this page said "none through any existing MCP server" and filed
 > Trading 212 as `aggregator-only`, reachable only via SnapTrade. That was wrong.
 
-Two servers were read at source (2026-10-12; Rohan's re-checked 2026-12-12):
+Two servers were read at source (2026-10-12; both re-checked 2027-01-01):
 
 1. [`RohanAnandPandit/trading212-mcp-server`](https://github.com/RohanAnandPandit/trading212-mcp-server)
-   MIT, 71 stars, last push 2026-12-12 (`main`'s latest commit is 2026-11-29, a dependency bump), not archived. Substantially
+   MIT, 71 stars (2026-12-12), last push 2027-01-01, not archived. Substantially
    rewritten since the July check (MCP Python SDK 2.x, package layout under
    `src/trading212_mcp/`, SQLite response cache, request validation); the changelog
    still says 0.2.0 "Unreleased." It is installed from a git checkout (or
@@ -48,8 +48,9 @@ Two servers were read at source (2026-10-12; Rohan's re-checked 2026-12-12):
    `place_stop_limit_order`, `cancel_order`, pie CRUD, positions, history and
    instrument search. Tools carry MCP annotations (`read_only_hint` /
    `destructive_hint`). Quoted from its README: "Tool annotations describe effects; they
-   do not implement permissions", so the real controls are your API key permissions and
-   your MCP client's approval prompts.
+   do not implement permissions", so the real controls are your API key permissions, your
+   MCP client's approval prompts and, since 2026-12-13, `TRADING212_READ_ONLY=true`, which hides
+   and blocks every write tool (default `false`).
 2. [`KyuRish/trading212-mcp-server`](https://github.com/KyuRish/trading212-mcp-server)
    On PyPI as `trading212-mcp-server`, latest release v0.4.0
    (2026-08-20, also last push), 10 stars. The README advertises "32 tools," but the
@@ -77,13 +78,13 @@ No official Trading 212 MCP server was found in its API docs (`llms.txt`); the m
 site is behind a Cloudflare challenge, so its marketing pages could not be read.
 
 **SnapTrade alternative (changed):** [SnapTrade](../aggregators/snaptrade.md)'s docs (read
-2026-11-11) now describe two hosted MCP servers: a read-only **portfolio** server
+2027-01-01) describe two hosted MCP servers: a read-only **portfolio** server
 (`https://agent.snaptrade.com/mcp/portfolio`, with `https://mcp.snaptrade.com/mcp` kept
 as an alias) and a **trading** server (`https://agent.snaptrade.com/mcp/trading`) that
 can preview, place and cancel orders, gated by per-account trading access and a
 brokerage connection with trade access. Neither can move money. The MCP page I read does
 not mention Trading 212, so whether Trading 212 connections can trade through it was
-**not verified**. The earlier "cannot place trades, no MCP-native path" line is stale.
+**not verified**.
 
 ## Safety / guardrails
 
@@ -104,8 +105,9 @@ not mention Trading 212, so whether Trading 212 connections can trade through it
 > Anyone following that quickstart is pointed at real money from the first tool call.
 >
 > So "defaults to demo" is true of the code and misleading about KyuRish's product.
-> Do not write it unqualified. No server-side switch to disable order
-> placement; limit it with API key permissions.
+> Do not write it unqualified. Rohan's server can turn off all writes with
+> `TRADING212_READ_ONLY=true`; KyuRish's has no such switch, so limit it with API key
+> permissions.
 
 This is also why we read source instead of READMEs: a summary of these same READMEs
 reported "live is the default," which is false in code. Both the summary and the naive
@@ -122,23 +124,23 @@ reported "live is the default," which is false in code. Both the summary and the
 
 ## Other community servers (checked 2026-11-11)
 
-READMEs read 2026-11-11; stars and last push as of that date. None are endorsed by Trading 212, all use your Trading 212 API key (and secret), and none was read at source, so tool counts are the READMEs' claims. The tiny ones are unvetted code holding credentials that can place real orders.
+READMEs read 2026-11-11; stars as of that date, last push re-checked 2027-01-01. None are endorsed by Trading 212, all use your Trading 212 API key (and secret), and none was read at source, so tool counts are the READMEs' claims. The tiny ones are unvetted code holding credentials that can place real orders.
 
 - [`enderekici/trading212-mcp`](https://github.com/enderekici/trading212-mcp): Node/TypeScript with Docker and Compose options. Market, limit, stop and stop-limit orders, pies, portfolio. 2 stars, last push 2026-02-27, MIT. Defaults to `TRADING212_ENVIRONMENT=demo`. No confirmation layer documented.
-- [`abaddon/trading212MCP`](https://github.com/abaddon83/trading212MCP): published on npm as `@abaddon83/trading212-mcp`; exposes every REST endpoint in the official OpenAPI spec, including the four `place_*_order` tools. 0 stars, last push 2026-07-14, no license file. Quickstart uses `demo`; sells are a negative quantity.
+- [`abaddon/trading212MCP`](https://github.com/abaddon/trading212MCP): published on npm as `@abaddon83/trading212-mcp`; exposes every REST endpoint in the official OpenAPI spec, including the four `place_*_order` tools. 0 stars, last push 2026-07-10, no license file. Quickstart uses `demo`; sells are a negative quantity.
 - [`AjvoGod/trading212-mcp`](https://github.com/AjvoGod/trading212-mcp): **read-only by design**, no order tools (README states you cannot buy or sell). Portfolio analytics, dividends, FIFO holding periods. 0 stars, last push 2026-05-22, MIT. Its default environment is `live`.
 - [`sheikhomer/T212MCP`](https://github.com/sheikhomer/T212MCP): one read-only `GetPortfolio` tool over HTTP. 0 stars, last push 2025-11-02, no license file. Stale.
 
 ## Sources
 
-Re-checked 2026-12-12: Rohan repo (README, changelog, `settings.py` default, tool registrations),
-KyuRish repo metadata (last push still 2026-08-20), Trading 212 `llms.txt`, the API base probes and
-SnapTrade's MCP docs. Earlier check 2026-11-11: Rohan repo metadata/README/commits via GitHub, `docs.trading212.com/api`
+Re-checked 2027-01-01: Rohan repo (README, changelog, `settings.py`, read-only mode in `server.py`, 28 tool
+registrations), KyuRish repo (28 registrations, README config blocks, last push still 2026-08-20) and PyPI
+(0.4.0), Trading 212 API docs and SnapTrade's MCP docs. Earlier check 2026-11-11: Rohan repo metadata/README/commits via GitHub, `docs.trading212.com/api`
 and `llms.txt` (unchanged substance), and SnapTrade's MCP docs. Earlier check 2026-10-12 (both repos cloned, client, settings and tool
 registration read; Trading 212 API docs via `docs.trading212.com/llms.txt`, PyPI
 metadata for KyuRish):
 
 - <https://github.com/RohanAnandPandit/trading212-mcp-server>
 - <https://github.com/KyuRish/trading212-mcp-server>
-- <https://docs.snaptrade.com/docs/mcp-server> (re-read 2026-11-11)
+- <https://docs.snaptrade.com/docs/mcp-server> (re-read 2027-01-01)
 - <https://docs.trading212.com/api>

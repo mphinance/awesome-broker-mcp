@@ -9,16 +9,16 @@ paper_mode: available    # prod-vst simulated environment
 confirm_step: client-only   # typed CONFIRM in prod-live is a skill instruction, not server-enforced
 auth: api-key            # BINGX_API_KEY plus secret
 asset_classes: [crypto, futures]   # spot, USDT-M perpetuals, coin-margined contracts
-bracket_orders: unknown
-oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+bracket_orders: partial  # swap orders can carry an attached stop-loss and take-profit
+oco_close: partial  # spot OCO endpoints only
+cancel_replace: yes  # swap amend, plus cancel-and-replace endpoints on swap and spot
+close_position: partial  # futures only
+trailing_stop: partial  # futures only
 extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://github.com/BingX-API/api-ai-skills
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -26,7 +26,7 @@ confidence: medium
 
 ## Overview
 
-BingX publishes an official skills library for AI assistants under its API GitHub organization: `BingX-API/api-ai-skills` (21 stars, created 2026-03-06, last push 2026-11-16). 29 skill modules for Claude Code, Cursor, OpenClaw and others. No MCP server; the skills teach the agent to build signed BingX API requests. No license file was detected.
+BingX publishes an official skills library for AI assistants under its API GitHub organization: `BingX-API/api-ai-skills` (21 stars on 2026-12-12, created 2026-03-06, last push 2026-12-29). 34 skill modules for Claude Code, Cursor, OpenClaw and others. No MCP server; the skills teach the agent to build signed BingX API requests. `package.json` declares MIT, but there is no license file.
 
 ## How to connect
 
@@ -39,7 +39,9 @@ or `npx skills add BingX-API/api-ai-skills`. Auth: `BINGX_API_KEY` and a secret 
 
 ## Trading scope
 
-USDT-M perpetuals, spot, coin-margined contracts, copy trading, account and wallet (deposit, withdraw and transfer records), sub-account and API-key management, WebSocket streams and a trading-plan generator.
+USDT-M perpetuals, spot, coin-margined contracts, copy trading, account and wallet (deposit, withdraw and transfer records), sub-account and API-key management, WebSocket streams and a trading-plan generator. Recent additions include dual-currency investment (`wealth`) and publishing trading signals (`signal`).
+
+The swap skill documents attached stop-loss and take-profit, order amend, trailing stops and close-position calls. The spot skill documents OCO orders and cancel-and-replace.
 
 ## Safety / guardrails
 
@@ -54,8 +56,6 @@ USDT-M perpetuals, spot, coin-margined contracts, copy trading, account and wall
 
 ## Sources
 
-Re-read 2026-12-12: the repo README and file tree (29 skills, `prod-vst` and typed CONFIRM unchanged).
-
-Checked directly on 2026-11-11:
+Checked directly on 2027-01-01 (README, file tree, spot and swap `SKILL.md`):
 
 - <https://github.com/BingX-API/api-ai-skills>

@@ -6,19 +6,19 @@ trading: true
 server_type: local
 trading_via: official
 paper_mode: none           # no paper mode found; LUNO_API_DOMAIN can point at staging
-confirm_step: client-only  # writes gated by ALLOW_WRITE_OPERATIONS, no per-order confirm
+confirm_step: client-only  # writes off until ALLOW_WRITE_OPERATIONS is set, then no per-order confirm
 auth: api-key              # API key id + secret
 asset_classes: [crypto]
 bracket_orders: unknown
 oco_close: unknown
-cancel_replace: unknown
+cancel_replace: no  # cancel and re-enter; there is no amend tool
 close_position: unknown
 trailing_stop: unknown
 extended_hours: unknown
 order_tools: [create_order, cancel_order]
 has_safety: true
 source_url: https://github.com/luno/luno-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -26,7 +26,7 @@ confidence: medium
 
 ## Overview
 
-Luno publishes `luno/luno-mcp` under its own GitHub organization: an MIT-licensed Go MCP server for the Luno exchange API (created 2025-05-22, 29 stars, last push 2026-12-11), distributed as a Docker image, Homebrew tap and `go install`. Local stdio by default, optional SSE or streamable HTTP.
+Luno publishes `luno/luno-mcp` under its own GitHub organization: an MIT-licensed Go MCP server for the Luno exchange API (created 2025-05-22, 29 stars on 2026-12-12), distributed as a Docker image, Homebrew tap and `go install`. Local stdio by default, optional SSE or streamable HTTP.
 
 ## How to connect
 
@@ -38,20 +38,20 @@ Auth: a Luno API key id and secret from the user's Luno developer settings. Publ
 
 ## Trading scope
 
-Price and market data, account balances and transactions, and three write tools: `create_order`, `cancel_order` and `convert`.
+Price and market data, account balances and transactions, and three write tools: `create_order` (limit orders, good-till-cancelled), `cancel_order` and `convert`. 13 tools in all, with no amend tool.
 
 ## Safety / guardrails
 
-Read-only by default: the three write tools are not exposed unless `ALLOW_WRITE_OPERATIONS` is set to `true`, `1` or `yes` (or `--allow-write-operations`). The README also advises keys without withdrawal permission.
+Read-only by default: the three write tools return a "write operations are disabled" error unless `ALLOW_WRITE_OPERATIONS` is set to `true`, `1` or `yes` (or `--allow-write-operations`). The README says they are "not exposed", but the source still lists them, so seeing `create_order` in the tool list does not mean it is enabled. Once enabled, nothing asks for confirmation per order. The README also advises keys without withdrawal permission.
 
 ## Caveats
 
-- No hosted endpoint, so no probe. Tool table taken from the README.
+- No hosted endpoint, so no probe. Tool list read from the source, not from a running server.
 - No paper mode found; `LUNO_API_DOMAIN` can point at Luno's staging API.
 - Listed on Glama, which is not a first-party check.
 
 ## Sources
 
-Checked directly on 2026-11-11 and 2026-12-12:
+Checked directly on 2027-01-01:
 
-- <https://github.com/luno/luno-mcp>
+- <https://github.com/luno/luno-mcp> (README and tool registration in `internal/`)

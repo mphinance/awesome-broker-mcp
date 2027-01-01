@@ -4,21 +4,21 @@ region: US
 status: community
 trading: true
 server_type: local
-trading_via: community     # tylerflar/claude-fidelity-mcp, Playwright browser automation
+trading_via: community     # tylerflar/claude-fidelity-mcp (original deleted, copy survives), Playwright
 paper_mode: unknown       # dry_run preview is a per-call flag, not a paper account
 confirm_step: tool-flow   # dry_run defaults true on order tools; model can pass false
 auth: password            # drives your Fidelity web login and 2FA
-asset_classes: []         # entry does not name tradable asset classes
+asset_classes: [stocks, etfs]   # per the order tool description
 bracket_orders: unknown
 oco_close: unknown
 cancel_replace: unknown
 close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
+trailing_stop: no  # market and limit only
+extended_hours: partial  # follows the web ticket; forces a limit order
 order_tools: [fidelity_place_order, fidelity_batch_orders]
 has_safety: true
-source_url: https://github.com/tylerflar/claude-fidelity-mcp
-last_verified: 2026-12-12
+source_url: https://github.com/naelmohammad/claude-fidelity-mcp
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -48,7 +48,8 @@ from an API-backed server.
 13 tools registered via `server.tool(...)` in `src/index.ts` (full list in Caveats), including
 `fidelity_login`, `fidelity_submit_2fa`, `fidelity_get_accounts`,
 `fidelity_get_positions`, `fidelity_get_quote`, and — the part that matters —
-`fidelity_place_order` and `fidelity_batch_orders`.
+`fidelity_place_order` and `fidelity_batch_orders`. Orders are for stocks and ETFs, market or limit
+only; penny stocks and extended-hours orders are switched to limit automatically.
 
 **Read-only alternative:** [SnapTrade](../aggregators/snaptrade.md) or
 [Truthifi](../aggregators/truthifi.md). SnapTrade's own Fidelity page states: "No,
@@ -75,8 +76,8 @@ you can set once that prevents it.
 - **Original repo gone as of 2026-10-09.** `github.com/tylerflar/claude-fidelity-mcp` returns
   404 and the Wayback Machine has no snapshot. A **copy of the full history** survives at
   `github.com/naelmohammad/claude-fidelity-mcp` (not a GitHub fork; 12 commits, all authored
-  by TylerFlar, 2026-03-31 to 2026-04-13, head `d45a68e`; MIT licence). A local clone was
-  made on 2026-10-09 and the tool list was re-read from it. The package inside is
+  by TylerFlar, 2026-03-31 to 2026-04-13, head `d45a68e`; MIT licence). The tool list was
+  re-read from a clone of it on 2027-01-01. The package inside is
   named `@tasque/fidelity-mcp` and a commit message mentions a monorepo move, so it was
   probably folded into another project of the author's; that is a guess, not confirmed.
   Treat the server as unmaintained and unavailable from its original home.
@@ -103,7 +104,9 @@ you can set once that prevents it.
   (0 stars, created 2026-04-21) drives the Fidelity Trader+ desktop app over WebView2 CDP
   and has chart order tools (`fidelity_chart_place_order`, `fidelity_trade_from_chart`); its
   README says `fidelity_trade_from_chart` only opens the native order panel for manual
-  confirmation, and `fidelity_chart_place_order` was not examined. Neither is official.
+  confirmation, but `fidelity_chart_place_order` passes the
+  model's order object straight to the chart's `placeOrder()` with no confirmation in the tool (source read
+  2027-01-01; whether the app then asks is untested). Neither is official.
 - The dry-run default is genuinely thoughtful design. It is still one boolean away from
   a live order.
 
@@ -117,9 +120,9 @@ README read 2026-11-11, no clone. Fidelity has no public API, so these automate 
 
 ## Sources
 
-Checked directly on 2026-07-16 (repo cloned, `src/index.ts` read); re-checked 2026-10-12 and 2026-11-11 (jaketuring999 README re-read; SnapTrade llms.txt lists Fidelity among integrations, trading claim not re-verified; original repo still 404, naelmohammad copy unchanged since 2026-04-13, GitHub search for other Fidelity MCPs, SnapTrade llms.txt re-fetched):
+Checked directly on 2026-07-16 (repo cloned, `src/index.ts` read); re-checked 2027-01-01 (original repo still gone; naelmohammad copy, jaketuring999 and koreyboone source re-read; none of the repos below has a newer commit). SnapTrade's page was last read 2026-12-12:
 
-- <https://github.com/tylerflar/claude-fidelity-mcp>
+- <https://github.com/naelmohammad/claude-fidelity-mcp> (copy of the deleted `tylerflar/claude-fidelity-mcp`)
 - <https://snaptrade.com/brokerage-integrations/fidelity-api> (2026-12-12; replaces `/brokerages/fidelity`, now 404)
 - <https://github.com/jaketuring999/fidelity-mcp>
 - <https://github.com/koreyboone/fidelity-mcp>

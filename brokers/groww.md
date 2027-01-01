@@ -50,4 +50,4 @@ The page says AI tools see data only with explicit permission, no background syn
 
 Checked directly on 2026-11-11:
 
-- <https://mcp.groww.in/mcp> (probe)
+- <https://mcp.groww.in/mcp> (probe; still 401 with OAuth metadata on 2027-01-01, tools and order claims not re-checked)

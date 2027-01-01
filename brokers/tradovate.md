@@ -9,16 +9,16 @@ paper_mode: available       # separate Demo and Live endpoints
 confirm_step: client-only   # destructive hints; approval depends on client settings
 auth: oauth                 # OAuth 2.1
 asset_classes: [futures, prediction-markets]   # futures and event contracts
-bracket_orders: unknown
-oco_close: unknown
+bracket_orders: yes  # optional bracket legs on place_order
+oco_close: partial  # order-cancels-order bracket legs; standalone OCO exit not confirmed
 cancel_replace: yes
 close_position: yes
-trailing_stop: unknown
+trailing_stop: yes  # orderType TrailingStop
 extended_hours: unknown
 order_tools: [place_order, modify_order, cancel_order, close_position]
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://docs.ninjatrader.com/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -48,16 +48,16 @@ Community: npx -y @smithery/cli install @0xjmp/mcp-tradovate --client claude, or
 ## Trading scope
 
 Official server: futures and event contracts, with `place_order`, `modify_order`, `cancel_order`
-and `close_position` (see the NinjaTrader entry). Community 0xjmp server: futures via the
+and `close_position`, optional bracket legs and trailing stops (see the NinjaTrader entry). Community 0xjmp server: futures via the
 Tradovate API, market and limit orders with configurable time-in-force, plus order modify/cancel
 and position viewing.
 
 ## Caveats
 
-- Official server docs read 2026-12-12; not connected to or tested with orders. Guardrails: server-side per-tool permissions, pre-trade risk checks, destructive-action hints, separate Demo and Live endpoints (see the NinjaTrader entry). The docs warn that, depending on client settings, the agent may place trades without asking on each one.
+- Official server docs read 2027-01-01; not connected to or tested with orders. Guardrails: server-side per-tool permissions, pre-trade risk checks, destructive-action hints, separate Demo and Live endpoints (see the NinjaTrader entry). The docs warn that, depending on client settings, the agent may place trades without asking on each one.
 - The consent screen has four optional **connection risk limits** (off by default) that cap the agent's opening orders, checked server-side. Closing is always allowed. Set them.
-- 0xjmp/mcp-tradovate's latest release is v0.0.10 dated March 7 2025, roughly 20
-  months stale as of November 2026. Verify it still works against the current Tradovate
+- 0xjmp/mcp-tradovate's latest release is v0.0.10 dated March 7 2025, with no commit
+  since, so about 22 months stale as of January 2027. Verify it still works against the current Tradovate
   API before trusting it with orders.
 - Other in-index options are small/unproven: alexanimal/tradovate-mcp-server (1 star),
   lwsinclair/TradovateMCPServer (0 stars), ocrosby/market-bridge (5 stars, Python,
@@ -65,7 +65,7 @@ and position viewing.
 
 ## Sources
 
-Checked directly on 2026-07-16; official docs re-read 2026-11-11 and 2026-12-12 (overview, connect, authentication, tools: 29 listed, safety):
+Checked directly on 2026-07-16; official docs re-read 2027-01-01 (overview, connect, authentication, tools: 29 listed, safety):
 
 - <https://docs.ninjatrader.com/mcp>
 - <https://docs.ninjatrader.com/mcp/connect>
