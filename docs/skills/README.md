@@ -6,13 +6,13 @@ An MCP server gives your agent hands. A skill tells it how to use them: when to 
 
 **Start here:** [the best-of list](best-of.md) (a short, job-sorted pick of 30 skills on top of this scoreboard) and [the Gate rung scale](ENFORCEMENT.md) (how to tell a code gate from a polite sentence, G0 to G5).
 
-Scraped 2026-11-11. Every file linked below records repo URL, commit SHA, license, install command, a summary table, and a flag on each rule: **code-enforced** (the CLI or server blocks you) or **model-enforced** (the skill asks nicely).
+Scraped 2026-11-11. Alpaca, Bybit and Longbridge re-read 2027-01-01. Every file linked below records repo URL, commit SHA, license, install command, a summary table, and a flag on each rule: **code-enforced** (the CLI or server blocks you) or **model-enforced** (the skill asks nicely).
 
 ## The scoreboard
 
 | Broker | Skills | Live orders | Paper / demo | Guardrail that is real code | License | Doc |
 |---|---|---|---|---|---|---|
-| Alpaca | 13 | Broker API references | Trading API skills refuse live | Paper-only by skill design | Apache-2.0 | [alpaca](alpaca.md) |
+| Alpaca | 15 | Yes, 2 options skills, on request | Default everywhere. 3 skills refuse live | None, all prose. Live asks for a typed `LIVE` | Apache-2.0 | [alpaca](alpaca.md) |
 | Binance | 21 | Yes | `testnet`, `demo` profiles | Prediction scaffold `budget_usd` and dry-run default | None at repo root (MIT on 4 dirs) | [binance](binance.md) |
 | Bybit | 1 (15 modules), plus 4 and 1 | Yes, mainnet default | Testnet | Little. Most modules never confirm | MIT, others none | [bybit](bybit.md) |
 | Coinbase | 2 | Send, swap, trade | None | None found | MIT | [coinbase](coinbase.md) |
@@ -59,7 +59,7 @@ Counts are what we found in each repo, not marketing numbers. Where two counts a
 
 Almost every guardrail is a paragraph in `SKILL.md`. The short list of ones that do not depend on the model behaving, each tagged with its [Gate rung](ENFORCEMENT.md). The rung is about approval. Limits and Bypass are separate fields, defined on that page.
 
-- **Longbridge: G3** for orders. The CLI generates a single-use confirmation code for an order. A model cannot invent one. It can still pass the code back without asking you, so this is integrity, not authority. `dca` and fund orders have no dry run and sit at G0.
+- **Longbridge: G3** for orders. The CLI generates a single-use confirmation code for an order. A model cannot invent one. It can still pass the code back without asking you, so this is integrity, not authority. On the CLI, `dca` and fund orders have no dry run and sit at G0. The skill says Longbridge's MCP server gates those too.
 - **eToro: G3.** The server signs a prepare token and checks it on place. No token, no order. Nothing in the token proves a human said yes. The generic `execute-write` route is G0.
 - **Webull: Limits-only, no approval rung above G0.** Notional cap, quantity cap, symbol whitelist and an audit log, in Python, read from a `.env` the agent can read (agent-editable: Y). Market orders skip the notional cap, and `--quiet` skips the prompt.
 - **Zerodha Kite CLI: G1.** Dry run by default. The `--confirm` that ends it is a plain flag, so approval is still on the model.
@@ -80,9 +80,14 @@ Everything else on the scoreboard is the model following instructions.
 - **Self-updating instructions:** Bybit pulls its skill from a manifest. OKX plugin-store auto-updates binaries and `SKILL.md` with no checksum. Binance's CLI skill pipes an installer to `sh`. Read what they fetch before you let them.
 - **Polymarket:** raw `PRIVATE_KEY` in environment variables, and no confirmation guidance.
 - **NinjaTrader:** the prose says Demo only, the plugin ships a Live MCP server.
+- **Alpaca options skills:** they can trade live. The typed `LIVE` is a rule for the model, not a lock. Give the agent paper keys if you want paper.
 - **Kalshi:** the README describes a `Skills/` directory that does not exist.
 
 None of this means skip them. It means the skill is a draft, not an interlock. Pair it with the broker's own controls: paper first, small size, API keys scoped to what the agent needs.
+
+## Check a broker before you connect it
+
+[`broker-safety-check`](../../skills/broker-safety-check/SKILL.md) is our own skill. It answers one question, "is this broker safe to give my AI?", from the entries in this directory: can it trade, is there a paper mode, who approves an order, and how that approval gets skipped.
 
 ## How we handle licenses
 
@@ -99,7 +104,7 @@ Shallow clone, read as plain files, commit SHA recorded. Nothing from any repo w
 
 ## Brokers with no skills found
 
-No official skills from Tastytrade, Tradier, Interactive Brokers, Schwab, TradeStation, TradeZero, SnapTrade, Tradovate, or Robinhood. Tastytrade, Schwab, Saxo and Questrade have unvetted community skills (see the scoreboard). Evidence for each is in the survey notes in the entries themselves. Absence here means we searched the org and the entry, not that none exist anywhere.
+No official skills from Tastytrade, Tradier, Interactive Brokers, Schwab, TradeStation, TradeZero, SnapTrade, Tradovate, or Robinhood. Tastytrade, Schwab, Saxo and Questrade have unvetted community skills (see the scoreboard). Questrade has an official MCP server that can trade, but no official skill. Evidence for each is in the survey notes in the entries themselves. Absence here means we searched the org and the entry, not that none exist anywhere.
 
 ## Cookbook
 

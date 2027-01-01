@@ -2,6 +2,8 @@
 
 > **Caution: unvetted community repo that handles brokerage credentials.** This is one person's project, not Questrade's. It stores a Questrade refresh token on disk and rotates it for you. We read the files. We did not run, install or connect anything. Review the code before you give it a token.
 
+> **Questrade now has its own MCP server, and it can trade.** This page covers only the community skill below, which cannot. The official server sends each order to your phone, and nothing happens until you approve it in the Questrade app. We found no official Questrade agent skill. See the [Questrade entry](../../brokers/questrade.md).
+
 | | |
 |---|---|
 | Repo | https://github.com/agustinsacco/questrade-mcp |

@@ -55,6 +55,8 @@ corrections are documented in place, not quietly edited.
 
 **🧰 Agent skills catalog:** see [docs/skills/](docs/skills/README.md) for what each broker's official and community agent skills do, and which guardrails are code versus prompt text.
 
+**🛡️ Is this broker safe to give my AI?** The [`broker-safety-check`](skills/broker-safety-check/SKILL.md) skill answers that from this directory: can it trade, is there a paper mode, who approves an order, and how that approval gets skipped.
+
 **🍳 Cookbook:** see [docs/cookbook/](docs/cookbook/README.md) for broker-published recipes (ConnectTrade's API cookbook, Kraken's CLI walkthroughs, Public's templates and more), community demos and bots with live or paper marked, and the curated lists that already link these repos.
 
 **🔎 Ask the sources directly:** the [awesome-broker-mcp source pack](https://notebook.google.com/notebook/7764266e-a289-4224-9cca-d0b278f7b7ca) is a public NotebookLM notebook of the primary docs behind these entries (broker MCP docs, API references, server repos). Chat with it, or open its briefing, mind map, infographic and audio overview. It answers from the sources and says "unconfirmed" when none back a claim.

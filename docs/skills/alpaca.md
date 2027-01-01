@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Skills repo | https://github.com/alpacahq/alpaca-skills |
-| Commit | `0e7c35163ae462730de1f4a0bfafceac82b7d59b` (committed 2026-11-06) |
+| Commit | `792571d97198725594fe59071b014f02118ea0cc` (committed 2026-12-28) |
 | License | Apache-2.0 (`LICENSE`); README confirms "Licensed under the Apache License 2.0" |
-| Date scraped | 2026-11-11 |
+| Date scraped | 2027-01-01 (first read 2026-11-11) |
 | Install | `npx skills add alpacahq/alpaca-skills` (add `--list` to preview, `--skill alpaca-trading-paper-trading-mcp` for one). Manual: copy a skill dir into `~/.claude/skills/` or `.cursor/skills/`. |
 | Prerequisite | Alpaca CLI (`brew install alpacahq/tap/cli` or `go install github.com/alpacahq/cli/cmd/alpaca@latest`) for the CLI-backed skills; paper, sandbox or live API keys as appropriate. |
 
@@ -13,9 +13,13 @@ Method: shallow clone read as plain files. No script, installer or CLI from the 
 
 Related repo, not covered here: https://github.com/alpacahq/agentic is a multi-platform plugin marketplace (`.claude-plugin/marketplace.json`, `plugins/alpaca-broker`, MIT per the GitHub API). It was listed but not cloned or read.
 
+## What changed since 2026-11-11
+
+**Alpaca's Trading API skills can now place live orders.** Two options skills were merged on 2026-12-22: `alpaca-trading-options-trading-mcp` and `alpaca-trading-options-trading-cli`. Both start on paper and go live when you ask. An earlier version of this page said every Trading API skill refuses live. That is no longer true. The three paper-trading skills still refuse it; only product names changed in them.
+
 ## Structure
 
-13 production skills plus a template (`templates/skill/SKILL.md`, 465 bytes, not counted). Two groups: `skills/trading-api/` (4 skills, built around the Trading API and paper trading) and `skills/broker-api/` (9 skills, aimed at developers building a brokerage on the Broker API). The repo also ships `AGENTS.md` (conventions for skill authors, not trading instructions), `SECURITY.md` and `CONTRIBUTING.md`.
+15 production skills plus a template (`templates/skill/SKILL.md`, 465 bytes, not counted). Two groups: `skills/trading-api/` (6 skills, built around the Trading API; paper first) and `skills/broker-api/` (9 skills, aimed at developers building a brokerage on the Broker API). The repo also ships `AGENTS.md` (conventions for skill authors, not trading instructions), `SECURITY.md` and `CONTRIBUTING.md`.
 
 ## Summary table
 
@@ -24,6 +28,8 @@ Related repo, not covered here: https://github.com/alpacahq/agentic is a multi-p
 | `alpaca-trading-paper-trading` | Preview, submit, inspect, manage paper orders (equities, options, crypto); generic, works with any SDK/REST | `alpaca-py`, REST, or any agent tool reaching the Trading API | paper only | "Never place live trades. Verify paper environment before every submission." (model-enforced) |
 | `alpaca-trading-paper-trading-mcp` | Same workflow through the Alpaca MCP server (stock, crypto, option place tools) | MCP tools via `GetDynamicTools` discovery; `get_account_info`, `place_*`, `cancel_all_orders`, `close_position`, etc. | paper only (gate reads `ALPACA_PAPER_TRADE` from MCP config) | paper-mode proof required, 20 numbered execution rules, destructive tools gated separately |
 | `alpaca-trading-paper-trading-cli` | Same workflow through the `alpaca` CLI | `alpaca doctor`, `alpaca order submit`, `alpaca order get` | paper only (require `Trading:` line to read `https://paper-api.alpaca.markets`) | "If any ambiguity exists about the environment, STOP." |
+| `alpaca-trading-options-trading-mcp` | Shortlists 2 to 3 structures from a 25-strategy options catalog, runs a payoff calculation, then orders when you ask | Alpaca MCP server: `place_option_order`, positions, corporate actions, news | **paper by default, live on request** | live needs the user to type the word `LIVE`; a "yes" is not enough (model-enforced) |
+| `alpaca-trading-options-trading-cli` | Same workflow through the `alpaca` CLI | `alpaca doctor`, `alpaca order submit --order-class mleg`, `--dry-run` | **paper by default, live on request** | same typed `LIVE` rule, plus a `--dry-run` body in the preview (model-enforced) |
 | `alpaca-trading-backtest` | Deterministic historical backtests with agent-written workspace code | `alpaca` CLI data fetch plus local scripts | read (historical data; no orders) | forbids "submitting live orders as part of a historical backtest"; mandatory hypothetical-results disclosure |
 | `alpaca-broker-trading-orders` | Order creation and lifecycle on behalf of Broker API accounts (qty vs notional, fractional, bracket, replace/cancel) | Broker API `/v1/trading/accounts/{account_id}/orders`, `alpaca-docs` MCP | live and sandbox (Broker API, developer-facing) | reference doc; no confirmation or paper gate text found |
 | `alpaca-broker-integration` | Entry point: base URLs, auth, conventions, which sub-skill to use | Broker API, Market Data, Trading API | reference | none found |
@@ -47,11 +53,24 @@ All of it is SKILL.md prose, so all of it is **model-enforced**. Nothing in the 
 - The skill itself flags the real hole: "The default toolset is the full toolset. `ALPACA_TOOLSETS` defaults to all capabilities, so liquidation and exercise tools are reachable in any default install." Scoping that env var is the only non-model control it points to. It also says "the MCP server configuration is ultimately your responsibility."
 - Disclosure strings are mandated before every order preview ("Paper trading only. Not financial advice...").
 
+**The two options skills (new) have a live path.** Their rules, all prose:
+
+- Paper unless you ask for live. The agent must not ask "paper or live?" and must not guess live from a name or an account number.
+- It reads `ALPACA_PAPER_TRADE` (MCP) or runs `alpaca doctor` (CLI) and shows the full account number with `PAPER` or `LIVE` before any account result.
+- A live order needs a preview with a real-money warning, then the typed word `LIVE`. `confirmation_mode: off` skips the yes/no on paper only.
+- Exercise always needs an explicit yes.
+
+Nothing in the repo enforces the typed `LIVE`. We found no CLI or server check for it in the skill text, so rate the approval **G0**. The real control is yours: give the agent paper keys only, and it has no live account to reach.
+
 The Broker API skills are developer reference material. `alpaca-broker-trading-orders` has no confirmation or environment gate text; it documents order semantics and constraints (for example bracket orders need both `take_profit.limit_price` and `stop_loss.stop_price`).
 
-Gaps: no skill gives a live-trading workflow for the Trading API. Live use of the Alpaca MCP server or CLI is not covered by any guardrail text in this repo; the paper skills refuse it.
+Gaps: outside options, no skill gives a live-trading workflow for the Trading API, and the paper skills refuse it. The options skills state no size, notional or daily-loss cap.
 
 ## Trading skills (full SKILL.md, Apache-2.0)
+
+### alpaca-trading-options-trading-mcp and -cli (not reproduced)
+
+These two files run to about 3,500 lines, mostly options education and a strategy catalog, so we link them instead: [MCP version](https://github.com/alpacahq/alpaca-skills/blob/792571d97198725594fe59071b014f02118ea0cc/skills/trading-api/options-trading-mcp/SKILL.md), [CLI version](https://github.com/alpacahq/alpaca-skills/blob/792571d97198725594fe59071b014f02118ea0cc/skills/trading-api/options-trading-cli/SKILL.md). The rules that matter are in the section above.
 
 ### alpaca-trading-paper-trading (generic)
 
@@ -834,7 +853,7 @@ When crypto is involved, your agent includes:
 | Skill | Description |
 |---|---|
 | `alpaca-trading-paper-trading-cli` | CLI-specific version using the Alpaca CLI |
-| `alpaca-trading-paper-trading-mcp` | MCP-specific version using Alpaca MCP server tools |
+| `alpaca-trading-paper-trading-mcp` | MCP-specific version using Trading API MCP tools |
 
 ### Related skills
 
@@ -851,19 +870,19 @@ Path: `skills/trading-api/paper-trading-mcp/SKILL.md` (44 KB).
 ---
 name: alpaca-trading-paper-trading-mcp
 description: >
-  Preview, submit, inspect, and manage Alpaca paper-trading orders using the
-  Alpaca Trading API MCP Server. Supports US equities, options, and crypto.
+  Preview, submit, inspect, and manage Alpaca paper-trading orders using
+  Trading API MCP. Supports US equities, options, and crypto.
   Use this skill when you want your AI agent to execute paper trades through
   MCP tool calls — no CLI installation or direct API coding required.
 ---
 
-# Alpaca Paper Trading — MCP Server Version
+# Alpaca Paper Trading — Trading API MCP Version
 
-Use this skill when you want your AI agent to preview, submit, inspect, and manage paper-trading orders using the Alpaca Trading API MCP Server.
+Use this skill when you want your AI agent to preview, submit, inspect, and manage paper-trading orders using Trading API MCP.
 
 This skill is written for you, a Trading API user working with your own Alpaca paper-trading account. Your agent calls MCP tools directly — no CLI installation or raw HTTP requests needed. The MCP server handles authentication and API communication.
 
-This is the MCP-server-specific version. A generic (implementation-agnostic) version and a CLI version are also available as companion skills.
+This is the Trading API MCP version. A generic (implementation-agnostic) version and a CLI version are also available as companion skills.
 
 ---
 
@@ -872,7 +891,7 @@ This is the MCP-server-specific version. A generic (implementation-agnostic) ver
 1. **Start with the signal source.** Whether it originates from a backtest result, a manual trading idea, a scheduled trigger, or a conversational request — identify what is driving the trade.
 2. **Reiterate strategy logic and confirm with you.** Your agent must restate the trading idea in its own words and wait for your confirmation before proceeding.
 3. **Gather and confirm ALL configurations.** Timing, asset class, symbol, side, quantity or notional amount, order type, time-in-force, limit/stop prices, extended-hours flag, risk controls (position limits, max order size, loss thresholds), and margin intent.
-4. **Discover available MCP tools.** Your agent must call `GetDynamicTools` to find the Alpaca MCP namespace and inspect available tool schemas before calling any tool. Tool names and parameters vary by MCP server implementation — never assume.
+4. **Discover available MCP tools.** Your agent must call `GetDynamicTools` to find the Trading API MCP namespace and inspect available tool schemas before calling any tool. Tool names and parameters vary by MCP server implementation — never assume.
 5. **Verify paper environment.** Read `env.ALPACA_PAPER_TRADE` from the host's MCP config file — no tool exposes it — and require it to be absent, `true`, `1`, or `yes`. Then confirm the account is active and unblocked. If paper mode cannot be proven, **STOP immediately** and tell you.
 6. **Show a complete order preview table.** Every parameter that will be sent to the order-placement tool must be visible to you before submission.
 7. **Ask whether you want explicit confirmation before each order** (default: ON). Respect your preference for the rest of the session.
@@ -886,7 +905,7 @@ This is the MCP-server-specific version. A generic (implementation-agnostic) ver
 
 ### Required
 
-- **Alpaca Trading API MCP Server** installed and configured in your agent host (Cursor, etc.)
+- **Trading API MCP** installed and configured in your agent host (Cursor, etc.)
 - **Paper trading API key and secret** configured as environment variables in the MCP server configuration — **never** pasted into chat or passed as tool arguments
 - MCP server namespace discoverable via `GetDynamicTools`
 - Paper trading account active at Alpaca
@@ -898,7 +917,7 @@ This is the MCP-server-specific version. A generic (implementation-agnostic) ver
 
 ### MCP Server Setup (Cursor)
 
-The server is Alpaca's official MCP server, maintained at [alpacahq/alpaca-mcp-server](https://github.com/alpacahq/alpaca-mcp-server). That repository's README is the source of truth for the package name, command, and environment variables. The configuration below reflects v2.
+The server is Trading API MCP, Alpaca's official MCP server, maintained at [alpacahq/alpaca-mcp-server](https://github.com/alpacahq/alpaca-mcp-server). That repository's README is the source of truth for the package name, command, and environment variables. The configuration below reflects v2.
 
 Add it to `~/.cursor/mcp.json`:
 
@@ -997,7 +1016,7 @@ Before proceeding to order preview, your agent must confirm:
 
 | Source | URL | Used for |
 |---|---|---|
-| Alpaca MCP Server | https://github.com/alpacahq/alpaca-mcp-server | Server setup, environment variables, toolsets, current tool list |
+| Trading API MCP | https://github.com/alpacahq/alpaca-mcp-server | Server setup, environment variables, toolsets, current tool list |
 | Alpaca Trading API docs | https://docs.alpaca.markets/us/docs/trading-api | Order parameters, account fields, asset details |
 | Create Order reference | https://docs.alpaca.markets/us/reference/postorder | Underlying REST semantics only — **not** the tool parameter shape. The `place_*` tools flatten and constrain this schema, so always build parameters from the discovered tool schema |
 | Order types guide | https://docs.alpaca.markets/us/docs/orders-at-alpaca | Order type behavior, TIF rules, extended hours |
@@ -1054,7 +1073,7 @@ Do not proceed until you confirm. If you correct any detail, your agent re-confi
 
 ### Phase 3: MCP Discovery and Paper Account Verification
 
-**Step 10** — Discover the Alpaca MCP namespace.
+**Step 10** — Discover the Trading API MCP namespace.
 
 ```
 Call GetDynamicTools with pattern "alpaca" to find the namespace.
@@ -1633,7 +1652,7 @@ Use this skill when you want your AI agent to preview, submit, inspect, and mana
 
 This skill is written for you, a Trading API user working with your own Alpaca paper-trading account, CLI profile, and local workspace. Your agent executes all operations through the `alpaca` command-line tool, giving you full visibility into every command and its output.
 
-This is the CLI-specific version. A generic (implementation-agnostic) version and an MCP-server version are also available as companion skills.
+This is the CLI-specific version. A generic (implementation-agnostic) version and a Trading API MCP version are also available as companion skills.
 
 ---
 
@@ -2433,7 +2452,7 @@ Your agent must **NEVER**:
 |---|---|
 | `alpaca-trading-backtest` | Historical backtesting via Alpaca CLI — produces signals this skill can execute |
 | `alpaca-trading-paper-trading` | Generic implementation-agnostic paper-trading skill |
-| `alpaca-trading-paper-trading-mcp` | MCP-server version of this skill |
+| `alpaca-trading-paper-trading-mcp` | Trading API MCP version of this skill |
 ````
 
 ### alpaca-broker-trading-orders
