@@ -5,9 +5,9 @@ status: community
 trading: true
 server_type: local
 trading_via: community      # dead upstream, mirrors only
-paper_mode: unknown
-confirm_step: unknown
-auth: unknown
+paper_mode: available      # only when XTB_DEMO=true, otherwise live; README names the wrong variable
+confirm_step: client-only   # tradeTransaction passes its payload straight through
+auth: password              # XTB user ID and password in env vars
 asset_classes: [cfds, forex]   # CFDs, forex, indices via xStation
 bracket_orders: unknown
 oco_close: unknown
@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [tradeTransaction]
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/mcp-research/sharplygroup__xtb-mcp-server
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: low
 ---
 
@@ -53,6 +53,15 @@ longer published.
 
 ## Caveats
 
+- **Runs shell commands.** The mirrored `src/index.ts` also registers an `executeCommand` tool
+  that passes any string from the model to the shell on your machine. Nothing in the code
+  restricts it. That alone is a reason not to run this server.
+- **The README's demo switch does nothing.** It tells you to set `DEMO_ACCOUNT=true` in `.env`, but
+  the code reads `XTB_DEMO` (and `XTB_USERID`, `XTB_PASSWORD`) from `.env.e2e`, and treats
+  anything other than `XTB_DEMO=true` as live.
+- **The API behind it is reportedly switched off.** Search results quoting XTB's help center say
+  the xAPI service was disabled on 2025-03-14 with no replacement. We could not open that page (the indexed addresses returned 404 on 2027-01-01), so confirm it with XTB; if right, this
+  server cannot connect at all.
 - DEAD UPSTREAM: https://github.com/sharplygroup/xtb-mcp-server returns HTTP 404 and
   the sharplygroup org page confirms 'This organization has no public repositories.'
   Only mirrors and npm packages survive, including the original
@@ -75,6 +84,8 @@ longer published.
   at your own risk' with live accounts.
 
 ## Sources
+
+Re-checked 2027-01-01: mirror cloned and its tool registrations read, both npm packages still at 0.1.2, upstream repo still not publicly cloneable.
 
 Re-checked 2026-11-11 and 2026-12-12: upstream still HTTP 404, org still has no public repos, mirror still 1 star (last push 2025-03-01), npm @mseep/xtb-mcp-server still 0.1.2 (2025-04-17), npm @sharplygroup/xtb-mcp-server still served at 0.1.2.
 

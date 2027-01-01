@@ -133,8 +133,10 @@ The single highest-value check: **does the server actually register the tool it 
 
 - E\*TRADE's client library has `place_order`, but it is never registered as an MCP
   tool — an LLM connected to that server cannot trade. We had it as `trading: true`.
-- The only order-capable "OANDA MCP server" has no MCP SDK in `requirements.txt` at
-  all. It's a FastAPI REST app claiming MCP compatibility in prose.
+- One "OANDA MCP server" (since removed) had no MCP SDK in `requirements.txt` at all. It was
+  a FastAPI REST app claiming MCP compatibility in prose.
+- It cuts the other way too: a Trade Republic server's README says orders are "coming soon",
+  but its code registers a live `place_order`. We had it as `trading: false`.
 
 Clone it, find `list_tools()` / `server.tool(...)`, and enumerate. A listing site
 saying "supports order placement" is not evidence.

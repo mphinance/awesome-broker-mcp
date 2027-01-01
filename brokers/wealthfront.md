@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://eng.wealthfront.com/2026/11/02/learnings-from-building-our-public-mcp-server/
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -54,6 +54,9 @@ scope enforcement.
   The help center returned 403 to our automated fetch, so we have **not read it**. If the
   server drafts allocation changes that you approve in Wealthfront, this entry should become
   `trading: draft-only`. Open it in a browser before relying on the `false` above.
+- The engineering blog's disclosure says "Wealthfront will only accept account instructions, such
+  as allocation changes, from the account owner", which fits a draft-then-approve flow but
+  does not describe one.
 - The full tool list was not published in what we read, and we did not connect to the server.
 - Wealthfront's disclosure: once data is shared with a third-party AI platform, that
   platform's terms govern it, and Wealthfront is not responsible for losses from AI-generated
@@ -66,10 +69,10 @@ scope enforcement.
 
 ## Sources
 
-Read directly on 2026-12-12:
+Read directly on 2026-12-12, re-read 2027-01-01:
 
 - <https://eng.wealthfront.com/2026/11/02/learnings-from-building-our-public-mcp-server/>
 - <https://viasocket.com/mcp/wealthfront>
 
-Not readable (403): the two help center articles linked above. Read 2026-11-11:
+Still not readable on 2027-01-01 (403): the two help center articles linked above. Read 2026-11-11:
 <https://truthifi.com/connect-hubs/claude-finance>.

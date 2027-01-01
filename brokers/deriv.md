@@ -7,9 +7,9 @@ server_type: remote + local  # official remote docs/schema server; community rep
 trading_via: none
 paper_mode: unknown
 confirm_step: n/a
-auth: none               # official docs/schema MCP needs no credentials
-asset_classes: []        # docs and schema only
-bracket_orders: no  # official server is docs and schema only; community repo is read-only
+auth: none               # documentation tools need no credentials; two read-only account tools use Deriv OAuth
+asset_classes: []        # docs, schema and account metadata only
+bracket_orders: no  # official server is read-only; community repo is read-only
 oco_close: no
 cancel_replace: no
 close_position: no
@@ -17,8 +17,8 @@ trailing_stop: no
 extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
-source_url: https://tradersview.deriv.com/
-last_verified: 2026-12-12
+source_url: https://github.com/deriv-com/deriv-api-plugin
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -26,16 +26,17 @@ confidence: medium
 
 ## Overview
 
-Deriv now has an **official, hosted MCP server, but it is a documentation and schema
-server, not a trading route.** The first-party plugin repo
+Deriv has an **official, hosted MCP server, but it is a documentation and schema
+server with two read-only account tools, not a trading route.** The first-party plugin repo
 [`deriv-com/deriv-api-plugin`](https://github.com/deriv-com/deriv-api-plugin) (README read
-2026-12-12; MIT, 0 stars, last push 2026-12-10, not archived) bundles a hosted MCP at
-`https://mcp-api.deriv.com/mcp` plus 8 agent skills. The README describes the MCP's
-purpose as "live schemas, field facts, payload validation, and task guides", needs no
-Deriv sign-in and asks for no API token. An unauthenticated `initialize` POST returns 200
-(probed 2026-11-11; server name `deriv-api`, version 0.1.0). **It cannot trade or touch an
-account:** it needs no login, so it has no account to act on. We did not enumerate its
-tools, so that rests on the README and the no-auth design, and `trading: false` stays. Trade press also lumps Deriv into the broker-MCP wave because of its TradersView
+2027-01-01; v1.0.16, MIT, 0 stars, last push 2026-12-30) bundles a hosted MCP at
+`https://mcp-api.deriv.com/mcp` plus 8 agent skills. The README describes its purpose as
+"Live schemas, field facts, payload validation, and task guides; account lookups that need
+sign-in". The documentation tools need no sign-in. The two account tools, `account_whoami`
+and `account_markup_statistics`, sign in through Deriv OAuth (scopes `application_read` and
+`offline_access`) and read your user info and your apps' markup statistics. **It cannot
+trade:** the repo's `SECURITY.md` says "no tool writes or places a trade". We did not run
+`tools/list`, so that rests on Deriv's docs. Trade press also lumps Deriv into the broker-MCP wave because of its TradersView
 product, but TradersView is a login-free web market-analysis dashboard with no MCP and no
 trading. The only third-party trading-adjacent option is a stale two-tool read-only
 personal project (below).
@@ -52,7 +53,7 @@ Skills (8 `SKILL.md` files): `deriv-trading-app`, `deriv-auth`, `deriv-market-da
 
 ## How to connect
 
-Official docs/schema MCP: remote Streamable HTTP, `https://mcp-api.deriv.com/mcp`, no credentials (add it as a remote MCP URL, or install the plugin above). Community repo (local, stdio, now 404 upstream):
+Official MCP: remote Streamable HTTP, `https://mcp-api.deriv.com/mcp`, no credentials for the documentation tools (add it as a remote MCP URL, or install the plugin above). Through the plugin, account-tool sign-in works in Claude Code only; Cursor needs the server added by hand. Community repo (local, stdio, now 404 upstream):
 
 ```bash
 uv run server.py  (or: docker build -t deriv-api-mcp .) — requires DERIV_API_TOKEN in a .env file; then add to your Claude config.
@@ -60,7 +61,7 @@ uv run server.py  (or: docker build -t deriv-api-mcp .) — requires DERIV_API_T
 
 ## Trading scope
 
-none. The official hosted server is docs and schema only (no orders, no account data). The community repo is read-only, and barely that: 2 tools (`get_active_symbols`,
+none. The official hosted server has no order tools; its account tools read user info and app markup statistics, not balances or positions. The community repo is read-only, and barely that: 2 tools (`get_active_symbols`,
 `get_account_balance`).
 
 ## Caveats
@@ -68,7 +69,7 @@ none. The official hosted server is docs and schema only (no orders, no account 
 - Correcting a common error: LeapRate and similar coverage frame Deriv's TradersView
   as its MCP play. It is not. I fetched the site — no MCP endpoint, no Model Context
   Protocol mention, no order placement. It is a marketing/acquisition dashboard.
-- The official MCP (`mcp-api.deriv.com/mcp`, `initialize` returns 200 with no auth) is a docs/schema helper for building against the Deriv API, per its plugin README. It cannot place orders or read balances; do not confuse it with a trading route; the list's earlier "no official server" finding predates `deriv-api-plugin` and is superseded.
+- The official MCP is a helper for building against the Deriv API. It cannot place orders; do not confuse it with a trading route. Tool-call arguments reach Deriv's hosted server, so its docs say to keep API tokens out of `validate_payload` bodies.
 - The community repo is minimal and abandoned: 0 stars, 4 commits, last push
   2025-01-07 (~22 months stale). As of 2026-11-11 `github.com/raju-deriv/mcp-deriv-api-server`
   returns 404 (deleted or made private); copies survive as mirrors (for example
@@ -84,10 +85,11 @@ none. The official hosted server is docs and schema only (no orders, no account 
 
 ## Sources
 
-Re-checked 2026-12-12: the plugin README (MCP still docs and schema only, 8 skills), `initialize` on `mcp-api.deriv.com/mcp` (200), the TradersView page (no MCP text) and the old community repo (404).
+Re-checked 2027-01-01: the plugin README, `SECURITY.md` and `.mcp.json` (v1.0.16), the TradersView page (no MCP text) and the old community repo (still gone). The endpoint itself was last probed 2026-12-12 (`initialize` returned 200).
 
 Checked directly on 2026-11-11 (unauthenticated `initialize` probe of `mcp-api.deriv.com/mcp`: 200; TradersView page and its llms.txt re-fetched, which describes a free market-analysis site with AI signals and news and no MCP or Model Context Protocol text; fxnewsgroup article has no MCP text either; original repo URL now 404; earlier checks: TradersView page re-fetched: still no MCP/Model Context Protocol text; repo stats re-pulled; developers.deriv.com and api.deriv.com llms.txt contain no MCP mention; npm search for deriv mcp finds no Deriv-published MCP package):
 
+- <https://github.com/deriv-com/deriv-api-plugin>
 - <https://tradersview.deriv.com/>
 - <https://github.com/raju-deriv/mcp-deriv-api-server>
 - <https://www.leaprate.com/technology/broker-mcp-ai-agent-trading-infrastructure-race-2026/>

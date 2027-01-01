@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [Trading_previewSimpleOrder, Trading_placeSimpleOrder, Trading_cancelOrder]
 has_safety: true
 source_url: https://docs.snaptrade.com/docs/mcp-server
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 ---
 
 # SnapTrade
@@ -87,12 +87,14 @@ available. All subject to what each brokerage and account allows.
 - Previews estimate cost for single-equity orders only; other orders get a "no quote"
   warning. A placed order is submitted to the brokerage, not necessarily filled.
 - Pricing is not covered on the MCP page (free Personal tier only is stated). Both endpoints return 401 with OAuth metadata to an unauthenticated POST (probed 2026-11-11; scope `read` on portfolio, `read trade` on trading).
+- Both servers still accept older tool names for existing clients, and the docs say their tool
+  list is not the full inventory. Check `tools/list` for what your client can call.
 - Community alternative for the underlying API:
-  [`dangelov/mcp-snaptrade`](https://github.com/dangelov/mcp-snaptrade) — not
-  independently verified, listed for reference only (not re-checked 2026-11-11).
+  [`dangelov/mcp-snaptrade`](https://github.com/dangelov/mcp-snaptrade) (Go, last commit
+  2025-05-21). Its `place_order` tool sends the order directly, with no preview step.
 
 ## Sources
 
-Re-checked 2026-12-12: <https://docs.snaptrade.com/docs/mcp-server> and
-<https://docs.snaptrade.com/llms.txt>. Endpoints were not re-probed; the community repo was not
-re-read.
+Re-checked 2027-01-01: <https://docs.snaptrade.com/docs/mcp-server>,
+<https://docs.snaptrade.com/llms.txt> and the community repo's source. Endpoints were not
+re-probed.

@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: true
 source_url: https://truthifi.com/mcp-tools
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -57,7 +57,7 @@ stating.**
 
 Truthifi's marketing page says "strictly read-only." Their more technical tools page is
 narrower and more accurate: *"Three of the 30 tools change data inside Truthifi, and each is
-marked: create_asset_liability, delete_asset_liability and run_scan."* (read 2026-12-12). `connect_account`,
+marked: create_asset_liability, delete_asset_liability and run_scan."* (read 2027-01-01). `connect_account`,
 `fix_connections` and `upgrade` are action-oriented and the page does not detail them.
 
 So the server has write tools. **None of them trade, move money, or touch brokerage
@@ -80,18 +80,18 @@ MCP-specific).
 
 ## The `Truthifi/truthifi-mcp` repo
 
-[Truthifi/truthifi-mcp](https://github.com/Truthifi/truthifi-mcp) is **first-party**: it sits in the `Truthifi` GitHub organization (created 2021, homepage truthifi.com) and its homepage field points to truthifi.com/features/mcp. Repo created 2026-10-02; 0 stars, last push 2026-11-25 (README setup wording), MIT, not archived (checked 2026-12-12).
+[Truthifi/truthifi-mcp](https://github.com/Truthifi/truthifi-mcp) is **first-party**: it sits in the `Truthifi` GitHub organization (created 2021, homepage truthifi.com) and its homepage field points to truthifi.com/features/mcp. Repo created 2026-10-02, last commit 2026-11-25, MIT (checked 2027-01-01).
 
 It is **not a separate server**. The README says the repo holds documentation, client configuration and agent skills only, and that the server is the hosted one at `https://api.truthifi.com/mcp` (Streamable HTTP, OAuth with Dynamic Client Registration, registry name `com.truthifi/mcp`). There is nothing to build or run. What it adds beyond the hosted-server docs:
 
 - Install routes: Claude Code plugin marketplace (`/plugin marketplace add truthifi/truthifi-mcp`), Gemini CLI extension, Codex, Cursor plugin, Kiro power, and configs for many other clients under `configs/`.
 - **Agent skills**: 3 `SKILL.md` files, installable with `npx skills add truthifi/truthifi-mcp`.
-- A more current tool count than this page's: the README says **34 tools**, with **three** that change data inside Truthifi only (`create_asset_liability`, `delete_asset_liability` and `run_scan`), and says Truthifi's access to bank and brokerage accounts is read-only. That agrees with the "no trading, small set of non-financial write tools" reading above. It also shows a per-tool credit cost (0 to 3) and plan limits, which affects how many calls you get.
+- A more current tool count than this page's: the README says **34 tools**, with **three** that change data inside Truthifi only (`create_asset_liability`, `delete_asset_liability` and `run_scan`), and says Truthifi's access to bank and brokerage accounts is read-only. That agrees with the "no trading, small set of non-financial write tools" reading above. Calls are metered: most tools cost 1 credit (`run_scan` costs 3), and free plans get 25 credits a month, at most 5 a day, per the tools page.
 
 ## Sources
 
-Re-checked 2026-12-12: the tools page (still says 30 tools; the repo README says 34) and the repo
-README. The skills and `/features/mcp` page were not re-read.
+Re-checked 2027-01-01: the tools page (still says 30 tools), the repo README and its
+`docs/tools.json` (34 tools), and the `/features/mcp` page. The skills were not re-read.
 
 Checked directly on 2026-11-11 (tools page now 30 tools, endpoint unchanged; the auth mechanism is not described on that page; the Claude connect hub says "over 18,000 US financial institutions"):
 

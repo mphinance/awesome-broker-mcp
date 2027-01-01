@@ -5,7 +5,7 @@ status: official
 trading: true
 server_type: remote
 trading_via: official
-paper_mode: available      # paper on Alpaca, TradeStation, Tradier, TradeZero
+paper_mode: available      # Alpaca, TradeStation, TradeZero, NinjaTrader, Tradovate
 confirm_step: tool-flow    # create_order -> confirm_trade(confirmation_id), 2 min expiry
 auth: api-key              # bearer JWT minted from platform credentials
 asset_classes: [stocks, options, futures, crypto]   # per broker matrix
@@ -13,12 +13,12 @@ bracket_orders: partial  # order_class BRACKET, OTO or OCO on POST /orders; unsu
 oco_close: partial  # order_class OCO; unsupported broker/instrument combinations are rejected
 cancel_replace: yes  # order place, replace and cancel per llms.txt; group members cannot be replaced individually
 close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
+trailing_stop: no  # documented REST order types are market, limit, stop and stop-limit only
+extended_hours: partial  # DAY+ and GTC+ time in force on REST POST /orders; MCP parameters not documented
 order_tools: [create_order, confirm_trade]
 has_safety: true
 source_url: https://connecttrade.com/docs/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -28,7 +28,7 @@ confidence: high
 
 A hosted, trading-capable, multi-broker aggregator with its own **official MCP server, now
 documented for production use**. ConnectTrade is a B2B product: fintech platforms get one
-integration across 20 brokers, and AI agents reach those brokers through the MCP server.
+integration across 24 brokers, and AI agents reach those brokers through the MCP server.
 
 From ConnectTrade's own llms.txt: *"The MCP server is available for production use.
 Customers with Connect Trade platform credentials and a connected user can get started."*
@@ -66,7 +66,7 @@ claude mcp add --transport http connecttrade https://mcp.connecttrade.com/mcp \
 
 When the JWT expires MCP calls return 401 and you re-mint. The MCP guide says the JWT is
 valid for 1 hour (cache it, re-mint within about 5 minutes of expiry), but the REST docs in
-llms.txt and llms-full.txt (read 2026-12-12) say the user token is 15 minutes, with no
+llms.txt and llms-full.txt (read 2027-01-01) say the user token is 15 minutes, with no
 refresh tokens. The two disagree, so plan for the shorter lifetime. A sample client
 (`ct-sample-mcp-client`, FastAPI + Claude API tool calling) is referenced in the guide.
 
@@ -76,25 +76,34 @@ streams at `wss://stream.connecttrade.com` (account data) and
 
 ## Trading scope
 
-ConnectTrade's own capability matrix (read 2026-12-12) lists **20 brokers**, of which **10
-support equities trading** and options (moomoo, listed earlier, is gone): Alpaca, Interactive Brokers, Lightspeed,
-Public, Sterling Trading Technologies, tastytrade, TradeStation, Tradier, TradeZero and
-Webull. Futures: Interactive Brokers, tastytrade, TradeStation, Tradier, Webull. Crypto:
-Alpaca, Public, tastytrade, Webull. Paper trading: Alpaca, TradeStation, Tradier, TradeZero.
+ConnectTrade's own [broker table](https://connecttrade.com/integrations) (read 2027-01-01)
+lists **24 brokers**. The "30+" in its marketing counts each paper environment separately.
+**14 can trade**:
+
+- Equities and options: Alpaca, Clear Street, eToro (single-leg options only), Interactive
+  Brokers, Lightspeed, Public, Sterling Trading Tech, tastytrade, TradeStation, Tradier,
+  TradeZero and Webull.
+- Futures: Interactive Brokers, NinjaTrader, tastytrade, TradeStation, Tradier, Tradovate and
+  Webull. NinjaTrader and Tradovate are futures only and share the broker code `TRADOVATE`.
+- Crypto: Alpaca, eToro, Public, tastytrade and Webull.
+- Paper: the docs name Alpaca, NinjaTrader, TradeStation, TradeZero and Tradovate. The broker
+  table also marks eToro, Interactive Brokers and Public, and the older matrix in
+  llms-full.txt marks Tradier instead, so check before relying on those four.
 
 The other 10 are **read-only connections** (accounts, positions, transactions): Charles
 Schwab, Fidelity, and eight banks (Bank of America, Capital One, Chase, Citi, PNC, TD Bank,
-U.S. Bank, Wells Fargo). Their llms.txt describes the API as covering equities, single-leg
-and multi-leg options, and futures, with order place, replace and cancel.
+U.S. Bank, Wells Fargo). eToro is missing from llms.txt and from the llms-full.txt matrix, so
+confirm it is live before planning around it.
 
-As of 2026-11-11 the REST API (openapi.json went from 12 to 16 paths) also documents
+The REST API (19 paths in openapi.json) places, replaces and cancels orders and documents
 complex orders on `POST /orders` (`order_class` BRACKET, OTO or OCO; unsupported
 broker/instrument combinations return `UNSUPPORTED_ORDER_CLASS`), order-group endpoints
-(group members cannot be individually cancelled or replaced), connection repair
-(`POST /connections/{connection_id}/repair` for BROKEN connections; order calls on a broken
-connection return 409), and futures symbols like `ESU26`. These are REST features; the MCP
-guide still names only `create_order` and `confirm_trade`, so do not assume the MCP exposes
-them.
+(group members cannot be individually cancelled or replaced), extended-hours time in force
+(`DAY+`, `GTC+`), connection repair (order calls on a BROKEN connection return 409), a
+per-broker capability endpoint (Growth and Enterprise plans), and an `is_automated` flag that
+should be true for code-placed NinjaTrader and Tradovate orders. These are REST features; the
+MCP guide still names only `create_order` and `confirm_trade`, so do not assume the MCP
+exposes them.
 
 ## Safety / guardrails
 
@@ -115,9 +124,12 @@ Documented in the integration guide:
   calls `confirm_trade`". It does not say how the server verifies a human made that
   decision, so the control is as strong as your client's human-in-the-loop. The guide itself
   tells integrators to build "a confirmation flow for trades".
+- **Vendor pages disagree on approval.** The guide calls the two-step flow mandatory, but the
+  Public and Clear Street integration pages say agents trade "with automatic execution or
+  manual approval per order". Do not count on a human seeing each order.
 - Needs platform credentials from ConnectTrade and an already-connected user.
-  Per the pricing page and llms.txt (2026-12-12): Builder $19/month (month-to-month, up to 10 connected accounts, 7-day free trial), Growth $500/month (annual commitment, 500 users, $1.00/month per extra user) and Enterprise (custom).
-- **The Builder plan does not include the full broker network:** live trading is at tastytrade only, Schwab and Fidelity are read-only, and paper trading is at Alpaca, TradeStation and TradeZero.
+  Per the pricing page and llms.txt (2027-01-01): Builder $19/month (month-to-month, up to 10 connected accounts, 7-day free trial), Growth $500/month (annual commitment, 500 users, $1.00/month per extra user) and Enterprise (custom).
+- **The Builder plan does not include the full broker network:** live trading is at tastytrade only, Schwab and Fidelity are read-only, and paper trading is at Alpaca, NinjaTrader, TradeStation, TradeZero and Tradovate.
 - Tool names beyond `create_order` and `confirm_trade` were not listed in the pages read, and
   the server was not exercised with credentials.
 - The broker matrix is ConnectTrade's own claim; individual broker capabilities were not
@@ -127,7 +139,7 @@ Documented in the integration guide:
 
 ## Sources
 
-Re-read on 2026-12-12: <https://connecttrade.com/docs/mcp>, <https://connecttrade.com/llms.txt>, <https://connecttrade.com/llms-full.txt>, <https://connecttrade.com/pricing>; `https://mcp.connecttrade.com/mcp` still returns 401 without a token.
+Re-read on 2027-01-01: <https://connecttrade.com/docs/mcp>, <https://connecttrade.com/llms.txt>, <https://connecttrade.com/llms-full.txt>, <https://connecttrade.com/openapi.json>, <https://connecttrade.com/pricing>, the broker table at <https://connecttrade.com/integrations>, and the Public and Clear Street pages. The MCP endpoint was last probed on 2026-12-12 (401 without a token).
 
 Re-read on 2026-11-11: <https://connecttrade.com/docs/mcp>, <https://connecttrade.com/llms.txt>, <https://connecttrade.com/llms-full.txt> (broker matrix unchanged: 21 brokers).
 

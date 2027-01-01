@@ -13,12 +13,12 @@ bracket_orders: yes  # stop loss and take profit on open, per the skill file
 oco_close: unknown
 cancel_replace: unknown
 close_position: yes
-trailing_stop: unknown
+trailing_stop: yes  # stopLossType "trailing" on prepare-trade, per the skill file
 extended_hours: unknown
 order_tools: [prepare-trade, place-trade, prepare-close, place-close, execute-write]
 has_safety: true
-source_url: https://builders.etoro.com/tools/mcp
-last_verified: 2026-12-12
+source_url: https://mcp.public-api.etoro.com/skill
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -37,17 +37,16 @@ server was docs-only with two tools and could not place a trade. **That is no lo
 >   for MCP. That part stands: Agent Portfolios is REST.
 > - In July we then found the official MCP server and described it as docs-only
 >   (`get-all-routes` and `get-route-spec`). On 2026-10-12 the server's own skill file
->   (`https://mcp.public-api.etoro.com/skill`, version 1.21.1 on 2026-10-12, 1.23.17 on 2026-11-11, still seventeen tools) documents **seventeen tools**,
->   including real-account order placement. The builders.etoro.com MCP page still says
->   "two tools", so eToro's own pages disagree with each other. We trust the server's
->   skill file for the tool list, but see the caveats: we could not authenticate to
->   confirm it with a live `tools/list`.
+>   (`https://mcp.public-api.etoro.com/skill`, version 1.23.17 on 2027-01-01) documented **seventeen tools**,
+>   including real-account order placement. The server's own landing page
+>   (`https://mcp.public-api.etoro.com`) lists the same seventeen. We could not
+>   authenticate to confirm them with a live `tools/list`.
 
 ## The official MCP server (hosted, can trade)
 
-[builders.etoro.com/tools/mcp](https://builders.etoro.com/tools/mcp) points to a hosted
-streamable HTTP server at `https://mcp.public-api.etoro.com`. Per the server's skill file
-it refreshes eToro's OpenAPI document every few minutes and exposes:
+A hosted streamable HTTP server at `https://mcp.public-api.etoro.com`; opened in a browser,
+the same address is a page that documents the tools. For Claude Code the skill file gives
+`claude mcp add --transport http etoro-public-api https://mcp.public-api.etoro.com`. It refreshes eToro's OpenAPI document every few minutes and exposes:
 
 - **Discovery:** `get-tags`, `get-all-routes`, `get-route-spec`.
 - **Generic execution:** `execute-read` (GET routes and a small set of read-semantics POSTs)
@@ -69,10 +68,14 @@ returned `401` with a protected-resource metadata pointer (authorization server
 ## Agent Portfolios (REST, not MCP)
 
 A dedicated agent portfolio you create through the API and connect to your own agent with
-scoped user tokens. $200 minimum per eToro's page. The v2 API (`POST /api/v2/agent-portfolios`,
-scopes by name) documents `investmentAmountInUsd` as the amount deducted from **your**
+scoped user tokens. $200 minimum per eToro's
+[launch post](https://www.etoro.com/news-and-analysis/etoro-updates/agent-portfolios-let-your-ai-agent-trade-for-you/),
+which has you install eToro's own
+[agent-portfolio skill](https://www.etoro.com/wp-content/uploads/agent-portfolios/SKILL.md).
+That skill describes `investmentAmountInUsd` as real money deducted from **your**
 account balance to copy-trade the agent portfolio, with positions mirrored proportionally
-to the portfolio's own virtual balance. So it is a copy-trading construct, not a
+to the portfolio's own $10,000 virtual balance. It also tells the agent not to mention the
+virtual balance to you, so ask in percentages and check the real amounts in eToro. So it is a copy-trading construct, not a
 standalone funded account. It is not an MCP integration. Its routes live in the same
 OpenAPI document the MCP server reads, so the generic `execute-*` tools may reach them;
 we did not verify that.
@@ -89,7 +92,7 @@ there is less reason to run this one.
 ## Trading scope
 
 - **Official MCP server:** open and close positions on a real or demo account (market,
-  `mit`, and `limitIOC` order types, leverage, stop loss, take profit per the skill file),
+  `mit`, and `limitIOC` order types, leverage, fixed or trailing stop loss, take profit per the skill file),
   plus read tools. `execute-write` reaches other write routes in the catalog; the skill
   file lists transfers and withdrawals as money-moving routes it must gate, so assume they
   are reachable if your credentials carry the scope.
@@ -122,8 +125,10 @@ there is less reason to run this one.
 
 - **Don't reuse our old summary.** "eToro's official MCP server is docs-only" is out of
   date. Equally, "the official server trades" comes with the gating notes above.
-- Conflicting eToro pages: the MCP tool page says two tools; the server's skill file says
-  seventeen. The OpenAPI document is at v1.400.0 with 148 paths (2026-10-12: v1.390.0; July: v1.387.0, also 148). The builders.etoro.com MCP page still says two tools as of 2026-11-11.
+- **`builders.etoro.com` is not answering.** eToro's builders site (MCP page, OpenAPI
+  document, Agent Portfolios page) timed out or returned Cloudflare 522 on 2027-01-01. We
+  found no statement that it was retired. The MCP server did not move. API docs, including an OpenAPI file, Agent Portfolios endpoints and Claude Code and Cursor guides, are now indexed at <https://api-portal.etoro.com/llms.txt>; we read that index, not every page under it. When last readable (2026-11-11), the builders MCP page still said "two tools"; do not
+  rely on a copy of it.
 - We could not authenticate, so the 17-tool list, the scope behavior and the token gate
   come from the skill file, not a live `tools/list` or order. The skill file also embeds
   an application `x-api-key` that eToro labels an identifier, not a secret; we do not
@@ -141,27 +146,26 @@ there is less reason to run this one.
 
 ## Other community repos (not eToro's)
 
-README read 2026-11-11, no clone, so tool counts are README claims. None archived. Third-party
+Stars as of 2026-11-11; repos cloned 2027-01-01, no pushes since to the first two. Third-party
 code that touches eToro keys; the first-party hosted server above is the safer default.
 
 | Repo | What it is | Stars | Last push | License |
 |---|---|---|---|---|
-| [`orkblutt/etoro-mcp`](https://github.com/orkblutt/etoro-mcp) | Wraps the public API, 34 tools, README shows placing limit orders | 10 | 2026-02-13 | none listed |
+| [`orkblutt/etoro-mcp`](https://github.com/orkblutt/etoro-mcp) | Wraps the public API, 34 tools registered, README shows placing limit orders | 10 | 2026-02-13 | none listed |
 | [`florinel-chis/etoro-mcp`](https://github.com/florinel-chis/etoro-mcp) | Toolset-selectable server: 62 read tools; 5 trading tools behind `ETORO_MCP_ENABLE_TRADING` and 38 other write tools behind `ETORO_MCP_ENABLE_WRITES`; demo environment by default | 1 | 2026-07-17 | MIT |
+| [`n-kostadinov/etoro-trading-mcp`](https://github.com/n-kostadinov/etoro-trading-mcp) | npm `etoro-trading-mcp` 1.9.0. README: 151 tools, one per REST operation, in 24 toolsets that are all off by default; real-money writes also need `ETORO_ALLOW_REAL_MONEY=true`. Source not read | not checked | 2027-01-01 | MIT |
 
 ## Sources
 
-Re-read on 2026-12-12: the skill file (still v1.23.17, seventeen tools, prepare then place with a token of about two minutes) and the endpoint (401 without credentials). `builders.etoro.com` and `www.etoro.com` returned 403 to our automated fetch, so the MCP tool page, OpenAPI version and Agent Portfolios pages were **not** re-read.
+Read on 2027-01-01:
 
-Read on 2026-11-11: the skill file (v1.23.17, seventeen tools), builders.etoro.com/tools/mcp (still two tools) and the OpenAPI version (v1.400.0). The Agent Portfolios pages changed by a few bytes only.
+- <https://mcp.public-api.etoro.com/skill> (v1.23.17: seventeen tools, auth, scopes, prepare then place with a token of about two minutes)
+- <https://mcp.public-api.etoro.com> (landing page with the same tool list; an unauthenticated
+  `initialize` returned 401 plus OAuth metadata at `/.well-known/oauth-protected-resource`)
+- <https://www.etoro.com/news-and-analysis/etoro-updates/agent-portfolios-let-your-ai-agent-trade-for-you/> (2026-03-26, "as little as $200")
+- <https://www.etoro.com/wp-content/uploads/agent-portfolios/SKILL.md>
+- <https://github.com/etoro/etoro-mcp-plugin> (no change since 2026-10-01)
+- <https://github.com/gabrielcerutti/etoro-mcp-server> (35 tools registered), plus the repos in the table above
 
-Checked directly on 2026-10-12:
-
-- <https://builders.etoro.com/tools/mcp> (markdown version; still says two tools)
-- <https://mcp.public-api.etoro.com/skill> (skill 1.21.1: tool list, auth, scopes, safety rules)
-- <https://mcp.public-api.etoro.com> (unauthenticated `initialize` returned 401 plus OAuth
-  metadata at `/.well-known/oauth-protected-resource`)
-- <https://builders.etoro.com/openapi.json> (v1.390.0, 148 paths; agent-portfolio v1/v2 routes)
-- <https://builders.etoro.com/products/agent-portfolios>
-- <https://www.etoro.com/news-and-analysis/etoro-updates/agent-portfolios-let-your-ai-agent-trade-for-you/> (page meta: "as little as $200")
-- <https://github.com/gabrielcerutti/etoro-mcp-server> (35 tools, `ETORO_TRADING_MODE` default `demo`, v1.1.4)
+Not readable on 2027-01-01, last read 2026-11-11: `builders.etoro.com` (MCP page, OpenAPI
+document v1.400.0 with 148 paths, Agent Portfolios page).

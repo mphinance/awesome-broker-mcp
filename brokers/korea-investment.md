@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [order_cash, order_credit, order_rvsecncl, order_resv, order_resv_rvsecncl, order, daytime_order, daytime_order_rvsecncl, order_resv_ccnl, buy, sell]  # these are api_type values passed to the dispatcher tools, not separate tool names
 has_safety: true
 source_url: https://github.com/koreainvestment/open-trading-api/tree/main/MCP/Kis%20Trading%20MCP
-last_verified: 2026-11-11
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -92,8 +92,8 @@ Markets, per KIS's README: Korean stocks (KRX, plus NXT and unified market codes
 ## Caveats
 
 - **Runtime code download and execution.** Each call downloads `kis_auth.py` and the API's example file from `raw.githubusercontent.com/koreainvestment/open-trading-api/main/...`, appends a fixed runner, and executes it in a subprocess with your credentials in the environment. Your orders therefore run whatever is on `main` at that moment, not the code you reviewed at install. A compromise of that repo or the network path would execute with your keys. The README markets this as "dynamic code execution" and "isolated temp environment"; it is not a sandbox, only a temp directory.
-- **License.** The repo root has no LICENSE file (GitHub API returns 404 for repo license), so the sample code there is all rights reserved by default. The Trading MCP subfolder ships an MIT `LICENSE` (Copyright 2026 KIS) and npm lists MIT. The Code Assistant MCP folder also contains a `LICENSE` file that was not opened.
-- Stars 1,664; last push 2026-10-27 (GitHub API); not archived. The latest MCP commit that day fixes an order API `CANO` TypeError, so order-path bugs were live recently. npm package is 0.1.0, young.
+- **License.** The repo root has no LICENSE file (GitHub API returns 404 for repo license), so the sample code there is all rights reserved by default. The Trading MCP subfolder ships an MIT `LICENSE` (Copyright 2026 KIS) and npm lists MIT. The Code Assistant MCP folder ships the same MIT license.
+- Stars 1,664 (2026-11-11); last push 2026-11-30. An MCP commit on 2026-10-27 fixed an order API `CANO` TypeError, so order-path bugs were live recently. npm package is 0.1.0, young.
 - Docs and code comments are in Korean; the portal and account signup are Korean-oriented, and a KIS brokerage account (with Open API enabled) is required. Non-resident eligibility not checked.
 - Not tested: nothing was run and no credentials were used. The tool count and write list come from reading source and config files. `order_resv_ccnl` is named "overseas reservation order cancel" in the config; names were taken as given.
 - KIS also announced an in-portal "OpenAPI AI agent" and strategy playground (2026-10-23, repo README). Those are hosted portal features, not MCP servers. The repo also ships `strategy_builder/` and `backtester/`, outside this entry's scope.
@@ -101,7 +101,7 @@ Markets, per KIS's README: Korean stocks (KRX, plus NXT and unified market codes
 
 ## Sources
 
-Read via the GitHub API and npm registry on 2026-11-11:
+Re-read 2027-01-01: the repo (tool registrations, config counts, `tools/base.py`, `server.py`, licenses) and the npm registry. The portal was last read on 2026-11-11, with the rest of this list:
 
 - <https://github.com/koreainvestment/open-trading-api> (README, `MCP/README.MD`, `MCP/MCP AI 도구 연결 방법.md`)
 - <https://github.com/koreainvestment/open-trading-api/tree/main/MCP/Kis%20Trading%20MCP> (Readme, `server.py`, `tools/base.py`, `module/mcp_auth.py`, `bin/cli.js`, `package.json`, `LICENSE`, `configs/*.json`)

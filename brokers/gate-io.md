@@ -11,11 +11,11 @@ auth: oauth               # Gate OAuth2 with trade scopes
 asset_classes: [crypto, futures, options, cfds, stocks]  # spot, futures, options, delivery, CFD and stock domains
 bracket_orders: unknown
 oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+cancel_replace: yes  # amend tools for spot, futures and options
+close_position: partial  # CFD and stock domains only
+trailing_stop: partial  # futures trail orders
 extended_hours: unknown
-order_tools: []
+order_tools: [cex_fx_create_fx_order, cex_fx_amend_fx_order, cex_spot_amend_spot_order, cex_options_amend_options_order, cex_fx_create_trail_order, cex_cfd_close_position, cex_stock_close_stock_position]  # partial list, from the repo's tool catalogue
 has_safety: true
 source_url: https://github.com/gate/gate-mcp
 last_verified: 2026-12-12
@@ -47,6 +47,8 @@ Transport is Streamable HTTP with SSE fallback.
 
 Per the README: spot, futures, options and delivery orders, POV, chase, trigger and trailing orders, strategy bots, earn products, flash swap, multi-collateral loans, wallet transfers and sub-account balances, plus CFD and stock domains. The exchange endpoint's registration ceiling is stated as 310 tools, filtered by authorization and policy.
 
+The repo's tool catalogue includes `cex_fx_create_fx_order`, `cex_fx_amend_fx_order`, `cex_spot_amend_spot_order` and `cex_options_amend_options_order`, futures trailing orders (`cex_fx_create_trail_order`), and position closes for the CFD and stock domains (`cex_cfd_close_position`, `cex_stock_close_stock_position`).
+
 ## Safety / guardrails
 
 OAuth2 scopes gate access (`base`, `spot_trade`, `futures_trade`, `earn`, `cfd`, `stock`). The README says `base` is not read-only. The CLI supports an "Agentic subaccount" authorization flow; the skills pack says real transactions are not part of its default checks. Per-tool permissions are in the repo's `gate-exchange` docs.
@@ -60,7 +62,9 @@ OAuth2 scopes gate access (`base`, `spot_trade`, `futures_trade`, `earn`, `cfd`,
 
 ## Sources
 
-Checked directly on 2026-12-12 (`gate-mcp` README, repo metadata, issues #14 and #16, endpoint probes). `gate-skills` and `gate-cli` descriptions date from 2026-11-11:
+Checked directly on 2026-12-12 (`gate-mcp` README, repo metadata, issues #14 and #16, endpoint probes). On
+2027-01-01 we re-read only the repos (`gate-mcp` unchanged since 2026-11-04); the endpoints were not reachable from
+our network, so the 404s above are not re-tested and the date stays:
 
 - <https://github.com/gate/gate-mcp>
 - <https://github.com/gate/gate-skills>

@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://developers.binance.com/en/docs/agent-native/mcp-server/agentic
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -48,7 +48,7 @@ Then authorize in the browser and choose which scopes to grant. No API keys are 
 device. Binance says the feature is built for desktop, not mobile. See the
 [setup guide](https://developers.binance.com/en/docs/agent-native/mcp-server/agentic).
 
-Probed 2026-12-12: an unauthenticated `initialize` returns `401` with OAuth resource
+Probed 2026-12-12 (the host was not reachable for the 2027-01-01 check): an unauthenticated `initialize` returns `401` with OAuth resource
 metadata; the authorization server is `agent.binance.com` (authorization code with PKCE
 S256, client ID metadata documents supported).
 
@@ -72,7 +72,8 @@ git clone https://github.com/TermiX-official/binance-mcp && npm install && npm r
 - **No withdrawal scope.** The docs say the agent can never move funds out of the sub-account to an
   external address.
 - **Confirmation is a behaviour, not a documented gate.** The docs say the agent "restates the order"
-  and "waits for your yes" for every order, cancel and transfer. Nothing says the server enforces
+  and "waits for your yes" for every order, cancel and transfer, and a page tile says "Confirmed by
+  you first". Nothing says the server enforces
   it, so treat your MCP client's approval prompt as the real control.
 - An emergency stop disconnects agents and cancels positions and orders in the Agentic account.
 
@@ -91,12 +92,12 @@ git clone https://github.com/TermiX-official/binance-mcp && npm install && npm r
 
 ## First-party agent skills and CLI (binance org)
 
-Separately from the hosted MCP server, Binance's own org publishes agent skills. README and
-file tree read 2026-12-12; stars and last push as of that date.
+Separately from the hosted MCP server, Binance's own org publishes agent skills. File trees
+and last push read 2027-01-01; stars are from 2026-12-12.
 
 | Repo | What it is | Stars | Last push | License |
 |---|---|---|---|---|
-| [`binance/binance-skills-hub`](https://github.com/binance/binance-skills-hub) | "Built by Binance" skills marketplace: 21 `SKILL.md` files, 14 under `skills/binance-web3/` (wallet tracker, token audit, trading signal, memes, prediction markets and others) and 7 under `skills/binance/` (the main `binance` skill, fiat, P2P, payment, onchain-pay, Square posting, Academy). Install with `npx skills add`; some endpoints need API credentials, and the README recommends scoped keys with IP whitelisting | 1,243 | 2026-12-04 | none listed by GitHub (README template shows MIT) |
+| [`binance/binance-skills-hub`](https://github.com/binance/binance-skills-hub) | "Built by Binance" skills marketplace: 21 `SKILL.md` files, 14 under `skills/binance-web3/` (wallet tracker, token audit, trading signal, memes, prediction markets and others) and 7 under `skills/binance/` (the main `binance` skill, fiat, P2P, payment, onchain-pay, Square posting, Academy). Install with `npx skills add`; some endpoints need API credentials, and the README recommends scoped keys with IP whitelisting | 1,243 | 2026-12-30 | none listed by GitHub (README template shows MIT) |
 | [`binance/binance-cli`](https://github.com/binance/binance-cli) | Plain Binance API CLI (v2.x, profiles for prod, demo, testnet, signed requests). Not agent-specific and no MCP or skills content in the README | 75 | 2026-11-18 | none listed |
 
 Neither is archived. Skills are instructions your agent follows with your keys, not a vetted
@@ -104,13 +105,15 @@ tool boundary like a registered MCP tool, so the key-scoping advice above still 
 
 ## Sources
 
-Checked directly on 2026-12-12:
+Checked directly on 2027-01-01:
+
+- <https://developers.binance.com/en/docs/agent-native/mcp-server/agentic.md> (Markdown export of
+  the setup guide: endpoint, scopes, no withdrawal scope, confirmation wording)
+- <https://github.com/TermiX-official/binance-mcp>
+- <https://github.com/binance/binance-skills-hub>, <https://github.com/binance/binance-cli>
+
+Checked 2026-12-12, not re-read:
 
 - <https://www.prnewswire.com/apac/news-releases/binance-introduces-agent-os-to-connect-ai-applications-to-financial-infrastructure-302865254.html>
 - <https://agent.binance.com/mcp/agentic> (401 probe) and
   <https://agent.binance.com/.well-known/oauth-authorization-server>
-- <https://github.com/TermiX-official/binance-mcp>
-- <https://github.com/binance/binance-skills-hub>, <https://github.com/binance/binance-cli>
-
-Not readable: <https://developers.binance.com/en/docs/agent-native/mcp-server> (empty
-response), <https://www.binance.com/en/agent-os> (empty response).

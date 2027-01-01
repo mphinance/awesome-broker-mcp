@@ -9,7 +9,7 @@ paper_mode: none           # no paper mode found
 confirm_step: client-only  # skill text asks for confirmation, not enforced
 auth: api-key              # API key with Ed25519 request signing
 asset_classes: [crypto]
-bracket_orders: unknown  # TPSL is listed as an order type; whether it is one call is not stated
+bracket_orders: unknown  # the skill documents placing only market and limit orders; TPSL appears on existing orders
 oco_close: unknown
 cancel_replace: unknown
 close_position: unknown
@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://github.com/revolut-engineering/revolut-agent-skills
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -26,7 +26,7 @@ confidence: medium
 
 ## Overview
 
-Revolut publishes official agent skills for Revolut X, its crypto exchange, in `revolut-engineering/revolut-agent-skills` (10 stars, created 2026-03-27, last push 2026-05-15). The README calls it a technical preview. There is no MCP server: seven `SKILL.md` skills teach an agent to call the Revolut X API. No license file was detected.
+Revolut publishes official agent skills for Revolut X, its crypto exchange, in `revolut-engineering/revolut-agent-skills` (10 stars on 2026-12-12, created 2026-03-27, last push 2026-05-15). The README calls it a technical preview. There is no MCP server: seven `SKILL.md` skills teach an agent to call the Revolut X API. No license file was detected.
 
 ## How to connect
 
@@ -38,7 +38,7 @@ Auth: a Revolut X API key with Ed25519 request signing (the `revolut-x-auth` ski
 
 ## Trading scope
 
-Skills: auth, configuration (currencies and pair constraints), balance (available, reserved, staked), orders (place, cancel and query; market, limit, conditional, TPSL), trades, market data, and public market data (no auth).
+Skills: auth, configuration (currencies and pair constraints), balance (available, reserved, staked), orders (place market or limit, cancel, query; conditional and TPSL orders can be listed and cancelled, but the skill documents no way to place them), trades, market data, and public market data (no auth).
 
 ## Safety / guardrails
 
@@ -52,8 +52,6 @@ The orders skill instructs the agent never to place or cancel without explicit u
 
 ## Sources
 
-Re-checked 2026-12-12: README, repo metadata, auth and orders `SKILL.md`.
-
-Checked directly on 2026-11-11:
+Checked directly on 2027-01-01 (README, orders and auth `SKILL.md`, order schemas; no commits to `main` since 2026-05):
 
 - <https://github.com/revolut-engineering/revolut-agent-skills>

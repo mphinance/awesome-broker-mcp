@@ -13,12 +13,12 @@ bracket_orders: unknown
 oco_close: unknown
 cancel_replace: partial  # only one community repo (kerryjiang/OpenEtradeMcp) lists modify
 close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
-order_tools: [etrade_place_order]
+trailing_stop: no  # market, limit, stop, stop-limit only (sblattj)
+extended_hours: partial  # limit orders only, not for option spreads (sblattj)
+order_tools: [etrade_preview_order, etrade_preview_spread, etrade_place_order, etrade_cancel_order]  # sblattj
 has_safety: true
 source_url: https://github.com/sblattj/etrade-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -30,14 +30,14 @@ No E*TRADE-run MCP server is listed here. Community servers differ sharply on wh
 can trade, so check which one you are installing:
 
 - **[`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) can place real orders**, only
-  when `ETRADE_ALLOW_ORDERS=1`. Checked in source on 2026-12-12: `src/mcp.ts` registers the
-  preview, place and cancel tools only behind that flag.
+  when `ETRADE_ALLOW_ORDERS=1`. Checked in source on 2027-01-01: it registers 7 read tools, and 4 order
+  tools only behind that flag.
 - **[`davdunc/mcp_etrade`](https://github.com/davdunc/mcp_etrade) cannot place orders**,
   despite widespread claims to the contrary.
 
 ## The order-capable server: `sblattj/etrade-mcp`
 
-MIT, 1 star, created 2026-07-20, last push 2026-11-29, npm version 1.0.2, not archived.
+MIT, 1 star, created 2026-07-20, last commit 2026-12-28, npm version 1.0.3.
 
 ```bash
 ETRADE_ENV=sandbox ETRADE_SANDBOX_API_KEY=<key> ETRADE_SANDBOX_API_KEY_SECRET=<secret> \
@@ -45,11 +45,14 @@ ETRADE_ENV=sandbox ETRADE_SANDBOX_API_KEY=<key> ETRADE_SANDBOX_API_KEY_SECRET=<s
 ```
 
 - Read-only unless `ETRADE_ALLOW_ORDERS=1`.
+- Order tools: `etrade_preview_order`, `etrade_preview_spread`, `etrade_place_order`,
+  `etrade_cancel_order` (also needs `confirm: true`). No modify and no cancel-all.
 - `etrade_place_order` accepts only a `previewId` from a recent preview plus `confirm: true`.
   Previews are single-use and expire after about three minutes. The model can call both steps,
   so this is not human approval.
 - **The default environment is production** (`src/env.ts`); set `ETRADE_ENV=sandbox` to test.
 - Equities and options, including multi-leg spreads; market, limit, stop and stop-limit.
+  Extended-hours orders must be limit orders; option spreads trade the regular session only.
 - A near-zero-star, single-author project. We read its source for tool registration; we did
   not run it.
 
@@ -117,21 +120,22 @@ Read it as a calculator the model may consult, not a control.
 
 ## Other community repos
 
-READMEs read 2026-12-12, no clone. Except for `sblattj/etrade-mcp` above, safety claims are README
+READMEs read 2027-01-01; stars as of 2026-12-12. Except for `sblattj/etrade-mcp` above, safety claims are README
 claims and tool registration was not verified (check the registered tools before believing an
-order claim). None archived.
+order claim).
 
 | Repo | What it is | Stars | Last push | License |
 |---|---|---|---|---|
-| [`kerryjiang/OpenEtradeMcp`](https://github.com/kerryjiang/OpenEtradeMcp) | .NET global tool; tools auto-generated from E*TRADE's OpenAPI spec; optional MCP-elicitation confirmation for order placement, cancel and modify; sandbox support | 5 | 2026-10-03 | Apache-2.0 |
-| [`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) | npm package; reads always on, order placement opt-in behind a code-enforced preview then place handshake, including multi-leg; OAuth 1.0a with VIP-TOTP renewal | 1 | 2026-11-29 | MIT |
-| [`chrisguidry/etrade-mcp`](https://github.com/chrisguidry/etrade-mcp) | Read-only: 7 tools (accounts, balances, portfolio, transactions, quotes); README says none can place, change or cancel orders | 2 | 2026-12-12 | none listed |
+| [`kerryjiang/OpenEtradeMcp`](https://github.com/kerryjiang/OpenEtradeMcp) | .NET global tool; tools auto-generated from E*TRADE's OpenAPI spec; optional MCP-elicitation confirmation for order placement, cancel and modify (`ETRADE_EnableOrderConfirmation=true`); sandbox support | 5 | 2026-10-03 | Apache-2.0 |
+| [`sblattj/etrade-mcp`](https://github.com/sblattj/etrade-mcp) | npm package; reads always on, order placement opt-in behind a code-enforced preview then place handshake, including multi-leg; OAuth 1.0a with VIP-TOTP renewal | 1 | 2026-12-28 | MIT |
+| [`chrisguidry/etrade-mcp`](https://github.com/chrisguidry/etrade-mcp) | **Archived** (December 2026). Read-only: 7 tools (accounts, balances, portfolio, transactions, quotes); README says none can place, change or cancel orders | 2 | 2026-12-17 | none listed |
+| [`ohenak/etrade-mcp`](https://github.com/ohenak/etrade-mcp) | Market data only: stock quotes, batch quotes, option chains and option quotes | not checked | 2026-12-25 | none listed |
 
 ## Sources
 
-Checked directly on 2026-12-12: `sblattj/etrade-mcp` (README, `src/mcp.ts`, `src/env.ts`, `src/tools/`), the
-`davdunc/mcp_etrade` tool names in `server.py` (24, none place orders), and the `kerryjiang` and
-`chrisguidry` READMEs.
+Checked directly on 2027-01-01: `sblattj/etrade-mcp` (README, source, npm), the
+`davdunc/mcp_etrade` tool names in `server.py` (24, none place orders), and the `kerryjiang`,
+`chrisguidry` and `ohenak` READMEs.
 
 Checked directly on 2026-07-16 (repo cloned and tool surface enumerated):
 
