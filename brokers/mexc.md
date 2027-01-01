@@ -9,16 +9,16 @@ paper_mode: none           # no testnet or paper mode found in README
 confirm_step: tool-flow    # confirmation_required then confirm=true when host has no dialog
 auth: api-key              # API profiles under ~/.mexc
 asset_classes: [crypto, futures]   # spot plus contract/futures
-bracket_orders: unknown
-oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+bracket_orders: yes  # spot place takes optional take-profit and stop-loss
+oco_close: partial  # spot place-oco only
+cancel_replace: yes  # spot modify is a cancel-and-replace; contract change-limit-order
+close_position: partial  # contract close-all closes every futures position
+trailing_stop: yes  # spot place-track, contract trackorder-place
 extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://github.com/mexcdevelop/mexc-cli
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -42,6 +42,8 @@ Auth: API profiles stored under `~/.mexc`, set by the user with `mexc profile se
 
 MCP tools per domain: spot 125, contract 117, financial-openapi 51, activity 8. Uploads, downloads and WebSocket operations are not exposed.
 
+Spot `place` takes optional take-profit and stop-loss, `place-oco` sends an OCO pair and `modify` is a cancel-and-replace. On contracts, `change-limit-order` changes price and volume and `close-all` closes every position. Trailing orders are `place-track` (spot) and `trackorder-place` (contract).
+
 ## Safety / guardrails
 
 - `--read-only` removes write tools from the MCP server. The README's own MCP examples use it.
@@ -57,6 +59,6 @@ MCP tools per domain: spot 125, contract 117, financial-openapi 51, activity 8. 
 
 ## Sources
 
-Checked directly on 2026-12-12:
+Checked directly on 2027-01-01 (v0.0.26 is still the latest release):
 
-- <https://github.com/mexcdevelop/mexc-cli> (README, v0.0.24 and v0.0.26 release notes)
+- <https://github.com/mexcdevelop/mexc-cli> (README, v0.0.26 release notes, spot and contract `SKILL.md`)

@@ -15,10 +15,10 @@ cancel_replace: yes
 close_position: yes  # flatten_and_go_short; tax-lot selection when closing
 trailing_stop: yes  # trailing stop-loss legs on bracket and OTO orders
 extended_hours: yes  # 24/5 and extended-hours equity sessions
-order_tools: [place_order, place_multileg_order, place_short_order, buy_event_contract, flatten_and_go_short, cancel_order, cancel_and_replace_order]  # local server tool names (v0.10.0 README); four vertical-spread helpers are not named
+order_tools: [place_order, place_multileg_order, place_short_order, buy_event_contract, flatten_and_go_short, cancel_order, cancel_and_replace_order]  # local server tool names (v0.11.0 source); plus four place_*_spread helpers
 has_safety: true
 source_url: https://public.com/api/docs/templates/hosted-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -30,8 +30,8 @@ Official **hosted** MCP server at `https://mcp.public.com/mcp`, plus an Apache-2
 **local** server ([`publicdotcom-mcp-server`](https://github.com/PublicDotCom/publicdotcom-mcp-server),
 v0.11.0, 2026-11-17) for people who would rather run it themselves. The hosted server
 launched 2026-06-25 and is now the headline path: Public lists Claude, Claude Code,
-ChatGPT, Codex, Perplexity, Grok, Meta Muse, Cursor and Gemini as supported clients (Cursor guide
-added 2026-11-23 per the API changelog).
+ChatGPT, Codex, Perplexity, Grok, Meta Muse, Cursor and Gemini as supported clients (Cursor and Gemini
+guides added 2026-11-23 and 2026-11-25 per the API changelog).
 
 Notable for IRA support (most brokers here only cover taxable accounts) and for letting
 you open **separate brokerage accounts for AI agents** (multi-account support shipped
@@ -86,7 +86,7 @@ Newer order features (changelog, Aug to Oct 2026): bracket/OCO/OTO via `orderCla
 trailing stop-loss legs on bracket and OTO orders (2026-10-27), market-on-close and
 limit-on-close order types (2026-10-26), notional and fractional limit orders.
 
-The local server (v0.10.0 README; tools not re-counted at v0.11.0) exposed 46 tools by my count of its tables: 35
+The local server registers 46 tools (v0.11.0 source, counted 2027-01-01): 35
 read-only (quotes, chains, Greeks, history, tax lots, bond search, event-contract
 browsing, preflights) and 11 write tools (`place_order`, `place_multileg_order`, four
 vertical-spread helpers, `place_short_order`, `buy_event_contract`,
@@ -95,8 +95,7 @@ accepts the on-close types and bracket exits. Read tools carry `readOnlyHint: tr
 write tools do not.
 
 **Prediction markets / event contracts: browsable, and now buyable on the local server.**
-The v0.9.0 release (2026-10-21, "recurring event-contract trading") and the v0.10.0
-README list `buy_event_contract` (YES or NO side, DAY limit order, at the ask by
+The v0.11.0 source registers `buy_event_contract` (YES or NO side, DAY limit order, at the ask by
 default) with `preflight_buy_event_contract`, plus `get_event_*`, `get_current_event`
 and `wait_for_settlement`. Public's API changelog added event-contract endpoints on
 2026-10-13 and says its prediction markets guide covers placing a first event contract
@@ -153,18 +152,19 @@ Compare [IBKR](interactive-brokers.md), where the server cannot submit at all, a
 
 ## Related first-party repos
 
-All under the `PublicDotCom` org, none archived. README read 2026-11-11; stars and last push as of that date.
+All under the `PublicDotCom` org, none archived. READMEs read 2026-11-11, stars as of that date; commit dates and licenses re-checked 2027-01-01.
 
-- [`publicdotcom-agent-skill`](https://github.com/PublicDotCom/publicdotcom-agent-skill): 1 `SKILL.md` (4 stars, pushed 2026-10-29, no license file). The current agent skill: portfolio, tax lots, quotes, option chains and multi-leg, bonds, event contracts, preflight and place orders, cancel-and-replace. Script-based, uses the `publicdotcom-py` SDK and your API key, no MCP.
+- [`publicdotcom-agent-skill`](https://github.com/PublicDotCom/publicdotcom-agent-skill): 1 `SKILL.md` (4 stars, last commit 2026-11-17, Apache-2.0). The current agent skill: portfolio, tax lots, quotes, option chains and multi-leg, bonds, event contracts, preflight and place orders, cancel-and-replace. Script-based, uses the `publicdotcom-py` SDK and your API key, no MCP.
 - [`publicdotcom-cli`](https://github.com/PublicDotCom/publicdotcom-cli): `public` command-line client for the Trading API (9 stars, pushed 2026-10-29, Apache-2.0). `pipx install publicdotcom-cli`. Can submit order requests, so treat it as live.
-- [`claw-skill-public-dot-com`](https://github.com/PublicDotCom/claw-skill-public-dot-com): OpenClaw version of the skill (42 stars, pushed 2026-05-22, 1 `SKILL.md`, no license file). Older and narrower than the agent-skill repo (no tax lots, bonds or event contracts in its feature list).
-- [`publicdotcom-perplexity-skill`](https://github.com/PublicDotCom/publicdotcom-perplexity-skill): same skill packaged for Perplexity Computer (7 stars, pushed 2026-05-22, 1 `SKILL.md`, no license file).
+- [`claw-skill-public-dot-com`](https://github.com/PublicDotCom/claw-skill-public-dot-com): OpenClaw version of the skill (42 stars, last commit 2026-11-17, 1 `SKILL.md`, Apache-2.0). Older and narrower than the agent-skill repo (no tax lots, bonds or event contracts in its feature list).
+- [`publicdotcom-perplexity-skill`](https://github.com/PublicDotCom/publicdotcom-perplexity-skill): same skill packaged for Perplexity Computer (7 stars, last commit 2026-11-19, 1 `SKILL.md`, Apache-2.0).
 
 ## Sources
 
-Re-checked 2026-12-12: the hosted-mcp overview page, API changelog (newest entry 2026-11-23),
-`llms.txt`, the protected-resource metadata, and the local server's releases (still v0.11.0) and
-README. The per-client setup subpages returned 403 to automated fetch and were not re-read.
+Re-checked 2027-01-01: the hosted-mcp overview page, `/mcp-trading`, the API changelog (newest entry
+2026-12-24, a guide to building a dashboard with a coding agent; no MCP change), `llms.txt`, and the
+local server's source and PyPI release (still v0.11.0). The per-client setup subpages return 403 to
+automated fetch and were not re-read; the live endpoint was last probed 2026-12-12.
 
 Re-checked 2026-11-11: the llms.txt, the hosted-mcp page, the API changelog (entries
 through 2026-11-11, including new Order Updates and Trades WebSocket streams on

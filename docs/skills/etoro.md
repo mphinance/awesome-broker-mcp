@@ -48,7 +48,7 @@ Because neither source states a license, no SKILL.md is embedded here. The secti
 Flags and gaps:
 
 - The server skill file and the repo pack disagree on mechanics. The server file mandates `prepare-trade`/`place-trade` and says "never open positions via `execute-write` when this tool exists". The repo pack (dated 2026-04-30) describes HTTP-route workflows (`/trading/info/{env}/pnl` and execution endpoints) and has no mention of the token pair. The repo pack is older and appears to pre-date it.
-- The directory entry `brokers/etoro.md` already records the eToro tool count dispute (two tools on builders.etoro.com versus seventeen in the server skill file). This file does not resolve it.
+- The directory entry `brokers/etoro.md` already records the eToro tool count dispute (two tools on builders.etoro.com, which stopped answering in December 2026, versus seventeen in the server skill file). This file does not resolve it.
 - The server skill file embeds a skill version string and tells the agent a stale skill is "an informational nudge only"; it is served live and changes (1.21.1 on 2026-10-12, 1.23.17 on 2026-11-11 per the directory entry), so any copy is a snapshot.
 - No spend cap, notional limit or daily-loss limit in the skill text; bulk workflows use "ceilings on allocations" computed from frozen equity and cash anchors, not from a user-set limit.
 - Agent-portfolios are real-money only; there is no demo mode for that product.

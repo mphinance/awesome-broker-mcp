@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: none found
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -49,7 +49,7 @@ None.
   connects via Plaid/Yodlee/Morningstar ByAllAccounts and explicitly lists M1 Finance;
   it states plainly that 'Claude cannot move money, place trades, or modify any
   account settings.' BankSync (mcp.banksync.io) similarly exposes read-only
-  accounts/balances/holdings/transaction and historical trade data. Its page (2026-12-12) uses
+  accounts/balances/holdings/transaction and historical trade data. Its page (2027-01-01) uses
   an `X-API-Key` header and also lists write tools, but for BankSync's own resources (feeds,
   tables, dashboards, automations), each needing a write permission.
 - The BankSync per-institution pages are template-generated across many banks with no
@@ -59,6 +59,8 @@ None.
   (M1's clearing firm) — not an MCP server, and not a sanctioned route.
 
 ## Sources
+
+Re-checked 2027-01-01: BankSync M1 page, Truthifi hub and Truthifi's [M1 page](https://truthifi.com/providermcps/m1-finance-mcp), which also says M1 has no official MCP server or public API. Web search found none. m1.com and the GitHub search were not reachable from our environment.
 
 Re-checked 2026-12-12 (BankSync M1 page and Truthifi hub re-read; GitHub repo search for M1 Finance MCP returns 0).
 

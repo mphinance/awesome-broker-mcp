@@ -11,15 +11,15 @@ auth: api-key               # personal access token header
 asset_classes: [stocks, options]
 bracket_orders: yes  # place_oto_order and place_otoco_order
 oco_close: yes  # place_oco_order
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
+cancel_replace: no  # cancel_order only; no modify tool in the list
+close_position: no  # no close or flatten tool in the list
+trailing_stop: no  # order types are market, limit, stop, stop_limit
+extended_hours: partial  # duration pre or post on single equity and option orders
 order_tools: [place_equity_order, place_option_order, place_multileg_option_order, place_oco_order, place_oto_order, place_otoco_order, cancel_order]
 has_safety: true
 source_url: https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp
 context7_id: /websites/tradier  # official Tradier API docs; resolved 2026-12-09
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 ---
 
 # Tradier
@@ -64,6 +64,10 @@ documentation search), which the unauthenticated list does not include.
   `get_market_calendar`, `get_account_historical_balances`, `get_historical_data`,
   `get_options_chain`, `get_company_profile`.
 
+Order types on the single-order tools are market, limit, stop and stop-limit, with duration `day`,
+`gtc`, `pre` or `post`. Multi-leg orders take 2 to 4 legs, `day` or `gtc` only. There is no modify,
+close-position or trailing-stop tool.
+
 ## Safety / guardrails
 
 None documented at the platform level — no per-trade approval step is mentioned in
@@ -74,17 +78,17 @@ something Tradier enforces server-side.
 
 ## Caveats
 
-- **Docs are back (2026-12-12).** The old `/docs/tradier-mcp` URL now redirects to
-  <https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp>, and `llms.txt` is served
-  again (it was a 404 on 2026-11-11). The page's opening still calls the server "new" and
-  "custom"; it documents the tools and the `PAPER_TRADING` true/false switch.
-- The order tools' input schemas have no preview or confirm parameter. The REST API docs
+- The docs page (re-read 2027-01-01) lists every tool's parameters and the `PAPER_TRADING` true/false
+  switch. It warns that all parameters are typed as strings and that several fields marked required are
+  really optional. `docs.tradier.com/llms.txt` now redirects to a shorter index at
+  `/brokerage-api/llms.txt`.
+- The order tools' documented parameters have no preview or confirm parameter. The REST API docs
   advertise order preview, but the MCP tool list has no preview tool.
 - From the REST API overview (not MCP-specific): a personal token is full account access and
   does not expire until you regenerate it, and order placement can return 200 even when a
   downstream system rejects the order, so check order status.
-- Endpoint probe 2026-12-12: unauthenticated `initialize` to `https://mcp.tradier.com/mcp`
-  answers 200 (`serverInfo` name `tradier`, version `0.0.1`). Nothing was called with a token.
+- Last endpoint probe 2026-12-12: unauthenticated `initialize` to `https://mcp.tradier.com/mcp`
+  answered 200 (`serverInfo` name `tradier`, version `0.0.1`). Nothing was called with a token.
 - Earlier first-party pages, last read 2026-11-11: the product page
   <https://tradier.com/individuals/mcp-server> and the support article
   <https://support.tradier.com/kb/guide/en/tradiers-mcp-server-eoA0tv3GlS/Steps/4946334>

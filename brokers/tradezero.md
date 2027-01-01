@@ -11,14 +11,14 @@ auth: oauth
 asset_classes: [stocks, options]   # equity, option and multi-leg orders
 bracket_orders: unknown
 oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+cancel_replace: no  # no modify or replace tool in the 21-tool list
+close_position: no  # no close or flatten tool in the list
+trailing_stop: no  # Market, Limit, Stop, StopLimit only
 extended_hours: unknown
 order_tools: [create_order, cancel_order, cancel_all_orders]
 has_safety: true
 source_url: https://developer.tradezero.com/docs/documentation/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -63,7 +63,8 @@ Per the MCP guide: 21 tools, 14 read and 7 write.
 - Write: `create_order`, `cancel_order`, `cancel_all_orders`, `locate_quote`,
   `accept_locate`, `cancel_locate`, `sell_locate`.
 
-Equity, option and multi-leg (`Mleg`) orders; Market, Limit, Stop and StopLimit. Short
+Equity, option and multi-leg (`Mleg`) orders; Market, Limit, Stop and StopLimit only.
+There is no modify, close-position or trailing-stop tool. Short
 locates need a live account. **No market data**: the server returns no quotes, chains or
 charts, so you supply limit prices.
 
@@ -101,7 +102,8 @@ charts, so you supply limit prices.
 
 ## Sources
 
-Checked directly on 2026-11-11 and 2026-12-12 (MCP page, changelog, endpoint 401 probe):
+Re-read 2027-01-01 (MCP page, changelog, llms.txt; no MCP change since 2026-09-29). The endpoint was last
+probed 2026-12-12:
 
 - <https://developer.tradezero.com/docs/documentation/mcp> (tool list, setup, guardrails)
 - <https://developer.tradezero.com/docs/changelog> (MCP launch 2026-08-08)

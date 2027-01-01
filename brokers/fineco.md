@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/morettimarco/fineco-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -31,8 +31,8 @@ agentic-banking directory. Two tiny community MCP servers exist and were verifie
 both read-only personal-finance tooling rather than broker integrations:
 morettimarco/fineco-mcp (4 stars, 2 commits — ingests Fineco account/portfolio/order
 CSV exports into a local SQLite DB for Claude Desktop) and rock3r/fineco-helper (2
-stars — a single self-contained Rust binary serving owner-only remote MCP over cached
-read-only Fineco data: portfolio snapshots, order history, tax data, gated by
+stars, 20 tools — a single self-contained Rust binary serving owner-only remote MCP over cached
+read-only Fineco data: portfolio snapshots, order history, tax data, account movements and dividends, gated by
 Cloudflare Access).
 
 ## How to connect
@@ -64,7 +64,7 @@ mutation, ever.'
 
 ## Sources
 
-Re-read 2026-12-12: both READMEs; still read-only, no trading tools.
+Re-checked 2027-01-01: both repos cloned and tool registrations read. fineco-mcp has 5 tools and no commit since 2026-03-24. fineco-helper (last commit 2026-12-24) has 20 tools, 4 of them live refreshes that log in to Fineco; none places an order. Web search found no official Fineco server.
 
 Re-read 2026-11-11: fineco-mcp unchanged (5 tools, last push 2026-03-24). fineco-helper last push 2026-10-15 (docs cleanup); README still says read-only, owner-only behind Cloudflare Access, with rate-limited, gated live-refresh tools that use a real Fineco login (still not stated whether that is an official API).
 

@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://upstox.com/developer/api-documentation/mcp-integration/
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -50,7 +50,7 @@ none — read-only by design
 - OAuth authorization must be re-done daily — Upstox requires daily reconnection for
   security, which makes it awkward for unattended/automated use.
 - Endpoint probe 2026-11-11: an unauthenticated initialize POST to https://mcp.upstox.com/mcp returned HTTP 401 with a Bearer OAuth `www-authenticate` header and protected-resource metadata, consistent with the OAuth claim. No credentials were sent and no tools were called.
-- Correction: the earlier claim that no first-party repo exists is stale. The official `upstox` org has [`mcp-server-upstox-api`](https://github.com/upstox/mcp-server-upstox-api) (last push 2026-08-19, no license or description on the API). Its README is a clone-and-run local setup (Cloudflare Worker project, `localhost:8787`, you supply your own API key and secret). Its `src/tools` file list is read-only style (profile, funds and margin, holdings, positions, order book, order details, order history, trades, IPO and mutual fund getters; no place-order file). Re-checked 2026-11-11 in the code: `src/tools/index.ts` exports 18 getters (profile, funds and margin, holdings, positions, MTF positions, order book and details and history, trades, mutual fund holdings, orders and SIPs, IPOs and IPO orders), every one registered with read-only annotations and calling Upstox with `GET`; no place, modify or cancel order tool exists. Auth is a Cloudflare Workers OAuth provider that exchanges your own app's client ID and secret (`.dev.vars`) for an Upstox token, the README documents only `localhost:8787`, and the repo's `package.json` names it `upstox-mcp-server`. Nothing in the repo ties it to the hosted `mcp.upstox.com` server, so it is the official org's self-hosted read-only server, not confirmed as the hosted server's code.
+- The official `upstox` org has [`mcp-server-upstox-api`](https://github.com/upstox/mcp-server-upstox-api) (last push 2026-08-19, no license or description on the API). Its README is a clone-and-run local setup (Cloudflare Worker project, `localhost:8787`, you supply your own API key and secret). Its `src/tools` file list is read-only style (profile, funds and margin, holdings, positions, order book, order details, order history, trades, IPO and mutual fund getters; no place-order file). Re-checked 2027-01-01 in the code: `src/tools/index.ts` exports 18 getters (profile, funds and margin, holdings, positions, MTF positions, order book and details and history, trades, mutual fund holdings, orders and SIPs, IPOs and IPO orders), every one calling Upstox with `GET`; no place, modify or cancel order tool exists. Auth is a Cloudflare Workers OAuth provider that exchanges your own app's client ID and secret (`.dev.vars`) for an Upstox token, the README documents only `localhost:8787`, and the repo's `package.json` names it `upstox-mcp-server`. The MCP docs page links it as the way to run the Upstox MCP server on your own machine.
 - Separate from the MCP: the docs page now says a distinct `upstox-skill` (Claude Code and Codex agent skill, Python SDK, daily access token) can place and manage orders. Repo `upstox/upstox-skills` (last push 2026-06-09) describes "Order Execution: Place, modify, and manage live orders". That is a skill, not the MCP server, so `trading: false` for the MCP stands.
 
 ## Community repos (not endorsed by Upstox)
@@ -66,7 +66,7 @@ Upstox's own server is read-only, but at least one community server exposes an o
 
 ## Sources
 
-Checked directly on 2026-07-16 and re-read 2026-11-11; the MCP integration page again on 2026-12-12 (still read-only):
+Checked directly on 2026-07-16 and re-read 2026-11-11; the MCP integration page and the `mcp-server-upstox-api` code again on 2027-01-01 (still read-only):
 
 - <https://upstox.com/developer/api-documentation/mcp-integration/> (confirms read-only quote, OAuth, daily re-authorization, plugin marketplace commands, active non-dormant account)
 - <https://mcp.upstox.com/mcp> (initialize probe, 401)

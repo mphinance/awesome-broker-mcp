@@ -10,15 +10,15 @@ confirm_step: tool-flow    # draft then execute_trade; off if the user disables 
 auth: oauth                # API keys also offered
 asset_classes: [stocks, options, crypto, futures]
 bracket_orders: partial  # create_trade accepts take_profit and stop_loss; not every brokerage supports them
-oco_close: unknown  # OCO is listed only for Robinhood
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
+oco_close: partial  # create_trade sell with take_profit and stop_loss; Robinhood only
+cancel_replace: no  # none of the ten documented tools modifies an order
+close_position: no  # no dedicated close tool; sell with create_trade
+trailing_stop: no  # order types are market, limit, stop and stop_limit
+extended_hours: partial  # trading_session extended; limit orders only, per brokerage
 order_tools: [create_trade, create_options_trade, execute_trade, cancel_trade]
 has_safety: true
 source_url: https://docs.tradeit.app/mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -47,11 +47,10 @@ Hosted endpoints:
 
 - Streamable HTTP: `https://mcp.tradeit.app/mcp`
 
-The Installation page (read 2026-12-12) lists only this Streamable HTTP URL. The
-`/sse` endpoint we previously listed is no longer documented there; treat it as
-unverified. Setup is documented for ChatGPT (custom MCP server/plugin), Claude (custom
+This is the only transport: the repo's skill says the legacy HTTP+SSE transport is
+unsupported, so older `/sse` configs will fail. Setup is documented for ChatGPT (custom MCP server, or a plugin that only prepares trades for you to place on Trade It), Claude (custom
 connector; free Claude plans allow one), Claude Code (`claude mcp add --transport http
-tradeit https://mcp.tradeit.app/mcp`), the Gemini app and Gemini CLI, Codex, and Muse, plus a
+tradeit https://mcp.tradeit.app/mcp`), the Gemini app and Gemini CLI, Codex, Grok (paid plans) and Muse, plus a
 first-party plugin (MCP connection and workflow skill) from the
 [trade-it-mcp repo](https://github.com/trade-it-inc/trade-it-mcp).
 
@@ -61,11 +60,11 @@ alternative. Plan gating: see Caveats.
 
 ## Trading scope
 
-**Brokers** (docs.tradeit.app/brokerages, 2026-12-12): Charles Schwab, E\*TRADE, Moomoo,
+**Brokers** (docs.tradeit.app/brokerages, 2027-01-01): Charles Schwab, E\*TRADE, Moomoo,
 Public, Robinhood, tastytrade, TradeStation (plus TradeStation Paper), Webull.
-**Crypto:** Coinbase, Kraken. (Moomoo and TradeStation are new relative to our earlier
-list. Take-profit/stop-loss and fractional support vary per brokerage; OCO is listed
-only for Robinhood.)
+**Crypto:** Coinbase, Kraken, Public. Take-profit/stop-loss, fractional and extended-hours
+support vary per brokerage; OCO is listed only for Robinhood. Extended-hours orders must be
+limit orders without attached exits.
 
 Stock/crypto buy/sell, limit/stop orders, options spreads, straddles, multi-leg
 strategies. **Futures** (Robinhood, tastytrade, TradeStation and TradeStation Paper) and **futures
@@ -84,7 +83,7 @@ call can submit immediately**. Futures have their own "Always Confirm Futures" s
 call user review before `execute_trade` recommended, not required, and say platforms control their
 consent flow, including prior or blanket consent.
 
-The bundled skill (read 2026-12-12) tells the model: *"wait for the user to explicitly approve that
+The bundled skill (read 2027-01-01) tells the model: *"wait for the user to explicitly approve that
 exact reviewed order, then call `execute_trade`"*.
 
 Worth being precise about the limit: this is a **prompt-level** guardrail, not an
@@ -94,10 +93,12 @@ impossible the way IBKR's design does. Good practice, not a hard gate.
 ## Caveats
 
 - An earlier version of this page said a Pro plan was required for everything. The pages read
-  2026-12-12 mention Pro for real-time data refresh and the Discord bot; whether plain MCP use
+  2027-01-01 mention a paid plan for real-time data refresh; whether plain MCP use
   needs it was not verified.
-- Repo `trade-it-inc/trade-it-mcp` is not archived, 62 stars; last push 2026-11-25
-  (CC0-1.0; README, plugin and futures updates; no tagged releases).
+- Repo `trade-it-inc/trade-it-mcp` has 62 stars (2026-12-12); last commit 2026-12-28
+  (CC0-1.0; no tagged releases). That commit dropped `get_future_contracts` from the README and
+  skill; the docs list ten tools without it, so an older copy of the skill may ask for a tool
+  that is gone.
 - Holdings and trade data are cached daily; real-time `refresh: true` is for paid plans
   (and partner-linked users) with a 1 request per minute per-account limit.
 - docs.tradeit.app now publishes `llms.txt` and `llms-full.txt` (both 200 on
@@ -109,15 +110,15 @@ impossible the way IBKR's design does. Good practice, not a hard gate.
 
 ## Other repos in the org
 
-- `trade-it-inc/skills` (first-party, 0 stars, no license file, last push 2026-11-10): the "Trade It Developer" plugin for Codex and Claude Code, one skill (`trade-it-developer`) that helps a coding assistant build integrations (OAuth, brokerage connections, trading, webhooks, Trade Links, MCP) against current Trade It contracts. A shared Trade It marketplace lists it next to the MCP plugin. Not for end users trading their own accounts.
-- `trade-it-inc/openclaw-skill` (first-party, MIT, 0 stars, last push 2026-03-24): an OpenClaw skill (`tradeit-api/SKILL.md`) plus a Python helper for the Trade It REST API; it says it prefers explicit confirmation before execution, and notes some accounts may allow immediate placement on create if the user enabled that setting. Not an MCP server.
+- `trade-it-inc/skills` (first-party, MIT, last commit 2026-12-28): the "Trade It Developer" plugin for Codex and Claude Code, one skill (`trade-it-developer`) that helps a coding assistant build integrations (OAuth, brokerage connections, trading, webhooks, Trade Links, MCP) against current Trade It contracts. A shared Trade It marketplace lists it next to the MCP plugin. Not for end users trading their own accounts.
+- `trade-it-inc/openclaw-skill` (first-party, MIT, last commit 2026-12-28): an OpenClaw skill (`tradeit-api/SKILL.md`) plus a Python helper for the Trade It REST API; it says it prefers explicit confirmation before execution, and notes some accounts may allow immediate placement on create if the user enabled that setting. Not an MCP server.
 
-Both READMEs read 2026-11-11.
+Licenses and commits checked 2027-01-01; the openclaw-skill README was read 2026-11-11.
 
 ## Sources
 
-Re-checked 2026-12-12: the MCP, tools, installation and `llms-full.txt` pages, and the repo README,
-skill and commits. The other org repos below were not re-read.
+Re-checked 2027-01-01: the MCP, tools, installation, brokerages and `llms-full.txt` pages, and the
+repo README, skill and commits.
 
 Checked directly on 2026-11-11 (repo, docs MCP overview, installation, brokerages, llms.txt):
 

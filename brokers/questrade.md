@@ -19,15 +19,22 @@ order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/zachmelin/QuestradeMCP
 last_verified: 2026-12-12
-confidence: high
+confidence: low  # official server reported but not opened; community details are solid
 ---
 
 # Questrade
 
 ## Overview
 
-No official Questrade MCP server exists, but several independent community servers do,
-and all of them are read-only. The most prominent is zachmelin/QuestradeMCP (published
+> ⚠️ **Questrade has reportedly launched its own official hosted MCP server.** Its site blocks our
+> automated checks, so we have not opened the pages. Search excerpts of its
+> own help pages say: a remote server for Claude and ChatGPT, read-only access can be granted on its
+> own, and an agent can draft an order but a person must approve it by push notification in the Questrade app
+> before it is placed, changed or cancelled. Start with "Questrade MCP Technical Reference" on questrade.com.
+> The fields above still describe the community servers.
+
+Everything below covers the
+independent community servers, and all of the verified ones are read-only. The most prominent is zachmelin/QuestradeMCP (published
 to npm as questrade-mcp-server), exposing get_accounts, get_positions, get_balances,
 get_orders, search_symbols, get_symbol, get_quotes, get_candles and refresh_token over
 Questrade's OAuth2 REST API. Notably, Questrade's own REST API does support order
@@ -58,27 +65,25 @@ none — every verified server is read-only
 - Questrade refresh tokens are single-use; token persistence to
   ~/.questrade-mcp/tokens.json is a known operational friction point, and a token
   consumed by another process forces manual regeneration.
-- questrade.com/api returned HTTP 403 to automated fetch, so the absence of an
-  official Questrade MCP offering is inferred from search results plus the community
-  repos' own 'unofficial' disclaimers, not from a directly fetched first-party page.
-- Strong DIY-wrapper candidate: the official OAuth REST API covers order placement, so
-  a first-party-grade execution server is achievable.
+- Check Questrade's own help pages for its official server before choosing a community one.
 
 ## More community repos (checked 2026-11-11)
 
-READMEs read 2026-11-11; stars and last push as of that date. All hold a Questrade refresh token. Tiny, unvetted; we read READMEs, not source. Still no first-party server: nothing in the `questrade` searches for mcp, skills, agent or cli points to Questrade itself.
+READMEs read 2026-11-11; stars and last push as of that date. All hold a Questrade refresh token. Tiny, unvetted; we read READMEs, not source.
 
 - [`agustinsacco/questrade-mcp`](https://github.com/agustinsacco/questrade-mcp): TypeScript, **read-only by design** ("no tool places, changes or cancels orders"). 19 tools covering balances, positions, activities, executions, orders, option chains with Greeks, candles, plus technical analysis and portfolio reports. Ships 1 `SKILL.md`. 0 stars, last push 2026-11-08, MIT.
-- [`DrWheelicus/questrade-mcp-server`](https://github.com/DrWheelicus/questrade-mcp-server): Node 22+, 8 tools (portfolio, positions, balances, quotes, price history, order history, account activity). No order-placement tool is listed. 1 star, last push 2026-10-25, license NOASSERTION.
-- [`agrigoryan/questrade-cli`](https://github.com/agrigoryan/questrade-cli): JSON-first CLI claiming "full Questrade v1 API coverage (accounts, markets, symbols, orders)" built on its own `questrade-api` package. Order tools are claimed in the feature list; no guardrails documented. 1 star, last push 2026-02-12, MIT.
-- [`harinivenkat02/QuestradeMCP`](https://github.com/harinivenkat02/QuestradeMCP): README is a copy of `zachmelin/QuestradeMCP` (its badges still point there); treat as a duplicate. 0 stars, last push 2026-04-18, MIT.
+- [`DrWheelicus/questrade-mcp-server`](https://github.com/DrWheelicus/questrade-mcp-server): Node 22+, 8 tools (portfolio, positions, balances, quotes, price history, order history, account activity). No order-placement tool is listed. 1 star, latest v0.3.3, last push 2026-12-23, proprietary license (not open source).
+- [`agrigoryan/questrade-cli`](https://github.com/agrigoryan/questrade-cli): JSON-first CLI claiming "full Questrade v1 API coverage (accounts, markets, symbols, orders)" built on its own `questrade-api` package. The README documents `orders create`, `update` and `cancel` commands, so this CLI can trade; no guardrails documented. 1 star, last push 2026-02-12, MIT.
+- [`harinivenkat02/QuestradeMCP`](https://github.com/harinivenkat02/QuestradeMCP): README is a copy of `zachmelin/QuestradeMCP` (its badges still point there); treat as a duplicate. 0 stars, MIT.
 - [`m-turnergane/qte-mcp-trading-engine`](https://github.com/m-turnergane/qte-mcp-trading-engine): "Questrade MCP Trading Engine", a Python trading-engine monorepo, not a plain MCP server. Broker adapter disabled by default (`BROKER_DISABLED=true`), no live orders in its current milestone, and its later work pivoted to IBKR shadow trading. 0 stars, last push 2026-09-09, no license file.
 - Not a server: `ParthrajVeluri/questrade_agent` is a voice-command LangGraph prototype that submits only paper orders (0 stars, MIT). `Faraz9877/questrader-oauth`, `IIReDeeMeRII/questrade-mcp`, `BertPlank/questrade-mcp` and `e88z4/questrade-mcp` are empty or near-empty.
 
 
 ## Sources
 
-Re-checked 2026-12-12: zachmelin, Mathuran and DrWheelicus READMEs (all still read-only; DrWheelicus lists the same 8 tools) and a GitHub repo search (no first-party server).
+Re-checked 2027-01-01: zachmelin (still v0.0.13), Mathuran, DrWheelicus and agustinsacco source, and the agrigoryan README. questrade.com could not be opened, so `last_verified` was left alone.
+
+Re-checked 2026-12-12: zachmelin, Mathuran and DrWheelicus READMEs (all still read-only; DrWheelicus lists the same 8 tools).
 
 Checked directly on 2026-11-11: READMEs and repo metadata of the repos in the section above via the GitHub API, plus `gh search repos` for "questrade" with mcp, skills, agent and cli.
 

@@ -9,17 +9,17 @@ paper_mode: available      # production default, sandbox opt-in via TASTYTRADE_E
 confirm_step: tool-flow    # single-use dry-run token bound to args, 60s expiry
 auth: api-key              # OAuth client id/secret + refresh token in env, no interactive login
 asset_classes: [stocks, options, futures, crypto]   # order tools' instrument_type enum: Equity, Equity Option, Future, Future Option, Cryptocurrency
-bracket_orders: unknown
-oco_close: unknown
-cancel_replace: unknown
+bracket_orders: yes  # tastytrade_place_complex_order: OTO, OCO, OTOCO
+oco_close: yes  # complex order type OCO
+cancel_replace: yes  # tastytrade_edit_order, tastytrade_replace_order
 close_position: unknown
-trailing_stop: unknown
-extended_hours: unknown
-order_tools: []
+trailing_stop: no  # order types are Limit, Market, Stop, Stop Limit
+extended_hours: yes  # time_in_force Ext, Ext Overnight, GTC Ext, GTC Ext Overnight
+order_tools: [tastytrade_place_order, tastytrade_edit_order, tastytrade_replace_order, tastytrade_place_complex_order, tastytrade_edit_complex_order, tastytrade_cancel_order, tastytrade_cancel_complex_order]
 has_safety: true
 source_url: https://github.com/tastytrade/tastytrade-mcp
 context7_id: /websites/developer_tastytrade  # official tastytrade API docs; resolved 2026-12-09
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 ---
 
 # tastytrade
@@ -27,9 +27,8 @@ last_verified: 2026-12-12
 ## Overview
 
 tastytrade now has a **first-party** server: [`tastytrade/tastytrade-mcp`](https://github.com/tastytrade/tastytrade-mcp)
-(GitHub org `tastytrade`, repo created 2026-08-14, last push 2026-12-08, 46 stars at
-2026-12-12, MIT). Its first tagged releases, v1.1.0 and v1.1.1, shipped
-2026-12-08. It wraps the tastytrade open API: quotes, option chains, balances, positions,
+(GitHub org `tastytrade`, repo created 2026-08-14, last commit 2026-12-19, 46 stars at
+2026-12-12, MIT). Latest tag v1.1.1 (2026-12-08). It wraps the tastytrade open API: quotes, option chains, balances, positions,
 transactions, watchlists and order entry. A longer-running community server,
 [`ferdousbhai/tasty-agent`](https://github.com/ferdousbhai/tasty-agent) (a TypeScript
 rewrite since v7.0.0, 2026-10-03), predates it and is covered at the bottom.
@@ -54,8 +53,11 @@ purpose.
 Quotes, instruments, option chains, accounts, balances, positions, transactions,
 watchlists and order entry. 84 tools (70 read-only, 2 write, 12 destructive). Orders can be
 equities, equity options, futures, future options or cryptocurrency (the `instrument_type` enum
-in the source). Five order-submitting tools, each gated on its own dry-run;
-cancels are separate tools.
+in the source). Five order-submitting tools, each gated on its own dry-run: `tastytrade_place_order`,
+`tastytrade_edit_order`, `tastytrade_replace_order`, `tastytrade_place_complex_order` (OTO, OCO, OTOCO
+and pairs) and `tastytrade_edit_complex_order`. Cancels are separate tools. Order types are market,
+limit, stop and stop-limit (no trailing stop), and time-in-force includes extended-hours and overnight
+values.
 
 ## Safety / guardrails
 
@@ -88,11 +90,14 @@ cancels are separate tools.
 - No caller authentication; that is why there is no HTTP/SSE transport.
 - Sandbox resets every 24 hours and cannot quote. Production and sandbox credentials are
   separate OAuth applications and are not interchangeable.
-- Young project (repo about four months old at check time). Not tested against a live account.
+- A token is not an idempotency key: tastytrade does not deduplicate, so a second dry-run and place
+  submits a second order. The README says to pass a unique `external_identifier`.
+- The full tool list is about 445 KB of context (349 KB in read-only mode), per the README.
+- Young project (repo created August 2026). Not tested against a live account.
 
 ### Community server: `ferdousbhai/tasty-agent`
 
-TypeScript as of v7.0.0 (2026-10-03, a rewrite of the earlier Python 6.x; 7.1.1, 90 stars and last push 2026-12-11 at check time): local over stdio
+TypeScript as of v7.0.0 (2026-10-03, a rewrite of the earlier Python 6.x; 7.1.1; last commit 2026-12-31; 90 stars at 2026-12-12): local over stdio
 (`npx -y tasty-agent@7`) or as a remote server on Cloudflare Workers (bearer token via
 `MCP_BEARER_TOKEN`). The Python package, Modal deployment, local SSE/HTTP transports and
 `GTD` time-in-force are gone. OAuth with client secret plus personal-grant refresh token;
@@ -100,8 +105,9 @@ TypeScript as of v7.0.0 (2026-10-03, a rewrite of the earlier Python 6.x; 7.1.1,
 quote-derived mid (no custom limit prices) with bid/ask guardrails and tick alignment. Per
 the release notes every placement and replacement is dry-run first and any dry-run warning
 refuses the order; an unanswered order or cancel reports an unknown outcome and is never
-retried. The README also promotes a hosted guard-railed sibling, spicytrade
-(`https://spicy.trade/mcp`), which we did not evaluate. Not endorsed by tastytrade.
+retried. The README leads with a hosted commercial sibling by the same author, spicy.trade
+(`https://spicy.trade/mcp` for research, `https://spicy.trade/mcp/tastytrade` with tastytrade OAuth and
+"guarded defined-risk orders"; free for one account, Pro $10/month), which we did not evaluate. Not endorsed by tastytrade.
 
 ## Other community repos (checked 2026-11-11)
 

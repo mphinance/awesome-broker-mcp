@@ -26,17 +26,15 @@ confidence: medium
 
 ## Overview
 
-No MCP server found for MX (MX Technologies), official or community. Two
-differently-worded searches surfaced no MCP integration, no Claude connector, and no
-third-party wrapper repo — results returned only MX's general product/API marketing
-pages and unrelated MCP ecosystem content. MX does operate a well-documented REST API
+No first-party MCP server found for MX (MX Technologies) account data. Integration
+gateways advertise hosted MX wrappers (see Caveats), which were not verified. MX does operate a well-documented REST API
 (the MX Platform API: JSON, resource-oriented URLs, account aggregation, balance
 verification, transaction enrichment across ~16,000 institutions), which makes it a
 reasonable DIY-wrapper candidate, but a REST API is not an MCP server.
 
 ## How to connect
 
-Nothing to connect. See Overview — no MCP route was found.
+Nothing first-party to connect. See Overview.
 
 ## Trading scope
 
@@ -47,6 +45,7 @@ None.
 - 2026-11-11: I read `www.mx.com/llms.txt`, `www.mx.com` and `docs.mx.com/llms.txt`. None mention MCP or AI agent connectors for the data API; MX's AI references are its own product marketing ("MX Max", Financial AI assistant). GitHub API searches found no MX Technologies MCP repo. The earlier negative therefore now rests on first-party pages for the data API.
 - New fact: `docs.mx.com` is a hosted docs site with an MCP endpoint at `https://docs.mx.com/mcp`. An unauthenticated initialize POST returned serverInfo "MX Documentation" with instructions saying it provides search and retrieval over the public docs site. That is a documentation-search server, not a connector to MX account or transaction data, and it cannot move money. Tool list was not called. Status stays `none` for a data or trading MCP.
 - 2026-12-12: re-read both llms.txt files and `docs.mx.com/llms-full.txt` (no MCP mention), re-ran the initialize probe (still "MX Documentation") and searched GitHub (no MX MCP repo). No change.
+- 2027-01-01: re-read `docs.mx.com/llms.txt` and `llms-full.txt` (no MCP mention) and the description served at `docs.mx.com/mcp` (still documentation search only). A web search listed hosted MX wrappers from Composio, StackOne, Metorial and Pipedream; those pages could not be opened, so they are leads only and `last_verified` is not bumped.
 - Confidence is medium rather than high: 'MX' is a short, highly ambiguous token that
   collides badly with unrelated terms (Microsoft MXC, mcp-agent, etc.), so search
   recall for this vendor is genuinely weaker than for the others in the cluster. A

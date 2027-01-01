@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://de.scalable.capital/en/agentic-investing
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -36,16 +36,16 @@ CLI is a separate product with its own access setting.
 
 1. On the **web** (the setting isn't in the app), go to Profile > Security > Agentic Investing
    and pick an MCP access level: No access, Read-only, Limited changes or Full access.
-2. Add a remote MCP server or custom connector with this URL:
+2. Connect from your AI app. Scalable Capital has one-click listings in ChatGPT (Plugins),
+   Claude (Plugins / Connectors) and Grok (Connectors). Anywhere else, add this remote MCP URL:
 
 ```
 https://mcp.scalable.capital/mcp
 ```
 
-Scalable documents setup for ChatGPT (developer mode, then Plugins > +), the ChatGPT
-desktop app or Codex (Streamable HTTP), Claude (Customize > Connectors > Add custom connector)
-and Grok (grok.com/connectors > New Connector > Custom). The first setup has to be done on
-the web, not in the mobile apps.
+Scalable also names Google Gemini (Customize > Connectors > + Custom), Mistral, Perplexity, Cursor
+and Google Antigravity, plus compatible local agents. The first setup has to be done on the
+web, not in the mobile apps.
 
 Auth: you sign in to Scalable through the AI app and complete two-factor
 authentication on your trusted device, then authorise the connection. You never paste a
@@ -55,9 +55,8 @@ password or API key into the chat.
 
 - **Orders:** buy and sell orders, available only on **Full access**. Read-only and
   Limited changes cannot submit orders.
-- **Other writes:** savings plans, price alerts and watchlist edits, and changing the
-  limit on an existing order. Scalable's example prompt is "Change the limit for my
-  Siemens buy order…".
+- **Other writes:** savings plans, price alerts, watchlist edits and managing existing
+  orders, including changing a limit.
 - **Reads:** holdings, asset allocation, cash and interest, price data and transactions.
 - **Not available:** payments. Scalable says "payments are never handled by agents".
 
@@ -92,7 +91,7 @@ password or API key into the chat.
 
 ## Sources
 
-Checked directly on 2026-10-19, re-checked 2026-12-12:
+Checked directly on 2026-10-19, re-checked 2027-01-01:
 
 - <https://de.scalable.capital/en/agentic-investing> (product page: MCP URL, per-client setup, permission levels, "payments are never handled by agents", CLI vs MCP)
 - <https://help.scalable.capital/en/agentic-investing-aac939f8/how-do-i-connect-to-scalable-mcp-75fc6a40> (access levels, global scope, web-only setup, 2FA sign-in)

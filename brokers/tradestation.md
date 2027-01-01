@@ -8,7 +8,7 @@ trading_via: official
 paper_mode: unknown
 confirm_step: unknown       # vendor says confirmation required; where enforced not stated
 auth: oauth
-asset_classes: []           # asset classes not named for the official server
+asset_classes: [stocks, options]   # shown in TradeStation's Claude how-to; futures not mentioned for MCP
 bracket_orders: unknown
 oco_close: unknown
 cancel_replace: unknown
@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://www.tradestation.com/platforms-and-tools/mcp/
-last_verified: 2026-11-11
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -57,20 +57,23 @@ Request access in **TradeStation HUB** (my.tradestation.com → Platforms page),
 authorize via OAuth in your AI platform. In ChatGPT, choose **"Server URL (not
 Tunnel)"** and enter the endpoint above. No local process, no Node.js.
 
-**Two gates, as of the 2026-07-16 source:**
+**Who gets access (re-read 2027-01-01):**
 
-- Active **Claude Pro** subscription (or an equivalent supported ChatGPT tier)
-- Minimum **$10,000** TradeStation account balance for MCP access
+- A funded account. TradeStation's [Claude how-to](https://www.tradestation.com/insights/2026/02/17/mcp-ai-brokerage-accounts/)
+  says MCP is for clients "with funded brokerage accounts", and that the MCP option appears in HUB
+  "for customers with qualifying accounts". What qualifies is not stated.
+- An AI plan: that article says "a Claude.ai free subscription or higher"; the
+  [ChatGPT how-to](https://www.tradestation.com/insights/2026/07/16/mcp-chatgpt/) lists ChatGPT Plus,
+  Pro, Business, Enterprise or Edu.
 
-The product page re-read on 2026-11-11 (real browser) does not repeat either figure. It says
-only that you need access to add custom connectors from your AI provider (not billed by
-TradeStation) and must request MCP access in HUB. Treat the $10k and Claude Pro gates as
-**unconfirmed since July**; check HUB before relying on them.
+Earlier versions of this page listed a **$10,000 minimum balance** and a required Claude Pro plan. Neither
+is on the product page or in those two articles now; check HUB before you count on either.
 
 ## Trading scope
 
-Real-time quotes, historical price data, account information, order placement, and
-token management.
+Real-time quotes, historical price data, option chains, account information and order placement. The
+Claude how-to shows stock and option examples and names two tools (`get-balances-summary`,
+`get-option-chain-snapshot`); no full tool list is published.
 
 **It places orders directly** — the product page lists trade execution, and
 TradeStation's ChatGPT article says "the AI can see account balances/positions and place
@@ -84,23 +87,20 @@ Now documented, where previously we found nothing: *"all actions remain subject 
 existing trading permissions and risk controls,"* with **confirmation required before
 orders execute** and granular grant/deny per capability.
 
-The $10k balance gate and paid-AI-tier requirement are themselves a filter, though not
-a per-trade control.
+TradeStation does not say where that confirmation is enforced. Its Claude how-to says only that users
+"are prompted the first time each tool is used" and "can grant access once or always", which is the AI
+client's own permission prompt. If you choose "always" for an order tool, assume nothing else stops it.
 
-Note the distinction from IBKR: TradeStation confirms *in the AI client* before
-executing. IBKR cannot execute at all and makes you submit in the broker's own UI.
+Note the distinction from IBKR: IBKR cannot execute at all and makes you submit in the broker's own UI.
 Confirmation-in-the-client is weaker — it's the same surface the agent is operating on.
 
 ## Caveats
 
-- `tradestation.com` returned HTTP 403 to earlier automated fetches. A normal desktop browser
-  reads it fine; the upstream check still cannot watch the page, so it needs a manual
-  re-read.
-- **Institutional MCP (new on the page, 2026-11-11).** A separate "MCP for professional
+- **Institutional MCP.** A separate "MCP for professional
   teams" section describes a permissioned layer between AI applications and TradeStation's
-  execution, market data and account APIs, for firms. It links an institutional MCP page we
-  have not read, so scope and endpoint for that product are unknown.
-- **Product page wording (2026-11-11).** "Available today to TradeStation clients who use
+  execution, market data and account APIs, for firms. It links
+  `institutional.tradestation.com/technology/institutional-ai-trading/`, which we could not open, so scope and endpoint for that product are unknown.
+- **Product page wording (2027-01-01).** "Available today to TradeStation clients who use
   Claude or ChatGPT, with support for additional AI platforms in development." It repeats
   that explicit confirmations are required before orders are placed and that actions stay
   subject to your existing trading permissions and risk controls. That is the vendor's
@@ -108,11 +108,10 @@ Confirmation-in-the-client is weaker — it's the same surface the agent is oper
 - Endpoint probe (2026-11-11): an unauthenticated POST to
   `https://mcp.tradestation.com/v2/mcp` returns 401 "Bearer token required", so it is live and
   OAuth-gated. No token was sent and no tool was called.
-- `tradestation.com/llms.txt` now lists the MCP page; it also links
-  `developer.tradestation.com/llms.txt` and `institutional.tradestation.com` llms files (the
-  developer one lists the MCP page and nothing else about it). `llms-full.txt` exists and was
-  not read.
-- Community alternative if the official gate (paid AI tier + $10k) doesn't fit:
+- `tradestation.com/llms.txt` and `developer.tradestation.com/llms.txt` both link the MCP page and say
+  nothing more about it. The developer file was rewritten in December 2026 around the v3 REST API,
+  which has a simulator (`sim-api.tradestation.com/v3`); no page says the MCP server can use it.
+- Community alternative if you cannot get official access:
   [`maven81g/tradestation_mcp`](https://github.com/maven81g/tradestation_mcp) — Node.js
   18+, local, OAuth env vars. Third-party, not independently verified.
 
@@ -127,9 +126,11 @@ READMEs read 2026-11-11; stars and last push as of that date. The `tradestation`
 
 ## Sources
 
-Checked directly on 2026-07-16 and again on 2026-11-11 (browser):
+Checked directly on 2027-01-01 (the community repos were last read 2026-11-11; none has a newer commit):
 
 - <https://www.tradestation.com/platforms-and-tools/mcp/>
+- <https://www.tradestation.com/insights/2026/02/17/mcp-ai-brokerage-accounts/>
+- <https://www.tradestation.com/insights/2026/07/16/mcp-chatgpt/>
 - <https://www.tradestation.com/llms.txt>
 - <https://developer.tradestation.com/llms.txt>
 - <https://github.com/maven81g/tradestation_mcp>

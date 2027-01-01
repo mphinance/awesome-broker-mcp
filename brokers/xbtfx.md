@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [trade, place_order, modify_order, cancel_order, close_position, modify_position, close_by, reverse_position, close_all, close_symbol]
 has_safety: true
 source_url: https://github.com/xbtfx/xbtfx-mcp-server
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: high
 ---
 
@@ -38,7 +38,7 @@ Auth: an account-bound API key from `console.xbtfx.com`. The README says the API
 
 ## Trading scope
 
-Tools listed in the README: `get_auth_status`, `get_account`, `get_positions`, `get_orders`, `get_history`, `get_symbols` (400+), `get_symbol`, `get_quote` (max 20 symbols); and ten trading tools: `trade` (market order), `place_order`, `modify_order`, `cancel_order` (pending limit and stop orders), `close_position`, `modify_position`, `close_by`, `reverse_position`, `close_all`, `close_symbol`. That is 18 tools, read from the `server.tool` registrations in `src/index.ts` on 2026-12-12. The README and the docs.xbtfx.com MCP page still omit the three pending-order tools, which were added in the 2026-06-19 commit (package 1.2.0, the latest on npm).
+Tools listed in the README: `get_auth_status`, `get_account`, `get_positions`, `get_orders`, `get_history`, `get_symbols` (400+), `get_symbol`, `get_quote` (max 20 symbols); and ten trading tools: `trade` (market order), `place_order`, `modify_order`, `cancel_order` (pending limit and stop orders), `close_position`, `modify_position`, `close_by`, `reverse_position`, `close_all`, `close_symbol`. That is 18 tools, read from the `server.tool` registrations in `src/index.ts` on 2027-01-01. The README and the docs.xbtfx.com MCP page still omit the three pending-order tools, which were added in the 2026-06-19 commit (package 1.2.0, the latest on npm).
 
 ## Safety / guardrails
 
@@ -56,4 +56,4 @@ Tools listed in the README: `get_auth_status`, `get_account`, `get_positions`, `
 
 Read directly on 2026-11-11: <https://github.com/xbtfx/xbtfx-mcp-server> (README and org metadata via the GitHub API)
 
-Re-read 2026-12-12: the same repo (README, `src/index.ts`), <https://docs.xbtfx.com/ai/mcp-server/>, <https://docs.xbtfx.com/trading-api/authentication/>, <https://registry.npmjs.org/@xbtfx/mcp-trading>.
+Re-read 2027-01-01, no change: the same repo (README, `src/index.ts`), <https://docs.xbtfx.com/ai/mcp-server/>, <https://docs.xbtfx.com/trading-api/authentication/>, <https://registry.npmjs.org/@xbtfx/mcp-trading>.

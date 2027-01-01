@@ -9,16 +9,16 @@ paper_mode: unknown
 confirm_step: tool-flow  # check_order returns confirmation_id for confirm_order, model can call both
 auth: password           # username, password and TOTP seed, private web API
 asset_classes: []        # not stated in entry
-bracket_orders: unknown
-oco_close: unknown
-cancel_replace: unknown
-close_position: unknown
-trailing_stop: unknown
+bracket_orders: no   # check_order takes LIMIT, MARKET, STOPLOSS, STOPLIMIT only
+oco_close: no
+cancel_replace: no   # no modify tool, cancel and re-check
+close_position: no   # no dedicated close tool
+trailing_stop: no
 extended_hours: unknown
 order_tools: [check_order, check_conversion, confirm_order, cancel_order]
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: https://github.com/jaenster/degiro-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: medium
 ---
 
@@ -34,9 +34,8 @@ confidence: medium
 ## Overview
 
 No official MCP server, and DEGIRO is not first-party in any of this. Two new
-**community** MCP servers appeared in October 2026 (both read from their READMEs on
-2026-11-11; we did not clone them or enumerate registered tools, so the tool lists are
-README claims): `jaenster/degiro-mcp` (Zig, optional order tools) and
+**community** MCP servers appeared in October 2026 (tool lists below enumerated from
+source on 2027-01-01): `jaenster/degiro-mcp` (Zig, optional order tools) and
 `ivanrad07/degiro-mcp` (Python, read-only). An earlier check (2026-07-16) found none;
 that is superseded. The old search hit (gabrielerandelli/minus-tracker, an Italian
 capital-gains calculator that merely tags DEGIRO) is still unrelated. DEGIRO is absent from the
@@ -58,10 +57,11 @@ in this cluster.
 ## Trading scope
 
 - `jaenster/degiro-mcp` (MIT, 0 stars, created 2026-10-19, last push 2026-10-20, not
-  archived): portfolio, orders, transactions, cash movements, price history, product
-  search. Four order tools (`check_order`, `check_conversion`, `confirm_order`,
+  archived): 8 read tools (portfolio, open orders, order history, transactions, cash
+  movements, product search, product details, price history). Four order tools (`check_order`, `check_conversion`, `confirm_order`,
   `cancel_order`) exist **only with `DEGIRO_TRADING=true`**; `confirm_order` needs a
-  `confirmation_id` from a prior check, good for one order within 10 minutes. README
+  `confirmation_id` from a prior check, good for one order within 10 minutes. Order types are
+  limit, market, stop-loss and stop-limit, day or GTC; there is no modify tool. README
   calls it a hobby project using DEGIRO's private web API.
 - `ivanrad07/degiro-mcp` (MIT, 1 star, created 2026-10-02, last push 2026-10-02, not
   archived): 8 read-only tools (portfolio, account summary, transactions, cash movements,
@@ -74,7 +74,7 @@ is read-only.
 ## Caveats
 
 - jaenster README re-read 2026-11-11 via `gh api`: it calls itself "Unofficial: it uses DeGiro's private web API, which can change or break at any time. Hobby project, use at your own risk." The four order tools (`check_order`, `check_conversion`, `confirm_order`, `cancel_order`) "only exist with `DEGIRO_TRADING=true`"; `check_order` places nothing and returns a `confirmation_id`, but the model can call `confirm_order` itself, so it is not human approval. Its README also shows putting the password and TOTP seed in plaintext MCP config unless you use a secrets helper.
-- Both servers are unofficial, days-old, near-zero-star hobby projects that log into DEGIRO
+- Both servers are unofficial, near-zero-star hobby projects, untouched since the month they appeared, that log into DEGIRO
   with your password and 2FA seed through a reverse-engineered private web API. DEGIRO has
   no sanctioned API, so ToS and account-suspension risk applies.
 
@@ -88,7 +88,7 @@ is read-only.
 
 ## Sources
 
-Re-read 2026-12-12: both READMEs below; neither repo has been pushed since October 2026.
+Re-checked 2027-01-01: both repos cloned and their tool registrations read; neither has a commit since October 2026. Web search found no official DEGIRO server; degiro.com was not reachable from our environment.
 
 Checked directly on 2026-11-11 (READMEs of the two repos below) and 2026-07-16 (searches):
 

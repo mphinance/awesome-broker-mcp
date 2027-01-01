@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://fortex.com/en/news/agentic-ai-trading-workflows-for-brokerages/
-last_verified: 2026-11-11
+last_verified: 2027-01-01
 confidence: low
 ---
 
@@ -47,7 +47,7 @@ None described on either page; the 2026-07-01 post only says "securely".
 
 ## Sources
 
-Read directly on 2026-11-11:
+Re-read on 2027-01-01 (both unchanged in substance, still no endpoint or docs):
 
 - <https://fortex.com/en/news/fortex-7-ai-integration-for-brokerages/> (2026-07-01)
 - <https://fortex.com/en/news/agentic-ai-trading-workflows-for-brokerages/> (2026-08-05)
