@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: true
 source_url: https://axiory.com/who-we-are/company-news/it-s-not-impossible-axiory-ai-bridges-the-gap
-last_verified: 2026-12-12
+last_verified: 2027-01-02
 confidence: low
 ---
 
@@ -49,6 +49,9 @@ The Axiory page says users can test in demo then "execute real trades through yo
 - Axiory announcement dated 2026-03-23 (the ETF Express write-up 2026-03-18).
 
 ## Sources
+
+Re-read 2027-01-02: the announcement, `axiory.ai` and the ETF Express piece. No change: still Beta, still no endpoint, tool
+list or auth flow. The announcement still says to join a waitlist.
 
 Re-read 2026-12-12: the Axiory announcement and `axiory.ai` (now says "Now Live" next to the Beta tag; still no endpoint, tool list or auth flow).
 

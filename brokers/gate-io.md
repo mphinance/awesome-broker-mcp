@@ -4,7 +4,7 @@ region: Global
 status: official
 trading: true
 server_type: remote
-trading_via: official     # /mcp/exchange endpoint, returned HTTP 404 at probe on 2026-12-12
+trading_via: official     # /mcp/exchange endpoint, still HTTP 404 at probe on 2027-01-02
 paper_mode: available     # keyless /mcp endpoint offers simulation
 confirm_step: unknown     # OAuth scopes gate access, no confirm step described
 auth: oauth               # Gate OAuth2 with trade scopes
@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [cex_fx_create_fx_order, cex_fx_amend_fx_order, cex_spot_amend_spot_order, cex_options_amend_options_order, cex_fx_create_trail_order, cex_cfd_close_position, cex_stock_close_stock_position]  # partial list, from the repo's tool catalogue
 has_safety: true
 source_url: https://github.com/gate/gate-mcp
-last_verified: 2026-12-12
+last_verified: 2027-01-02
 confidence: medium
 ---
 
@@ -55,16 +55,17 @@ OAuth2 scopes gate access (`base`, `spot_trade`, `futures_trade`, `earn`, `cfd`,
 
 ## Caveats
 
-- **Trading endpoints did not answer on 2026-12-12.** An unauthenticated `initialize` POST to `/mcp`, `/mcp/exchange` and `/mcp/dex` returned HTTP 404 with an empty body (tried with two user agents), while `/mcp/info`, `/mcp/news`, `/mcp/docs` and `/mcp/open/info` returned 200. The README (unchanged since 2026-11-04) still lists all of them, and the OAuth metadata at `api.gatemcp.ai/.well-known/oauth-protected-resource/mcp/exchange` is still served, so this could be an outage or gating rather than a removal; we found no announcement. Users report the same in the repo's issues: [#14](https://github.com/gate/gate-mcp/issues/14) (404 on `/mcp/exchange`, opened 2026-10-01) and [#16](https://github.com/gate/gate-mcp/issues/16) (503s from 2026-11-17).
+- **The trading endpoints are still down (re-probed 2027-01-02).** `/mcp`, `/mcp/exchange` and `/mcp/dex` return HTTP 404, as
+  they did on 2026-12-12. `/mcp/info`, `/mcp/news` and `/mcp/docs` work. So you cannot currently trade through the hosted server.
+- What we saw on 2026-12-12: an unauthenticated `initialize` POST to `/mcp`, `/mcp/exchange` and `/mcp/dex` returned HTTP 404 with an empty body (tried with two user agents), while `/mcp/info`, `/mcp/news`, `/mcp/docs` and `/mcp/open/info` returned 200. The README (unchanged since 2026-11-04) still lists all of them, and the OAuth metadata at `api.gatemcp.ai/.well-known/oauth-protected-resource/mcp/exchange` is still served, so this could be an outage or gating rather than a removal; we found no announcement. Users report the same in the repo's issues: [#14](https://github.com/gate/gate-mcp/issues/14) (404 on `/mcp/exchange`, opened 2026-10-01) and [#16](https://github.com/gate/gate-mcp/issues/16) (503s from 2026-11-17).
 - Earlier probe, 2026-11-11 (unauthenticated initialize POST, default curl user agent): `/mcp` and `/mcp/exchange` returned HTTP 503 `{"error":"mcp_disabled","message":"MCP service is temporarily disabled"}`; `/mcp/info` returned HTTP 200 (server "Gate Info", read-only research data). So the trading endpoints were switched off at probe time, despite the README. Recheck before relying on them.
 - The README covers CEX, DEX, news and CFD; the DEX endpoint is on-chain and not the exchange account.
 - Skills (`gate/gate-skills`, 51 stars) drive the CLI for private reads and writes; no license file detected on that repo or on `gate-cli`.
 
 ## Sources
 
-Checked directly on 2026-12-12 (`gate-mcp` README, repo metadata, issues #14 and #16, endpoint probes). On
-2027-01-01 we re-read only the repos (`gate-mcp` unchanged since 2026-11-04); the endpoints were not reachable from
-our network, so the 404s above are not re-tested and the date stays:
+Checked directly on 2026-12-12 (`gate-mcp` README, repo metadata, issues #14 and #16, endpoint probes).
+The repos were re-read 2027-01-01 (`gate-mcp` unchanged since 2026-11-04) and the endpoints re-probed 2027-01-02:
 
 - <https://github.com/gate/gate-mcp>
 - <https://github.com/gate/gate-skills>
