@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: [place_order, modify_position, close_position, modify_order, cancel_order]
 has_safety: true
 source_url: https://tickwire.io/metatrader-mcp-server/
-last_verified: 2026-12-21
+last_verified: 2027-01-02
 confidence: high
 ---
 
@@ -51,7 +51,7 @@ unless `read_only` is explicitly set to false.
 The documented trading tools are:
 
 - `place_order`: market, limit, stop and stop-limit orders, with absolute stop loss
-  and take profit.
+  and take profit. MT4 has no stop-limit orders.
 - `modify_position`: change a position's stop loss or take profit.
 - `close_position`: close a position in full or in part.
 - `modify_order`: change a pending order.
@@ -87,6 +87,10 @@ closeout behavior, trailing stops and extended-hours handling are not documented
 
 ## Caveats
 
+- **You give Tickwire your broker login.** It runs the terminal in its own cloud, so it needs the account
+  number, password and server. It says the password is never returned or logged. We did not verify that.
+- Submitted by the vendor ([#29](https://github.com/mphinance/awesome-broker-mcp/pull/29)). We checked it against
+  Tickwire's public docs, and did not sign in or place an order.
 - Commercial hosted service. Live MT4 or MT5 accounts are paid after a 7-day trial,
   from USD 12 per account per month.
 - A free simulated sandbox is available without a card, broker login or subscription.
@@ -103,7 +107,8 @@ closeout behavior, trailing stops and extended-hours handling are not documented
 
 ## Sources
 
-Read directly on 2026-12-21:
+Read by the contributor on 2026-12-21, re-read 2027-01-02 (an unauthenticated call to the endpoint returned
+401, as documented):
 
 - <https://tickwire.io/metatrader-mcp-server/>
 - <https://tickwire.io/docs/guides/ai-agent/>
