@@ -2,13 +2,13 @@
 
 <p align="center">
   <b>Which brokers can an AI actually trade through?</b><br>
-  <sub>96 brokers checked at the source. Including the ones with nothing.</sub>
+  <sub>97 brokers checked at the source. Including the ones with nothing.</sub>
 </p>
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat2.svg" alt="Awesome"></a>
-  <img src="https://img.shields.io/badge/entries-96-1f6feb" alt="96 entries">
-  <img src="https://img.shields.io/badge/official%20servers-69-3fb950" alt="69 official">
+  <img src="https://img.shields.io/badge/entries-97-1f6feb" alt="97 entries">
+  <img src="https://img.shields.io/badge/official%20servers-70-3fb950" alt="70 official">
   <img src="https://img.shields.io/badge/confirmed%20no%20route-11-f85149" alt="11 confirmed none">
   <img src="https://img.shields.io/badge/last%20verified-2027--01--01-3fb950" alt="Last verified 2027-01-01">
   <a href="license"><img src="https://img.shields.io/badge/license-CC0--1.0-8957e5" alt="CC0-1.0"></a>
@@ -303,6 +303,7 @@ everywhere," not a substitute for a broker's own trading server.
 | [B2Trader (B2Broker)](aggregators/b2trader.md)                      | ✅ Yes, B2B                                                                                                                                                | Broker-tech vendor docs list 23 read-only tools and 39 full-access tools. No confirmation step. For brokers on B2Broker's platform                                                                                                                                                                                                                                                                                                 |
 | [Your Bourse](aggregators/yourbourse.md)                            | ✅ Yes                                                                                                                                                     | `trade-server-mcp` (Apache-2.0, v2.2.0): plan then commit to open or close. ⚠️ Order changes and cancels run at once. Self-hosted                                                                                                                                                                                                                                                                                                  |
 | [LuxAlgo Broker SDK](aggregators/luxalgo-broker-sdk.md)             | 👁️ No — MCP `broker_*` tools are read-only; the SDK's separate experimental orders module (Alpaca, Tradier, Binance testnet) is not exposed through them | 22 brokers + CSV import (Alpaca, Schwab, TradeStation, E*TRADE, Coinbase, Kraken, IBKR Flex, tastytrade and others). Community, MIT, keys stay local. Type: Remote + local (broker tools local-only)                                                                                                                                                                                                                               |
+| [Bitpont](aggregators/bitpont.md)                                   | ✅ Yes — relays wallet-signed transactions for a specific execution ticket                                                                                 | On-chain crypto swaps and bridges                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 Read-only is the norm for a reason. An aggregator already holds delegated credentials
 to every account you've linked; giving an LLM write access *through* that layer stacks
