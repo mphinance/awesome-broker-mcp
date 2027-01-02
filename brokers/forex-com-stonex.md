@@ -18,7 +18,7 @@ extended_hours: unknown
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: none found
-last_verified: 2026-11-11
+last_verified: 2027-01-02
 confidence: medium
 ---
 
@@ -61,6 +61,10 @@ None.
   results were other vendors (cTrader, Axiory, Match-Trade, Fortex, Leverate). The "none"
   status therefore rests on the llms.txt absence, the search, and no repo or press hit, not
   on a read of an official API page.
+- **Re-check 2027-01-02.** The StoneX developer portal, rendered in a browser, lists one public product: "Books & Records"
+  (10 APIs for balances, positions, trades and other account records). It mentions no MCP server and no order API. GitHub
+  search for `forex.com mcp` returns 0 results, `stonex mcp` returns the two repos already noted, and a web search found
+  no announcement. forex.com itself still blocks automated reads (HTTP 403).
 - If StoneX ships something, it would most likely appear at developer.stonex.com —
   worth re-checking that portal with a JS-capable fetch later.
 

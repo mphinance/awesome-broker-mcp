@@ -76,7 +76,9 @@ Tool names visible on the product page include `partial_close_position` and
 - **Contradiction on ChatGPT.** The product page's FAQ says ChelseaAI works with Claude,
   ChatGPT, Gemini and Copilot, while the same page offers a waitlist for "when ChelseaAI
   launches" on ChatGPT, Perplexity, Gemini and Cursor. Treat Claude as the only confirmed
-  client. The FAQ also claims "other major assistants require a paid tier".
+  client. Press ([FinanceFeeds](https://financefeeds.com/thinkmarkets-brings-live-trading-to-chatgpt-claude-and-grok/), read
+  2027-01-02) says it also works with ChatGPT and Grok, and search excerpts of ThinkMarkets' help centre describe ChatGPT setup, so
+  this page text may have been fixed since. We could not open the first-party pages to confirm. The FAQ also claims "other major assistants require a paid tier".
 - ThinkTrader only. A CEO quote in trade press says it is not on MT4/MT5.
 - The "26 tools" figure comes from syndicated press coverage; no first-party page read lists
   a tool count.

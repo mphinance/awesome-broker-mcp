@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: true
 source_url: https://support.fyers.in/portal/en/kb/articles/what-connections-are-available-with-fyers-mcp
-last_verified: 2026-11-11
+last_verified: 2027-01-02
 confidence: medium
 ---
 
@@ -26,7 +26,7 @@ confidence: medium
 
 ## Overview
 
-FYERS runs a hosted, read-only MCP server at `https://mcp.fyers.in/mcp`. The FYERS support article (last updated 2025-12-18) calls it a lightweight integration layer giving AI assistants read access to portfolio and market data.
+FYERS runs a hosted, read-only MCP server at `https://mcp.fyers.in/mcp`. The FYERS support article (last updated 2025-12-18, re-read 2027-01-02) calls it a lightweight integration layer giving AI assistants read access to portfolio and market data.
 
 ## How to connect
 
@@ -34,7 +34,7 @@ Remote URL: `https://mcp.fyers.in/mcp`. The support page names Claude, Cursor an
 
 ## Trading scope
 
-None. The support page states: "FYERS MCP is read-only. It does not support placing orders, modifying trades, or initiating fund transfers through AI platforms." Reads cover funds, holdings, orders, positions and trade book. Price alerts can be created, viewed and deleted, the only write-type action listed.
+None. The support page states: "FYERS MCP is read-only. It does not support placing orders, modifying trades, or initiating fund transfers through AI platforms." Reads cover funds, equity and mutual fund holdings, orders (including GTT), positions, trade book, historical prices and live option chains. Price alerts can be created, viewed and deleted, the only write-type action listed.
 
 ## Safety / guardrails
 
@@ -42,12 +42,13 @@ No order tools exist. Login happens in a FYERS login window; the AI does not see
 
 ## Caveats
 
-- Live probe, 2026-11-11 (unauthenticated initialize POST, default curl user agent): HTTP 200, protocol 2025-03-26, serverInfo "Fyers Trading MCP Server" 1.0.0. The name says "Trading"; the support article says read-only. No tool call was made, so the tool list is unchecked.
+- Re-probed 2027-01-02: an unauthenticated `initialize` now returns HTTP 401 with OAuth resource metadata.
+- Earlier probe, 2026-11-11 (unauthenticated initialize POST, default curl user agent): HTTP 200, protocol 2025-03-26, serverInfo "Fyers Trading MCP Server" 1.0.0. The name says "Trading"; the support article says read-only. No tool call was made, so the tool list is unchecked.
 - License and source repository not found.
 
 ## Sources
 
-Checked directly on 2026-11-11:
+Checked directly on 2026-11-11, re-checked 2027-01-02:
 
 - <https://support.fyers.in/portal/en/kb/articles/what-connections-are-available-with-fyers-mcp>
 - <https://mcp.fyers.in/mcp> (probe)

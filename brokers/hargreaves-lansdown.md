@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: none found
-last_verified: 2026-11-11
+last_verified: 2027-01-02
 confidence: high
 ---
 
@@ -61,3 +61,5 @@ Checked directly on 2026-07-16 and re-checked 2026-11-11:
 - <https://www.openbankingtracker.com/agentic-banking-and-mcp>
 - <https://www.hl.co.uk/llms.txt> and <https://www.hl.co.uk/> (read 2026-11-11: no MCP, AI agent, or developer API mention; the llms.txt lists only ISA, pension and savings product pages)
 - GitHub repository search for `hargreaves lansdown mcp` (2026-11-11): 0 results. The openbankingtracker page was not re-read this session.
+- Re-checked 2027-01-02: `hl.co.uk` and its `llms.txt` (no MCP, AI agent or developer API mention), GitHub search for
+  `"hargreaves lansdown" mcp` (0 results) and a web search (nothing). The openbankingtracker page was rate-limited, so not re-read.

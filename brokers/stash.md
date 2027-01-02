@@ -18,7 +18,7 @@ extended_hours: no
 order_tools: []
 has_safety: false  # no Safety / guardrails section in this entry yet; read Caveats
 source_url: none found
-last_verified: 2026-12-12
+last_verified: 2027-01-02
 confidence: high
 ---
 
@@ -63,5 +63,9 @@ Checked directly on 2026-07-16, re-checked 2026-11-11 and 2026-12-12 (stash.com/
 
 - <https://github.com/alash3al/stash> (GitHub API 2026-11-11: still a different product, an agent memory layer, Apache-2.0, last push 2026-11-28; its README now promotes a hosted `usestash.io/mcp`, also unrelated to the broker)
 - <https://www.stash.com/llms.txt> (read 2026-11-11: lists Invest, Bank, Retire, pricing and security pages; no developer API and no MCP mention)
+
+Re-checked 2027-01-02: `stash.com/llms.txt` (unchanged, no MCP or developer API), GitHub search for `stash invest mcp` (0
+results) and a web search. [Truthifi](https://truthifi.com/providermcps/stash-mcp), a third-party aggregator, also says Stash has no
+official server and offers its own read-only connection to Stash accounts.
 
 The other collision repos listed in Caveats were not re-read this session.
